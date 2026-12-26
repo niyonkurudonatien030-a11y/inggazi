@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "media.html" import media %}
+{% block main %}<article class="post"><header>{{ face({'names':p.names,'id':p.by_id}) }}<div><b class="name">{{ p.names }}</b><small>{{ p.at }}</small></div><span class="tag">{{ p.kind_name }}</span></header>
+{% if p.disclosed %}<p class="told">{{ 'Paid by ' ~ p.paid_by if p.disclose=='paid' else p.disclosed }}</p>{% endif %}
+{% if p.title %}<h3>{{ p.title }}</h3>{% endif %}<div class="pre">{{ p.body|rich(False) }}</div>{{ media(p.files, token) }}
+{% if p.again and not p.again.gone %}<div class="again"><div class="post"><b>{{ p.again.names }}</b><div class="pre">{{ p.again.body }}</div></div></div>{% endif %}
+{% if p.link %}<p class="told">{{ p.link }}</p>{% endif %}</article>
+<p class="note blue">Shared from Ingazi by its author. <a href="{{ url_for('auth.register') }}">Join</a> to comment.</p>{% endblock %}

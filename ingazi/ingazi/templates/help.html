@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% macro body() %}<article class="prose"><h1>Help</h1>{% for q,a_,u in [
+('Somebody else is using my account','If you can still sign in, open My safety and press “Protect my account now”. If not, open the recovery page.',url_for('recover.index')),
+('I do not want my profile on the internet','In Menu, Privacy, choose “Members of Ingazi” or “Only my connections”.',url_for('more.settings')),
+('How do I connect with a person?','When you are together, one of you shows a code and the other scans it within two minutes. When you are far, talk on three different days in the first week: 500 words together, or three calls with 15 minutes.',url_for('meet.index')),
+('A call does not connect','Both phones need the page open, a microphone and internet. Some mobile networks block direct calls: try Wi-Fi.',url_for('talks.index')),
+('How does a skill climb?','Connect it to a project, ask a colleague to confirm it with one sentence, or ask an organisation to confirm your work there.',url_for('people.skills')),
+('How do I confirm my company or school?','Open its page, press “Ask for confirmation” and say how we can check it.',url_for('jobs.orgs')),
+('An opportunity asks me for money','Do not pay. Open it and press Report.',url_for('jobs.index')),
+('I think a decision about me is wrong','Open the Trust centre. You see the reason and the evidence, and you can appeal.',url_for('trust.mine')),
+('How do I close my account?','My data and closing. It happens at once.',url_for('safety.data'))] %}<h2>{{ q }}</h2><p>{{ a_ }} <a href="{{ u }}">Open</a></p>{% endfor %}<p class="note red">In danger now? Call 112. Child Help Line 116. Isange One Stop Centre 3029.</p></article>{% endmacro %}{% block main %}{{ body() }}{% endblock %}{% block public %}<main class="open">{{ body() }}</main>{% endblock %}

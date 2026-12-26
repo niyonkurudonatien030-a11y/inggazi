@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "post.html" import post %}{% block public %}
+<section class="hero"><img src="{{ url_for('static',filename='img/logo.svg') }}" alt="" width="62" height="70"><h1>Ingazi</h1><div class="row"><a class="btn gold" href="{{ url_for('auth.register') }}">Join</a><a class="btn line-btn" href="{{ url_for('auth.login') }}">Sign in</a></div>
+<p class="getapp hero-get"><a href="{{ url_for('home.app') }}" data-do="install">{{ icon('get') }}Download the app</a></p>
+<dl class="live">{% for label,n in counts %}<div><dt>{{ label }}</dt><dd>{{ n }}</dd></div>{% endfor %}</dl></section>
+<main class="open">{% include "flash.html" %}{% set ad = advert() %}{% if ad %}<aside class="note gold"><small>Advert</small> <a href="{{ ad.link }}" target="_blank" rel="noopener noreferrer nofollow">{{ ad.title }}</a><br>{{ ad.body }}</aside>{% endif %}
+{% if rows %}<h2 class="who">Public posts</h2>{% for p in rows %}{{ post(p) }}{% endfor %}{% endif %}
+{% if jobs %}<h2 class="who">Open opportunities</h2><div class="cards">{% for j in jobs %}<article class="card"><div><h3><a href="{{ url_for('jobs.show',job_id=j.id) }}">{{ j.title }}</a></h3><p class="sub">{{ j.name }} · {{ j.place }}</p><p>Pay: {{ j.pay }}</p><small>{{ kinds[j.kind] }} · last day {{ j.closes_on }}</small></div></article>{% endfor %}</div>{% endif %}
+{% if events %}<h2 class="who">Events</h2><div class="cards">{% for e in events %}<article class="card"><div><h3><a href="{{ url_for('places.event',row=e.id) }}">{{ e.title }}</a></h3><small>{{ e.starts_at }} · {{ e.place or 'Online' }}</small></div></article>{% endfor %}</div>{% endif %}
+{% if not (rows or jobs or events) %}<p class="note blue">No public activity yet.</p>{% endif %}
+</main>{% endblock %}

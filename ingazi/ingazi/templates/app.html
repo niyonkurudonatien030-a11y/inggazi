@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% macro body() %}<div class="head"><h1>Download the app</h1></div>
+<section class="block"><div class="inner getapp"><p>Ingazi goes on your home screen, opens on the full screen and can send alerts. It is small and updates by itself.</p><p><button type="button" class="btn tall" data-do="install" data-ready hidden>{{ icon('get') }}Download now</button></p><p class="soft">No button here? Use the steps for your device.</p></div></section>
+{% for key,name,steps in [('android','Android phone',['Open this page in Chrome.','Press the three dots at the top right.','Press “Add to Home screen” or “Install app”.','Press “Install”.']),
+('ios','iPhone or iPad',['Open this page in Safari.','Press the Share button.','Press “Add to Home Screen”.','Press “Add”.']),
+('inside','You opened a link inside WhatsApp, Facebook or Instagram',['Press the three dots at the top.','Press “Open in browser” or “Open in Chrome”.','Then follow the steps for your phone.']),
+('computer','Computer',['Open this page in Chrome or Edge.','Press the install picture at the right side of the address.','Press “Install”.'])] %}<details class="block" data-device="{{ key }}"><summary>{{ name }}</summary><div class="inner"><ol>{% for s in steps %}<li>{{ s }}</li>{% endfor %}</ol></div></details>{% endfor %}
+<p class="soft">Already downloaded? Open Ingazi from your home screen.</p>{% endmacro %}{% block main %}{{ body() }}{% endblock %}{% block public %}<main class="open">{{ body() }}</main>{% endblock %}

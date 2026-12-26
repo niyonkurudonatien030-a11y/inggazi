@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "post.html" import post %}{% block main %}<div class="head"><h1>Read posts</h1></div>
+<nav class="pick slide" aria-label="Type of post"><a href="{{ url_for('posts.read') }}" {% if not kind %}class="on" aria-current="true"{% endif %}>All</a>{% for k,n in kinds.items() %}<a href="{{ url_for('posts.read',kind=k) }}" {% if kind==k %}class="on" aria-current="true"{% endif %}>{{ n }}</a>{% endfor %}</nav>
+{% for p in rows %}{{ post(p, back) }}{% else %}<p class="note blue">No post of this type yet.</p>{% endfor %}
+{% if more %}<p><a class="btn ghost" href="{{ more }}">Older posts</a></p>{% elif rows %}<p class="line">The end. Newest first, nothing is ranked.</p>{% endif %}{% endblock %}

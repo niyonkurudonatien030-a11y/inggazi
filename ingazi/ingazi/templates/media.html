@@ -1,0 +1,5 @@
+{% macro media(files, token='') %}{% for f in files %}{% set url = url_for('files.show', file_id=f.id, t=token or none) %}
+{% if f.mime.startswith('image/') %}<img class="shot" src="{{ url }}" alt="Photo of this post" loading="lazy">
+{% elif f.mime.startswith('video/') %}<video class="clip" src="{{ url }}" controls preload="metadata" playsinline></video>
+{% elif f.mime.startswith('audio/') %}<audio class="sound" src="{{ url }}" controls preload="metadata"></audio>
+{% else %}<a class="paper" href="{{ url }}">{{ f.name }}</a>{% endif %}{% endfor %}{% endmacro %}
