@@ -23,6 +23,9 @@ def show(file_id):
     if kind == "product":
         p = db.one("SELECT user_id,status,hidden FROM products WHERE id=?", row)
         ok = p and not p["hidden"] and p["user_id"] not in walled() and (p["status"] == "approved" or p["user_id"] == me or can(g.user, "check"))
+    elif kind == "service":
+        s = db.one("SELECT user_id,hidden FROM services WHERE id=?", row)
+        ok = s and not s["hidden"] and s["user_id"] not in walled()
     elif kind == "logo":
         ok = True
     elif kind in ("photo", "cover"):

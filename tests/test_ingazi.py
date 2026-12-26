@@ -564,7 +564,7 @@ class IngaziTest(unittest.TestCase):
         import tools
         a = self.who("admin")
         self.assertIn("The log is whole", a.get("/activity"))
-        a.refused("/team", username="admin", roles=["moderator"])
+        self.assertIn("one administrator", a.refused("/team", do="remove", username="admin"))
         folder = tempfile.mkdtemp()
         source, target = Database(self.url), Database(f"sqlite:///{folder}/new.db")
         try:

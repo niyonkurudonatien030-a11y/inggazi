@@ -10,8 +10,8 @@ POSTS = {"update": "Update", "lesson": "What I learned", "work": "Work to show",
 DISCLOSE = {"none": "I gain nothing from this post", "own": "It is about my own business or employer", "paid": "Somebody paid me for this post", "affiliate": "I earn money when people use the link", "invest": "I have money in what I describe"}
 LIKES = ("like", "useful", "learned", "bravo")  # older reactions count as a like
 REACTS = {"like": "Like", "useful": "Useful", "learned": "I learned", "bravo": "Well done", "doubt": "I see it differently"}
-ORGS = {"company": "Company", "school": "School or university", "research": "Research centre", "public": "Public institution", "ngo": "Association or NGO", "startup": "Start-up", "cooperative": "Cooperative"}
-JOBS = {"job": "Job", "internship": "Internship", "scholarship": "Scholarship", "grant": "Grant", "research": "Call for researchers", "volunteer": "Volunteer work", "cofounder": "Co-founder or partner", "invest": "Investment (disclosed risk)"}
+ORGS = {"company": "Company", "school": "School or university", "research": "Research centre", "public": "Public institution", "ngo": "Association or NGO", "startup": "Start-up", "cooperative": "Cooperative", "provider": "Service provider", "trader": "Shop or trader"}
+JOBS = {"job": "Job", "internship": "Internship", "scholarship": "Scholarship", "grant": "Grant", "research": "Call for researchers", "volunteer": "Volunteer work", "team": "Team for a project", "delivery": "Delivery work", "cofounder": "Co-founder or partner", "invest": "Investment (disclosed risk)"}
 REMOTE = {"onsite": "At the workplace", "hybrid": "Partly from home", "remote": "From anywhere"}
 APPLY = {"sent": "Sent", "seen": "Read by the employer", "talk": "Invited to talk", "offer": "Offer", "declined": "Not selected", "withdrawn": "Withdrawn by you"}
 CIRCLE_DOORS = {"open": "Every member may enter", "ask": "A moderator accepts"}
@@ -21,6 +21,8 @@ STEPS = {0: ("No measure", "Nothing changes. The report did not show a broken ru
 STATES = {"normal": "Normal", "protected": "Protected after an attack", "paused": "Paused", "restricted": "Restricted", "closed": "Closed"}
 OUTCOMES = {"upheld": "The decision stays", "modified": "The measure was too strong, so it is reduced", "reversed": "The decision was wrong and is cancelled"}
 STAFF = {"support": "Recovery helper", "moderator": "Moderator", "senior": "Appeals reviewer", "checker": "Organisation and opportunity checker", "identity": "Identity checker", "admin": "Administrator"}
+STAFF_WORK = {"support": "helps people who lost their account", "moderator": "reads reports and decides", "senior": "reviews appeals, signs the closing of accounts, reads the activity log",
+              "checker": "approves Pages, opportunities, listings and deliverers", "identity": "opens identity cards and face photos", "admin": "manages the staff, settings, backups and identity checks"}
 CAN = {"recover": ["support"], "cases": ["moderator"], "close": ["moderator", "senior"], "appeals": ["senior"], "check": ["checker"], "identity": ["identity", "admin"], "staff": ["admin"], "settings": ["admin"], "log": ["admin", "senior"]}
 LIMITS = {"invites_week": 25, "talks_day": 10, "posts_day": 10, "reports_day": 20, "new_days": 7, "pages": 3, "page_months": 6, "shelves": 30, "links": 10}
 # what makes a connection real. Change a number here and every page follows.
@@ -28,6 +30,9 @@ REAL = {"minutes": 2, "week_days": 7, "days": 3, "times": 3, "gap_minutes": 30, 
         "calls": 3, "talk_minutes": 15, "call_seconds": 60, "voice_share": 10, "ring_seconds": 60, "sleep_days": 90}
 WAYS = {"code": "Met in person (code)", "near": "Met in person (same network)", "text": "Proved by writing", "calls": "Proved by calls"}
 MARKET = {"agriculture": "Farm produce", "product": "Goods", "service": "Local service"}
+QUALITY = {"new": "New", "good": "Used, works well", "repair": "Used, needs repair", "first": "Farm produce, first grade", "second": "Farm produce, second grade"}
+VEHICLES = {"foot": "On foot", "bicycle": "Bicycle", "moto": "Motorcycle", "car": "Car", "pickup": "Pickup", "truck": "Truck"}
+BUY = {"asked": "Waiting for the trader", "agreed": "Accepted by the trader", "called": "Waiting for the deliverer", "taken": "The deliverer accepted", "carried": "On the way", "done": "Received", "declined": "Declined", "cancelled": "Cancelled"}
 PROVINCES = {"Kigali City": ("Gasabo", "Kicukiro", "Nyarugenge"), "Northern Province": ("Burera", "Gakenke", "Gicumbi", "Musanze", "Rulindo"),
              "Southern Province": ("Gisagara", "Huye", "Kamonyi", "Muhanga", "Nyamagabe", "Nyanza", "Nyaruguru", "Ruhango"),
              "Eastern Province": ("Bugesera", "Gatsibo", "Kayonza", "Kirehe", "Ngoma", "Nyagatare", "Rwamagana"),

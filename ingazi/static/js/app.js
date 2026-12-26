@@ -369,3 +369,86 @@ document.querySelectorAll('[data-do="push"]').forEach(async (b) => {
     } catch { b.textContent = "Alerts could not start here. Install Ingazi as an app, then try again."; }
   });
 });
+
+// ---------- long forms in small steps: a few questions, then Next. Creating an account stays on one page ----------
+(() => {
+  const said = [...(document.getElementById("stepwords")?.content.querySelectorAll("i") || [])].map((i) => i.textContent);
+  const [NEXT, BACK, STEP, CHECK, CHANGE, AGAIN, CLEAR, FILE] = said.length === 8 ? said : ["Next", "Back", "Step", "Check your answers", "Change", "Your unfinished answers are here again.", "Start again", "Choose the photo or file again."], who = document.getElementById("stepwords")?.dataset.me;
+  document.querySelector('form[action$="/logout"]')?.addEventListener("submit", () => { try { sessionStorage.clear(); } catch { /* private window */ } });
+  const store = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } } };
+  const wrong = document.querySelector(".flash .red, .flash.red, .note.red.flash"), sent = store.get("ingazi-sent");
+  if (sent && !wrong) store.set(sent, null); // it arrived, so the draft is not needed
+  store.set("ingazi-sent", null);
+  const make = (tag, more = {}, ...inside) => { const e = Object.assign(document.createElement(tag), more); e.append(...inside); return e; };
+  const PRIVATE = /^\/(verify|recover|premium|security|password|two|login|my-data)/;
+
+  document.querySelectorAll("form").forEach((form) => {
+    const box = form.querySelector(":scope > .fields, :scope > div > .fields");
+    if (!box || form.method !== "post" || "whole" in form.dataset || "auto" in form.dataset) return;
+    const units = []; let end = null;
+    for (const child of [...box.children]) {
+      if (child.matches('input[type="hidden"]')) continue;
+      if (child.querySelector("button:not([type=button])") && !child.matches("label,fieldset")) { end = child; continue; }
+      if (child.matches("label,fieldset")) units.push([child]); else if (units.length) units.at(-1).push(child);
+    }
+    if (!end || units.length < 3) return;
+    const steps = []; let room = 0; // two short questions, or one long, on each step
+    for (const u of units) {
+      const size = u[0].matches("fieldset") || u[0].querySelector('textarea,input[type="file"]') ? 2 : 1;
+      if (size > room || !steps.length) { steps.push([]); room = 2; }
+      steps.at(-1).push(u); room -= size;
+    }
+    const controls = (step) => step.flat(2).flatMap((e) => [...e.querySelectorAll("input,select,textarea")]).filter((c) => c.name && c.type !== "hidden" && !c.closest("[hidden]"));
+    const alive = (step) => step.some((u) => !u[0].hidden);
+    const button = end.querySelector("button:not([type=button])"), info = make("p", { className: "stepinfo" }), bar = make("progress"), summary = make("div", { className: "stepcheck wide" });
+    info.setAttribute("role", "status"); bar.setAttribute("aria-hidden", "true");
+    const back = make("button", { type: "button", className: "btn ghost", textContent: BACK }), next = make("button", { type: "button", className: "btn", textContent: NEXT }), nav = make("div", { className: "stepnav wide" }, back, next);
+    box.prepend(make("div", { className: "stephead wide" }, info, bar)); box.append(summary, nav); nav.append(end); end.classList.add("stepend");
+    const review = steps.length > 2; let at = 0;
+    const list = () => [...steps.keys()].filter((i) => alive(steps[i])).concat(review ? [steps.length] : []);
+
+    const answers = () => summary.replaceChildren(make("h3", { textContent: CHECK }), ...steps.flatMap((step, i) => !alive(step) ? [] : step.filter((u) => !u[0].hidden).map((u) => {
+      const all = controls([u]); if (!all.length) return null;
+      const name = u[0].matches("fieldset") ? u[0].querySelector("legend").textContent : (u[0].querySelector("span") && u[0].matches(".check") ? u[0].querySelector("span").textContent : [...u[0].childNodes].find((n) => n.nodeType === 3 && n.textContent.trim())?.textContent.trim() || "");
+      const value = all.map((c) => c.type === "password" ? "••••" : c.type === "file" ? [...c.files].map((f) => f.name).join(", ") : c.type === "checkbox" ? (c.checked ? (u[0].matches("fieldset") ? c.closest("label").textContent.trim() : "✓") : "") : c.tagName === "SELECT" ? (c.value ? c.selectedOptions[0]?.textContent : "") : c.value).filter(Boolean).join(", ");
+      const go = make("button", { type: "button", className: "bare", textContent: CHANGE }); go.addEventListener("click", () => show(i, true));
+      return make("div", { className: "said-row" }, make("div", {}, make("small", { textContent: name }), make("div", { className: "pre", textContent: value ? value.slice(0, 160) : "–" })), go);
+    }).filter(Boolean)));
+    const show = (n, focus) => {
+      at = n; const way = list(), last = way.at(-1) === n;
+      steps.forEach((s, i) => s.flat().forEach((e) => e.classList.toggle("later", i !== n)));
+      summary.classList.toggle("later", n < steps.length); if (n === steps.length) answers();
+      info.textContent = `${STEP} ${way.indexOf(n) + 1} / ${way.length}`; bar.max = way.length; bar.value = way.indexOf(n) + 1;
+      back.hidden = way[0] === n; next.hidden = last; end.classList.toggle("later", !last);
+      if (!focus) return;
+      const first = n < steps.length ? controls(steps[n]).find((c) => !c.matches(".tucked")) : button;
+      first?.focus({ preventScroll: true });
+      const y = box.getBoundingClientRect().top; if (y < 70 || y > innerHeight * 0.6) scrollTo({ top: scrollY + y - 84 });
+    };
+    const good = (n) => { const bad = n < steps.length && controls(steps[n]).find((c) => !c.checkValidity()); if (bad) bad.reportValidity(); return !bad; };
+    const forward = () => { if (good(at)) { const way = list(); show(way[way.indexOf(at) + 1] ?? at, true); } };
+    next.addEventListener("click", forward);
+    back.addEventListener("click", () => { const way = list(); show(way[Math.max(0, way.indexOf(at) - 1)], true); });
+    form.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input,select") && !next.hidden) { e.preventDefault(); forward(); } });
+    button.addEventListener("click", (e) => { const n = list().find((i) => i < steps.length && controls(steps[i]).some((c) => !c.checkValidity())); if (n !== undefined) { e.preventDefault(); show(n); good(n); } });
+    form.addEventListener("change", () => show(at)); // some answers open or close another question
+
+    // what is written stays on this phone until it is sent, or until the page is closed
+    if (!PRIVATE.test(new URL(form.action).pathname)) {
+      const id = `ingazi-draft|${who}|${new URL(form.action).pathname}|${form.querySelector('[name="do"]')?.value || ""}|${form.querySelector('[name="id"]')?.value || ""}`;
+      const kept = [...form.elements].filter((c) => c.name && !["hidden", "file", "password", "submit", "button"].includes(c.type));
+      const read = () => kept.map((c) => (c.type === "checkbox" ? c.checked : c.value)), plain = JSON.stringify(read()), old = store.get(id);
+      if (Array.isArray(old) && old.length === kept.length && JSON.stringify(old) !== plain) {
+        kept.forEach((c, i) => { if (c.type === "checkbox") c.checked = !!old[i]; else c.value = old[i]; });
+        kept.filter((c) => "kind" in c.dataset).forEach((c) => c.dispatchEvent(new Event("change", { bubbles: true })));
+        const clear = make("button", { type: "button", className: "bare", textContent: CLEAR }); clear.addEventListener("click", () => { store.set(id, null); location.reload(); });
+        box.prepend(make("p", { className: "note gold wide" }, AGAIN + " " + (form.querySelector('input[type="file"]') ? FILE + " " : ""), clear));
+        const fold = form.closest("details"); if (fold && wrong) fold.open = true;
+      }
+      form.addEventListener("input", () => store.set(id, read()));
+      form.addEventListener("submit", (e) => { if (!e.defaultPrevented) { store.set(id, read()); store.set("ingazi-sent", id); } });
+    }
+    show(0);
+    if (location.hash === "#video") { const n = steps.findIndex((s) => s.flat().some((e) => e.querySelector(".picker .gold"))); if (n > 0) show(n); }
+  });
+})();

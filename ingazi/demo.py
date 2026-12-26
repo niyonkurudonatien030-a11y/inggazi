@@ -143,6 +143,13 @@ def add_demo(db, password):
             ("aline", "product", "Soil-moisture sensor kit (demo)", "A capacitive probe, a small board and a guide in Kinyarwanda and English. For school projects and gardens.", 25000, "kit", "Nyarugenge", "Nyarugenge")):
         db.insert("products", user_id=u[who], kind=kind, title=title, about=about, price=price, unit=unit, district=district, sector=sector, status="approved", at=now())
 
+    for title, qty, brand, quality, delivers in (("Irish potatoes, Kinigi (demo)", 800, "", "first", 1), ("Fresh milk, cooled (demo)", 120, "", "first", 1), ("Used bicycle spare parts (demo)", 14, "Phoenix", "good", 1), ("Soil-moisture sensor kit (demo)", 6, "AU Lab", "new", 0)):
+        db.run("UPDATE products SET qty=?,brand=?,quality=?,delivers=?,least=? WHERE title=?", qty, brand, quality, delivers, 10 if qty > 500 else 1, title)
+    db.add("carriers", user_id=u["patrick"], vehicle="moto", plate="RA 000 A", districts="Musanze,Burera,Rubavu", price="RWF 1,000 in one sector, then 300 for each km", about="I carry up to 60 kg, with a rain cover.", status="approved", at=now())
+    db.insert("wishes", user_id=u["esther"], title="Dry beans for a school kitchen (demo)", about="Clean and dry, this season. The school pays on the day of delivery.", amount="200 kg", price=900, district="Rubavu", until=later(12), at=now())
+    db.add("wants", user_id=u["aline"], kinds="internship job", remote="onsite", places="Kigali, Huye", at=now())
+    db.insert("buys", product_id=db.val("SELECT id FROM products WHERE title LIKE 'Irish%'"), buyer_id=u["aline"], qty=20, price=450, words="For a family party.", way="deliver", address="Muhoza, next to the market", code="4821", status="asked", at=now())
+
     # trust: one decision that was wrong and was reversed, one open report, one recovery
     case = lambda **k: db.insert("cases", **{"danger": 0, "evidence": "", "what": "", "at": f"{later(-9)} 09:00", "due": f"{later(-4)} 09:00", **k})
     c = case(code="C-DEMO0001", user_id=u["david"], reason="spam", kind="person", target=u["david"], copy="David Rukundo (@david)", status="decided", step=0, what="Many invitations were sent in one evening.", evidence="22 invitations between 19:00 and 21:00.", by_id=u["mod1"], decided_at=f"{later(-8)} 15:00")

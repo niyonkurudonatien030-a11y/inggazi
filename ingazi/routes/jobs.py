@@ -1,7 +1,7 @@
 """Organisations and opportunities. An opportunity must say the pay, the steps and the day of the answer."""
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from .. import feed, places_filter
+from .. import feed, match, payments, places_filter
 from ..db import get_db
 from ..helpers import FormError, choice, day, event, file_of, later, log, months_after, months_ago, notify, now, row_id, save_file, staff, text, today, web_link, whole
 from ..people import USER, door_open, ids, linked, reachable
@@ -16,6 +16,10 @@ TONE = {"published": "green", "submitted": "gold", "needs_changes": "orange", "r
 
 def my_role(org_id):
     return g.user and get_db().val("SELECT role FROM org_staff WHERE org_id=? AND user_id=?", org_id, g.user["id"])
+
+
+def my_role_of(org_id, uid):
+    return get_db().val("SELECT role FROM org_staff WHERE org_id=? AND user_id=?", org_id, uid)
 
 
 def personal_desk(me):
@@ -64,19 +68,28 @@ def job_card(j):
 
 
 # ---------- organisations ----------
+def managed(uid):
+    return get_db().val("SELECT COUNT(*) FROM org_staff s JOIN orgs o ON o.id=s.org_id WHERE s.user_id=? AND s.role='admin' AND o.personal=0", uid)
+
+
+def upgrade_way():
+    """Where a member asks for an upgrade: Mobile Money when it is on, otherwise the team."""
+    return a("Upgrade my account", "extras.premium") if payments.on() else a("Ask the team for an upgrade", "home.help_page")
+
+
 def why_no_page(me):
-    """'' when this person may open a Page. The account needs six months, and three Pages is the most. The team is no exception."""
+    """'' when this person may open a Page: an account of six months or an upgraded one, and three managed Pages at most. The team is no exception."""
     n = LIMITS["page_months"]
-    if me["joined_at"][:10] > months_ago(n):
-        return f"You can open a Page when your account is {n} months old: from {months_after(me['joined_at'][:10], n)}. You can already publish opportunities without a Page."
-    if get_db().val("SELECT COUNT(*) FROM orgs o WHERE o.personal=0 AND (o.by_id=? OR o.by_id IS NULL AND EXISTS (SELECT 1 FROM org_staff s WHERE s.org_id=o.id AND s.user_id=? AND s.role='admin'))", me["id"], me["id"]) >= LIMITS["pages"]:
-        return f"{LIMITS['pages']} Pages is the most for one person."
+    if me["joined_at"][:10] > months_ago(n) and me["premium_until"] < today():
+        return f"You can open a Page when your account is {n} months old: from {months_after(me['joined_at'][:10], n)}, or now with an upgraded account. You can already publish opportunities without a Page."
+    if managed(me["id"]) >= LIMITS["pages"]:
+        return f"{LIMITS['pages']} Pages is the most that one person can manage."
     return ""
 
 
 def page_form(me):
     no = why_no_page(me)
-    return note(no, "gold") if no else form("Open a Page", url_for("jobs.orgs"), [field("name", "Name", maxlength=120), field("kind", "Type", "select", options=list(ORGS.items())), field("about", "What it does", "textarea"), field("site", "Website", "url", False), field("place", "Place"), field("size", "How many people", required=False)], "Open the Page")
+    return note(join(no, upgrade_way() if "upgraded" in no else ""), "gold") if no else form("Open a Page", url_for("jobs.orgs"), [field("name", "Name", maxlength=120), field("kind", "Type", "select", options=list(ORGS.items())), field("about", "What it does", "textarea"), field("site", "Website", "url", False), field("place", "Place"), field("size", "How many people", required=False)], "Open the Page")
 
 
 @bp.get("/pages")
@@ -150,6 +163,8 @@ def org(org_id):
             u = db.one("SELECT id FROM users WHERE username=? AND active=1", text("username").lower().lstrip("@"))
             if not u or u["id"] not in linked():
                 raise FormError("Write the username of one of your connections.")
+            if request.form.get("role") == "admin" and my_role_of(org_id, u["id"]) != "admin" and managed(u["id"]) >= LIMITS["pages"]:
+                raise FormError(f"This person already manages {LIMITS['pages']} Pages, which is the most.")
             db.run("INSERT INTO org_staff (org_id,user_id,role) VALUES (?,?,?) ON CONFLICT (org_id,user_id) DO UPDATE SET role=excluded.role", org_id, u["id"], choice("role", ("admin", "recruiter")))
             notify([u["id"]], f"You now work on the page of {o['name']}", url_for("jobs.org", org_id=org_id), "green")
         elif do == "unstaff":
@@ -178,7 +193,7 @@ def org(org_id):
     if role:
         claims = db.all("SELECT i.id,i.title,i.starts,i.ends,u.names,u.username FROM items i JOIN users u ON u.id=i.user_id WHERE i.org_id=? AND i.status='asked' ORDER BY i.id", org_id)
         team = db.all(f"SELECT {USER},s.role FROM org_staff s JOIN users u ON u.id=s.user_id WHERE s.org_id=? ORDER BY u.names", org_id)
-        blocks += [note(join(a("Publish an opportunity", "jobs.write", org=org_id), a("Our opportunities", "jobs.ours", org_id=org_id)), "blue"), note("The checker answered: " + o["answer"], "gold") if o["answer"] else None,
+        blocks += [note(join(a("Publish an opportunity", "jobs.write", org=org_id), a("Our opportunities and best candidates", "jobs.ours", org_id=org_id), a("Offer a service", "places.services", org=org_id), a("Sell a product", "market.sell", org=org_id)), "blue"), note("The checker answered: " + o["answer"], "gold") if o["answer"] else None,
                    table("People who ask you to confirm their work here", ["Claim", ""], [[stack(join(c["names"]), f"{c['title']}, {c['starts'] or '?'} to {c['ends'] or 'now'}"), join(act("It is true", url, "green", do="yes", id=c["id"]), act("I cannot confirm", url, "ghost", do="no", id=c["id"]))] for c in claims]) if claims else None]
         if role == "admin":
             f = lambda nm, l, t="text", r=False: field(nm, l, t, r, o[nm])
@@ -186,7 +201,17 @@ def org(org_id):
                        form("Change the page", url, [field("do", "", "hidden", value="edit"), f("about", "What it does", "textarea", True), f("site", "Website", "url"), f("place", "Place", r=True), f("size", "How many people"), field("file", "Logo", "file", False, accept="image/*")]),
                        table("People who manage this page", ["Person", ""], [[stack(t["names"], t["role"]), act("Remove", url, "ghost", do="unstaff", id=t["id"])] for t in team]), form("Add a person", url, [field("do", "", "hidden", value="staff"), field("username", "Username of a connection"), field("role", "Role", "select", options=[("recruiter", "Publishes and reads applications"), ("admin", "Manages the page")])], "Add")]
     return page(o["name"], dict(block="org", o=o, face=org_face(o), status=confirmed(o["status"]), kind=ORGS[o["kind"]], rate=rate, n=n, follow=act("Stop following" if mine else "Follow", url_for("people.follow"), "ghost" if mine else "", kind="org", id=org_id) if me else "", report=a("Report", "trust.report", kind="org", target=org_id) if me else ""), *blocks,
-                cards("Open opportunities", [job_card(j) for j in jobs], "No open opportunity now."), *rating_blocks("org", org_id, bool(role)), note(act("Save or unsave", url_for("extras.save", kind="org", target=org_id), "ghost"), "blue") if me else None, cards("People confirmed here", [person_card(p) for p in people]) if people else None, dict(block="heading", text="Posts", link=""), posts(feed.load("p.org_id=?", org_id, limit=10), "No post yet."))
+                *page_offers(org_id), cards("Open opportunities", [job_card(j) for j in jobs], "No open opportunity now."), *rating_blocks("org", org_id, bool(role)), note(act("Save or unsave", url_for("extras.save", kind="org", target=org_id), "ghost"), "blue") if me else None, cards("People confirmed here", [person_card(p) for p in people]) if people else None, dict(block="heading", text="Posts", link=""), posts(feed.load("p.org_id=?", org_id, limit=10), "No post yet."))
+
+
+def page_offers(org_id):
+    """What this Page does and sells."""
+    db = get_db()
+    does = db.all("SELECT s.id,s.title,s.price,s.place,s.about FROM services s JOIN users u ON u.id=s.user_id WHERE s.org_id=? AND s.hidden=0 AND u.active=1 AND u.state='normal' ORDER BY s.id DESC LIMIT 20", org_id)
+    from .market import SELECT, tile
+    sells = db.all(SELECT + " WHERE p.org_id=? AND p.status='approved' AND p.hidden=0 AND u.active=1 AND u.state='normal' ORDER BY p.id DESC LIMIT 20", org_id)
+    return [cards("Services", [card(r["title"], url_for("places.service", row=r["id"]), r["price"], r["about"][:140], small=r["place"]) for r in does]) if does else None,
+            dict(block="goods", title="Products", rows=[tile(p) for p in sells], empty="") if sells else None]
 
 
 # ---------- opportunities ----------
@@ -211,7 +236,7 @@ def index():
                 cards("", [job_card(j) for j in rows], "No opportunity matches now. Make an alert and we tell you.", more),
                 form("Tell me when a new one matches", url_for("jobs.alert"), [field("words", "Word in the title, skills or place", value=q, maxlength=60), field("kind", "Type", "select", False, kind, [("", "Every type")] + list(JOBS.items()))], "Make an alert") if me else None,
                 table("My alerts", ["Word", ""], [[stack(r["words"], JOBS.get(r["kind"], "Every type")), act("Stop", url_for("jobs.alert"), "ghost", drop=r["id"])] for r in alerts]) if alerts else None,
-                actions=[("My applications", url_for("jobs.mine")), *([("What I published", url_for("jobs.ours", org_id=desk))] if (desk := me and db.val("SELECT o.id FROM orgs o JOIN org_staff s ON s.org_id=o.id AND s.user_id=? WHERE o.personal=1", me["id"])) else []), ("Publish", url_for("jobs.write"))] if me else [])
+                actions=[("My preferences", url_for("jobs.prefs")), ("My applications", url_for("jobs.mine")), *([("What I published", url_for("jobs.ours", org_id=desk))] if (desk := me and db.val("SELECT o.id FROM orgs o JOIN org_staff s ON s.org_id=o.id AND s.user_id=? WHERE o.personal=1", me["id"])) else []), ("Publish", url_for("jobs.write"))] if me else [])
 
 
 @bp.post("/opportunities/alert")
@@ -241,7 +266,7 @@ def write():
             oid = personal_desk(me)
         else:
             oid = row_id("org_id", "organisation", "SELECT 1 AS x FROM org_staff WHERE org_id=? AND user_id=?", me["id"])
-        new = dict(org_id=oid, by_id=me["id"], kind=choice("kind", JOBS, "type"), title=text("title", limit=160), place=text("place", limit=120), remote=choice("remote", REMOTE, "where the work is done"), pay=text("pay", "Pay or value", limit=200), duties=text("duties", "What the person will do", limit=6000), skills=text("skills", "Skills", False, 400), stages=text("stages", "Steps of the selection", limit=600), answer_days=whole("answer_days", "Days to answer", 1, 60), fee=text("fee", required=False, limit=400), sponsor=text("sponsor", required=False, limit=160), closes_on=day("closes_on", "Last day"), link=web_link("link", "Official page"), employer=text("employer", "Employer", False, 160), at=now())
+        new = dict(org_id=oid, by_id=me["id"], kind=choice("kind", JOBS, "type"), title=text("title", limit=160), place=text("place", limit=120), remote=choice("remote", REMOTE, "where the work is done"), pay=text("pay", "Pay or value", limit=200), duties=text("duties", "What the person will do", limit=6000), skills=text("skills", "Skills", False, 400), stages=text("stages", "Steps of the selection", limit=600), answer_days=whole("answer_days", "Days to answer", 1, 60), people=whole("people", "How many people", 1, 500) if request.form.get("people") else 1, fee=text("fee", required=False, limit=400), sponsor=text("sponsor", required=False, limit=160), closes_on=day("closes_on", "Last day"), link=web_link("link", "Official page"), employer=text("employer", "Employer", False, 160), at=now())
         if new["closes_on"] < today():
             raise FormError("The last day is in the past.")
         if len(new["pay"]) < 4 or new["pay"].lower().strip(" .") in ("negotiable", "secret", "confidential", "good salary", "attractive"):
@@ -271,12 +296,12 @@ def write():
             why = f", because it {bad[0]}." if bad else (", because it does not come from a confirmed Page." if o["personal"] else ", because the organisation is not confirmed yet.")
             flash("A checker reads it before it is shown" + why, "gold")
         return redirect(url_for("jobs.show", job_id=jid))
-    v = dict(old) if old else {"org_id": request.args.get("org", "me"), "answer_days": 14, "closes_on": later(21)}
+    v = dict(old) if old else {"people": 1, "org_id": request.args.get("org", "me"), "answer_days": 14, "closes_on": later(21)}
     if old and db.val("SELECT personal FROM orgs WHERE id=?", old["org_id"]):
         v["org_id"] = "me"
     f = lambda n, l, t="text", r=True, **k: field(n, l, t, r, v.get(n, ""), **k)
-    return page("Publish an opportunity", note("The checker wrote: " + old["review"], "gold") if old and old["review"] else None, form("The opportunity", url_for("jobs.write"), [*([field("id", "", "hidden", value=old["id"])] if old else []), f("org_id", "Who publishes", "select", options=[*[(o["id"], o["name"]) for o in mine_], ("me", "Myself, without a Page")], help="Without a Page, a checker reads the opportunity before it is shown."), f("employer", "Employer", r=False, help="Needed without a Page: a company, a family, a project or your own name."), f("kind", "Type", "select", options=list(JOBS.items())), f("title", "Title", maxlength=160), f("place", "Place"), f("remote", "Where the work is done", "select", options=list(REMOTE.items())),
-                f("pay", "Pay or value", help="Example: RWF 250,000 to 300,000 each month. Or: No pay, transport is given."), f("duties", "What the person will do", "textarea"), f("skills", "Skills", r=False, help="Separate with commas."), f("stages", "Steps of the selection", "textarea", help="Example: 1. We read the letter. 2. A talk of 30 minutes. 3. A small practical test, paid."), f("answer_days", "Every person receives an answer within how many days after the last day?", "number", min=1, max=60), f("closes_on", "Last day", "date"), f("fee", "Any cost for the person", r=False, help="Example: the person brings a laptop. Empty when there is none."), f("sponsor", "Paid placement or outside recruiter", r=False, help="Say who pays for this announcement, if somebody does."), f("link", "Official page", "url", False),
+    return page("Publish an opportunity", note("The checker wrote: " + old["review"], "gold") if old and old["review"] else None, form("The opportunity", url_for("jobs.write"), [*([field("id", "", "hidden", value=old["id"])] if old else []), f("org_id", "Who publishes", "select", options=[*[(o["id"], o["name"]) for o in mine_], ("me", "Myself, without a Page")], help="Without a Page, a checker reads the opportunity before it is shown."), f("employer", "Employer", r=False, help="Needed without a Page: a company, a family, a project or your own name."), f("kind", "Type", "select", options=list(JOBS.items())), f("title", "Title", maxlength=160), f("people", "How many people do you need?", "number", min=1, max=500), f("place", "Place"), f("remote", "Where the work is done", "select", options=list(REMOTE.items())),
+                f("pay", "Pay or value", help="Example: RWF 250,000 to 300,000 each month. Or: No pay, transport is given."), f("duties", "What the person will do", "textarea"), f("skills", "Skills", r=False, help="Separate with commas. Ingazi uses them to find the best candidates for your Page."), f("stages", "Steps of the selection", "textarea", help="Example: 1. We read the letter. 2. A talk of 30 minutes. 3. A small practical test, paid."), f("answer_days", "Every person receives an answer within how many days after the last day?", "number", min=1, max=60), f("closes_on", "Last day", "date"), f("fee", "Any cost for the person", r=False, help="Example: the person brings a laptop. Empty when there is none."), f("sponsor", "Paid placement or outside recruiter", r=False, help="Say who pays for this announcement, if somebody does."), f("link", "Official page", "url", False),
                 field("no_fee", "Nobody pays to apply, to be trained or to be hired", "checkbox")], "Send", open=True))
 
 
@@ -335,9 +360,10 @@ def show(job_id):
     from ..ui import og
     og(f"{who_offers(j)} · {j['place']} · Pay: {j['pay']} · Last day {j['closes_on']}. You never pay to apply.")
     return page(j["title"], note(join("Status:", pill(j["status"].replace("_", " "), TONE[j["status"]]), j["review"]), "gold") if role or j["status"] != "published" else None,
-                table("", ["", ""], [["Organisation", join(a(j["org"], "jobs.org", org_id=j["org_id"]), confirmed(j["org_status"])) if not j["org_personal"] else join(j["employer"] or "Private employer", pill("Posted by a member, read by a checker", "gold"), a("See who posted", "jobs.org", org_id=j["org_id"]))], ["Type", JOBS[j["kind"]]], ["Place", f"{j['place']}, {REMOTE[j['remote']].lower()}"], ["Pay", j["pay"]], ["Last day", j["closes_on"]], ["You receive an answer before", later(j["answer_days"], j["closes_on"])], ["How often they answer in time", f"{rate}% of {n}" if rate is not None else "No history yet"], *([["Cost for you", j["fee"]]] if j["fee"] else []), *([["Paid placement", j["sponsor"]]] if j["sponsor"] else [])]),
+                table("", ["", ""], [["Organisation", join(a(j["org"], "jobs.org", org_id=j["org_id"]), confirmed(j["org_status"])) if not j["org_personal"] else join(j["employer"] or "Private employer", pill("Posted by a member, read by a checker", "gold"), a("See who posted", "jobs.org", org_id=j["org_id"]))], ["Type", JOBS[j["kind"]]], ["Place", f"{j['place']}, {REMOTE[j['remote']].lower()}"], ["People needed", j["people"]], ["Pay", j["pay"]], ["Last day", j["closes_on"]], ["You receive an answer before", later(j["answer_days"], j["closes_on"])], ["How often they answer in time", f"{rate}% of {n}" if rate is not None else "No history yet"], *([["Cost for you", j["fee"]]] if j["fee"] else []), *([["Paid placement", j["sponsor"]]] if j["sponsor"] else [])]),
                 dict(block="text", title="What you will do", body=j["duties"]), dict(block="text", title="Steps of the selection", body=j["stages"]),
                 note(join("Skills:", *[pill(s, "green" if s.lower() in have else "blue") for s in skills], *(["Green ones are on your profile."] if have else [])), "blue") if skills else None,
+                own_fit(j, me) if me and not role else note(join(a("See the best candidates", "jobs.best", job_id=job_id), a("Applications", "jobs.applicants", job_id=job_id)), "green") if role and not j["org_personal"] and j["status"] == "published" else None,
                 note(outside("Official page of this opportunity", j["link"]), "blue") if j["link"] else None,
                 note("This is an investment, and you can lose all the money. Ingazi does not recommend it and does not hold money.", "red") if j["kind"] == "invest" else None,
                 note(join("You applied on", mine_["at"][:10], pill(APPLY[mine_["status"]], "blue"), mine_["reason"], act("Withdraw", url, "ghost", confirm="Withdraw your application?", do="withdraw") if mine_["status"] not in ("withdrawn", "declined") else ""), "green") if mine_ else
@@ -358,8 +384,9 @@ def ours(org_id):
     if not my_role(org_id):
         abort(403)
     db = get_db()
+    personal = db.val("SELECT personal FROM orgs WHERE id=?", org_id)
     rows = db.all("SELECT j.*,(SELECT COUNT(*) FROM applies p WHERE p.job_id=j.id AND p.status<>'withdrawn') AS n,(SELECT COUNT(*) FROM applies p WHERE p.job_id=j.id AND p.status IN ('sent','seen')) AS w FROM jobs j WHERE j.org_id=? ORDER BY j.id DESC", org_id)
-    return page("Our opportunities", table("", ["Title", "Status", "Applications", "Without an answer"], [[a(r["title"], "jobs.show", job_id=r["id"]), pill(r["status"].replace("_", " "), TONE[r["status"]]), a(r["n"], "jobs.applicants", job_id=r["id"]), r["w"]] for r in rows]), actions=[("Publish", url_for("jobs.write", org=org_id))])
+    return page("Our opportunities", table("", ["Title", "Status", "Applications", "Without an answer", "Candidates"], [[a(r["title"], "jobs.show", job_id=r["id"]), pill(r["status"].replace("_", " "), TONE[r["status"]]), a(r["n"], "jobs.applicants", job_id=r["id"]), r["w"], a("Best candidates", "jobs.best", job_id=r["id"]) if r["status"] == "published" and r["closes_on"] >= today() and not personal else ""] for r in rows]), actions=[("Publish", url_for("jobs.write", org=org_id))])
 
 
 @bp.route("/opportunities/<int:job_id>/applications", methods=["GET", "POST"])
@@ -380,13 +407,72 @@ def applicants(job_id):
         notify([p["user_id"]], f"{j['title']}: {APPLY[status]}", url_for("jobs.mine"), "green" if status in ("talk", "offer") else "blue")
         return redirect(url_for("jobs.applicants", job_id=job_id))
     rows = db.all(f"SELECT p.id AS pid,p.letter,p.status,p.reason,p.at,{USER} FROM applies p JOIN users u ON u.id=p.user_id WHERE p.job_id=? AND p.status<>'withdrawn' AND u.active=1 ORDER BY p.id", job_id)
-    blocks = []
+    blocks, data = [], match.people_data([r["id"] for r in rows]) if rows else {}
     for r in rows:
         f = file_of("apply", r["pid"])
+        fits = match.fit(j, db.one("SELECT id,headline,about,place,open_to,open_who FROM users WHERE id=?", r["id"]), data[r["id"]])
         skills = ", ".join(s["name"] for s in db.all("SELECT name FROM skills WHERE user_id=? ORDER BY name LIMIT 12", r["id"]))
-        blocks += [cards("", [card(r["names"], url_for("people.profile", username=r["username"]), r["headline"], r["letter"], face(r), [pill(APPLY[r["status"]], "blue")], [a(f["name"], "files.show", file_id=f["id"])] if f else [], "Skills: " + (skills or "none on the profile"))]),
+        blocks += [cards("", [card(r["names"], url_for("people.profile", username=r["username"]), r["headline"], r["letter"], face(r), [pill(APPLY[r["status"]], "blue"), pill(f"{match.level(fits['points'])[0]}, {fits['points']} of 100", match.level(fits["points"])[1])], [a(f["name"], "files.show", file_id=f["id"])] if f else [], "Skills: " + (skills or "none on the profile"))]),
                    form(f"Answer {r['names']}", url_for("jobs.applicants", job_id=job_id), [field("id", "", "hidden", value=r["pid"]), field("status", "Answer", "select", options=[("talk", "Invite to talk"), ("offer", "Offer"), ("declined", "Not selected"), ("seen", "Only mark as read")]), field("reason", "Words to the person", "textarea", False, help="A refusal needs a true reason that helps the person next time.")], "Send the answer", tone="green")]
-    return page("Applications: " + j["title"], note(f"In the order they came. Nobody can pay to stand higher. You promised an answer before {later(j['answer_days'], j['closes_on'])}.", "gold"), *blocks, None if rows else note("No application yet.", "blue"))
+    return page("Applications: " + j["title"], note(f"In the order they came. Nobody can pay to stand higher. The match only compares words of the profile with this opportunity: read each person before you decide. You promised an answer before {later(j['answer_days'], j['closes_on'])}.", "gold"), *blocks, None if rows else note("No application yet.", "blue"))
+
+
+# ---------- the best candidates ----------
+def own_fit(j, me):
+    """The same points that a Page would see, shown to the person first, with what is missing."""
+    f = match.fit(j, me, match.people_data([me["id"]])[me["id"]])
+    name, tone = match.level(f["points"])
+    return note(join(pill(f"{name}, {f['points']} of 100", tone), "You have: " + "; ".join(f["why"]) + "." if f["why"] else "Your profile says nothing about this work yet.", "Not on your profile: " + ", ".join(f["missing"]) + "." if f["missing"] else "", a("Improve my profile", "people.mine"), "Only you see this."), "blue")
+
+
+@bp.route("/opportunities/<int:job_id>/candidates", methods=["GET", "POST"])
+@need()
+def best(job_id):
+    db, me = get_db(), g.user
+    j = db.one("SELECT j.*,o.name AS org,o.personal AS org_personal FROM jobs j JOIN orgs o ON o.id=j.org_id WHERE j.id=? AND o.hidden=0", job_id) or abort(404)
+    if my_role(j["org_id"]) not in ("admin", "recruiter"):
+        abort(403)
+    if j["org_personal"] or j["status"] != "published" or j["closes_on"] < today():
+        raise FormError("Candidates are found for open opportunities of a Page." if j["org_personal"] else "This opportunity is not open.")
+    url, found = url_for("jobs.best", job_id=job_id), match.candidates(j)
+    asked = {r["user_id"] for r in db.all("SELECT user_id FROM invites WHERE job_id=?", job_id)}
+    if request.method == "POST":
+        may_reach()
+        uid = row_id("user_id", "person", "SELECT 1 AS x FROM users WHERE id=?")
+        if uid not in {f["id"] for f in found}:
+            raise FormError("This person is not in the list any more.")
+        if len(asked) >= 30:
+            raise FormError("30 invitations for one opportunity is the limit.")
+        if uid not in asked:
+            db.add("invites", job_id=job_id, user_id=uid, by_id=me["id"], at=now())
+            notify([uid], f"{j['org']} invites you to apply: {j['title']}", url_for("jobs.show", job_id=job_id), "green")
+        flash("Invited. The person decides to apply or not.", "green")
+        return redirect(url)
+    rows = []
+    for f in found:
+        name, tone = match.level(f["points"])
+        rows.append(card(f["names"], url_for("people.profile", username=f["username"]), f["headline"], "Fits: " + "; ".join(f["why"]) + ("\nNot on the profile: " + ", ".join(f["missing"]) if f["missing"] else ""), face(f), [pill(f"{name}, {f['points']} of 100", tone)] + ([pill("Invited", "green")] if f["id"] in asked else []), [] if f["id"] in asked else [act("Invite to apply", url, "green", user_id=f["id"])], f["place"]))
+    return page("Best candidates", note("Points: skills 50, experience 20, place 10, job preferences 20. A skill that somebody confirmed counts more. Name, photo, age and gender never count. The list helps you to look; you decide.", "gold"),
+                cards("", rows, "Nobody matches yet. Write the skills of this opportunity in simple words, separated by commas."), sub=f"{j['title']} · {j['org']}", actions=[("The opportunity", url_for("jobs.show", job_id=job_id)), ("Applications", url_for("jobs.applicants", job_id=job_id))])
+
+
+@bp.route("/opportunities/preferences", methods=["GET", "POST"])
+@need()
+def prefs():
+    """What a member wants. A Page sees it only as a reason in its list of candidates."""
+    db, me = get_db(), g.user
+    if request.method == "POST":
+        kinds = " ".join(k for k in request.form.getlist("kinds") if k in JOBS)
+        remote = request.form.get("remote") if request.form.get("remote") in REMOTE else ""
+        db.run("INSERT INTO wants (user_id,kinds,remote,places,at) VALUES (?,?,?,?,?) ON CONFLICT (user_id) DO UPDATE SET kinds=excluded.kinds,remote=excluded.remote,places=excluded.places,at=excluded.at", me["id"], kinds, remote, text("places", "Places", False, 200), now())
+        db.update("users", me["id"], findable=int(bool(request.form.get("findable"))))
+        flash("Saved.", "green")
+        return redirect(url_for("jobs.prefs"))
+    w = db.one("SELECT * FROM wants WHERE user_id=?", me["id"]) or dict(kinds="", remote="", places="")
+    hidden = me["door"] == "links" or not me["searchable"]
+    return page("My job preferences", note("Your profile is closed to members or to search, so Pages do not see you among candidates.", "gold") if hidden else None,
+                form("What do you look for?", url_for("jobs.prefs"), [field("kinds", "Types", "checks", False, w["kinds"].split(), list(JOBS.items())), field("remote", "Where", "select", False, w["remote"], [("", "Anywhere")] + list(REMOTE.items())), field("places", "Places", required=False, value=w["places"], maxlength=200, help="Example: Kigali, Huye, Musanze"), field("findable", "Pages can find me as a candidate", "checkbox", False, me["findable"])], "Save", open=True),
+                note("A Page sees what members can already read on your profile, and these preferences when they fit. It never sees what you saved, liked or applied for elsewhere.", "blue"))
 
 
 # ---------- the checkers ----------

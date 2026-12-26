@@ -5,7 +5,7 @@ from flask import Blueprint, Response, abort, flash, g, redirect, render_templat
 
 from .. import feed
 from ..db import get_db
-from ..helpers import FormError, choice, log, moment, notify, now, row_id, text, today, web_link, whole
+from ..helpers import FormError, choice, file_of, log, moment, notify, now, row_id, save_file, text, today, web_link, whole
 from ..people import USER, door_open, ids, linked, reachable, walled
 from ..rules import signs
 from ..security import may_reach, need
@@ -237,7 +237,9 @@ def services():
         new = dict(title=text("title", limit=140), about=text("about", "What you do", limit=2500), price=text("price", limit=120), place=text("place", required=False, limit=120))
         if signs(*new.values()):
             raise FormError("This text has a warning sign: it " + signs(*new.values())[0] + ". Change it first.")
-        sid = db.insert("services", user_id=me["id"], at=now(), **new)
+        from .market import page_choice
+        sid = db.insert("services", user_id=me["id"], org_id=page_choice(), hours=text("hours", "When", False, 120), at=now(), **new)
+        save_file("service", sid, images_only=True)
         return redirect(url_for("places.service", row=sid))
     q, place = request.args.get("q", "").strip()[:60], places_filter.chosen()
     where, params = places_filter.clauses(place, "s.place")
@@ -245,11 +247,14 @@ def services():
         where.append("(LOWER(s.title) LIKE ? OR LOWER(s.about) LIKE ?)")
         params += [f"%{q.lower()}%"] * 2
     extra = "".join(" AND " + w for w in where)
-    rows = db.all(f"SELECT s.*,u.names,u.photo_id,u.id AS uid,(SELECT COUNT(*) FROM orders o WHERE o.service_id=s.id AND o.status='done') AS n,(SELECT COUNT(*) FROM orders o WHERE o.service_id=s.id AND o.again='yes') AS yes FROM services s JOIN users u ON u.id=s.user_id WHERE s.hidden=0 AND u.active=1 AND u.state='normal' AND s.user_id NOT IN ({ids(walled())}) {extra} ORDER BY (s.featured_until>=?) DESC, s.id DESC LIMIT 100", *params, today())
+    from .market import _my_pages
+    mine = _my_pages() if me else []
+    rows = db.all(f"SELECT s.*,(SELECT name FROM orgs x WHERE x.id=s.org_id AND x.hidden=0) AS org,u.names,u.photo_id,u.id AS uid,(SELECT COUNT(*) FROM orders o WHERE o.service_id=s.id AND o.status='done') AS n,(SELECT COUNT(*) FROM orders o WHERE o.service_id=s.id AND o.again='yes') AS yes FROM services s JOIN users u ON u.id=s.user_id WHERE s.hidden=0 AND u.active=1 AND u.state='normal' AND s.user_id NOT IN ({ids(walled())}) {extra} ORDER BY (s.featured_until>=?) DESC, s.id DESC LIMIT 100", *params, today())
     work = db.all("SELECT o.*,s.title,c.names AS client,p.names AS provider FROM orders o JOIN services s ON s.id=o.service_id JOIN users c ON c.id=o.client_id JOIN users p ON p.id=s.user_id WHERE o.client_id=? OR s.user_id=? ORDER BY o.id DESC LIMIT 30", me["id"], me["id"]) if me else []
-    return page("Services", places_filter.block(place, q), cards("", [card(r["title"], url_for("places.service", row=r["id"]), f"{r['names']} · {r['price']}", r["about"][:140], face({"photo_id": r["photo_id"], "names": r["names"], "id": r["uid"]}), small=(f"{r['yes']} of {r['n']} clients would ask again" if r["n"] else "No finished work yet") + (f" · {r['place']}" if r["place"] else "") + (" · Featured (paid)" if r["featured_until"] >= today() else "")) for r in rows], "No service yet."),
+    return page("Services", places_filter.block(place, q), cards("", [card(r["title"], url_for("places.service", row=r["id"]), f"{r['org'] or r['names']} · {r['price']}", r["about"][:140], face({"photo_id": r["photo_id"], "names": r["names"], "id": r["uid"]}), small=(f"{r['yes']} of {r['n']} clients would ask again" if r["n"] else "No finished work yet") + (f" · {r['place']}" if r["place"] else "") + (" · Featured (paid)" if r["featured_until"] >= today() else "")) for r in rows], "No service yet."),
                 table("My agreements", ["Work", "Status"], [[stack(a(o["title"], "places.service", row=o["service_id"]), f"{o['client']} and {o['provider']}"), pill(o["status"])] for o in work]) if work else None,
-                form("Offer a service", url_for("places.services"), [field("title", "Title", maxlength=140, help="Example: I repair inverters and solar systems"), field("about", "What you do, and what you do not do", "textarea"), field("price", "Price", help="An amount or a clear way to count it."), field("place", "Where", required=False)], "Publish") if me else note(a("Sign in to offer a service", "auth.login"), "blue"))
+                note(join("A Page shows your services, your posts and your work together, and it can publish work to hire a team.", a("My Pages", "jobs.my_pages")), "blue") if me and not mine else None,
+                form("Offer a service", url_for("places.services"), [field("title", "Title", maxlength=140, help="Example: I repair inverters and solar systems"), field("about", "What you do, and what you do not do", "textarea"), field("price", "Price", help="An amount or a clear way to count it."), field("place", "Where", required=False), field("hours", "When", required=False, maxlength=120, help="Example: Monday to Saturday, 8:00 to 17:00"), field("file", "Photo of your work", "file", False, accept="image/*"), field("org_id", "Who offers it", "select", False, request.args.get("org", ""), [("", "Myself")] + [(o["id"], o["name"]) for o in mine])], "Publish", open=bool(request.args.get("org"))) if me else note(a("Sign in to offer a service", "auth.login"), "blue"))
 
 
 @bp.route("/services/<int:row>", methods=["GET", "POST"])
@@ -257,7 +262,7 @@ def service(row):
     from .extras import rating_blocks
     """A review exists only when both people say that the work happened."""
     db, me = get_db(), g.user
-    s = db.one("SELECT s.*,u.names,u.username,u.active FROM services s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.hidden=0", row)
+    s = db.one("SELECT s.*,(SELECT name FROM orgs x WHERE x.id=s.org_id AND x.hidden=0) AS org,u.names,u.username,u.active FROM services s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.hidden=0", row)
     if not s or not s["active"] or s["user_id"] in walled():
         abort(404)
     own, url = bool(me) and s["user_id"] == me["id"], url_for("places.service", row=row)
@@ -304,7 +309,7 @@ def service(row):
             blocks.append(form("The work is finished. How was it?", url, [field("do", "", "hidden", value="done"), hid, field("again", "Would you ask this person again?", "select", options=[("", "Choose"), ("yes", "Yes"), ("no", "No")]), field("body", "What was good, and what can be better?", "textarea")], "Confirm and publish the review", open=True, tone="green"))
         elif o["client_id"] == me["id"] and o["status"] != "done":
             blocks.append(note(join("Your request:", pill(o["status"])), "blue"))
-    return page(s["title"], table("", ["", ""], [["By", join(who(s))], ["Price", s["price"]], ["Where", s["place"] or "Ask"]]), dict(block="text", title="", body=s["about"]), *blocks,
+    return page(s["title"], dict(block="photos", rows=[url_for("files.show", file_id=pic["id"])], title=s["title"]) if (pic := file_of("service", row)) else None, table("", ["", ""], [["By", join(a(s["org"], "jobs.org", org_id=s["org_id"]) if s["org"] else "", who(s))], ["Price", s["price"]], ["Where", s["place"] or "Ask"], ["When", s["hours"] or "Ask"]]), dict(block="text", title="", body=s["about"]), *blocks,
                 note(a("Sign in to ask for this service", "auth.login"), "blue") if not me else None if own else form("Ask for this service", url, [field("do", "", "hidden", value="ask"), field("body", "What you need, where and when", "textarea")], "Send", note="Ingazi does not hold money. Agree on the price in writing, and pay after you see the work."),
                 table("Reviews from finished work", ["Client", "Review"], [[stack(r["names"], "Would ask again" if r["again"] == "yes" else "Would not ask again"), r["review"] + (f"\n\nAnswer: {r['reply']}" if r["reply"] else "")] for r in done], "No finished work yet. A review needs real work that both people confirmed."),
                 *[form(f"Answer the review of {r['names']}", url, [field("do", "", "hidden", value="reply"), field("id", "", "hidden", value=r["id"]), field("body", "Your answer", "textarea")], "Publish") for r in done if own and not r["reply"]],

@@ -7,7 +7,7 @@ import zipfile
 from datetime import datetime, timedelta
 
 import test_ingazi as base
-from test_ingazi import NEW, Person
+from test_ingazi import NEW, PW, Person
 from ingazi import human
 from ingazi.bonds import sweep
 from ingazi.db import Database
@@ -19,6 +19,10 @@ def said(n, start=0):
     """A message of n different, ordinary words."""
     a, b = "bcdfgklmnprst", "aeiou"
     return " ".join(f"{a[(i + start) % 13]}{b[i % 5]}{a[(i // 13) % 13]}{b[(i // 5 + start) % 5]}{a[(i // 65) % 13]}a" for i in range(n))
+
+
+def base_day(n):
+    return (datetime.now() + timedelta(days=n)).strftime("%Y-%m-%d")
 
 
 class RealTest(base.IngaziTest):
@@ -281,6 +285,218 @@ class RealTest(base.IngaziTest):
             self.assertIn('href="/app"', page)
         self.assertIn("Add to Home Screen", g.get("/app"))
         self.assertIn("Download the app", a.get("/app"))
+
+    # ---------- Pages, candidates, services ----------
+    def old(self, *names):
+        for n in names:
+            self.change("UPDATE users SET joined_at='2025-01-01 10:00' WHERE username=?", n)
+
+    def open_page(self, p, name, **more):
+        return int(p.ok("/organisations", **{"name": name, "kind": "provider", "about": "We repair", "place": "Kigali", **more}).location.split("/")[-1])
+
+    def test_upgrade_opens_pages_and_three_is_the_most(self):
+        p, admin = self.join("up1"), self.who("admin")
+        self.assertIn("6 months", p.refused("/organisations", name="Early", kind="trader", about="x", place="Huye"))
+        p.post("/team", do="upgrade", username="up1", days="30", why="me")
+        self.assertEqual(self.val("SELECT premium_until FROM users WHERE username='up1'"), "", "nobody upgrades himself")
+        admin.ok("/team", do="upgrade", username="up1", days="30", why="paid by hand")
+        ids = [self.open_page(p, f"Upgraded {n}") for n in range(3)]
+        self.assertIn("3 Pages", p.refused("/organisations", name="Fourth", kind="trader", about="x", place="Huye"))
+        # the limit counts managed Pages, so a friend cannot make you manage a fourth
+        q = self.join("up2")
+        self.old("up2")
+        self.befriend("up1", "up2")
+        o = self.open_page(q, "Friend page")
+        self.assertIn("already manages 3", q.refused(f"/organisations/{o}", do="staff", username="up1", role="admin"))
+        q.ok(f"/organisations/{o}", do="staff", username="up1", role="recruiter")
+        self.assertIn("Upgraded 0", p.get("/pages"))
+        self.assertTrue(ids)
+
+    def job(self, p, o, **more):
+        r = p.ok("/opportunities/write", **{"org_id": o, "kind": "job", "title": "Solar technician", "place": "Musanze", "remote": "onsite", "pay": "RWF 200,000 each month", "duties": "Install and repair solar panels and batteries on roofs", "skills": "Soldering, Solar wiring", "stages": "One talk", "answer_days": 10, "closes_on": base_day(20), "no_fee": "1", "people": 3, **more})
+        return int(r.location.split("/")[-1])
+
+    def test_best_candidates(self):
+        boss, good, weak, shy, off = (self.join(n) for n in ("bc1", "bc2", "bc3", "bc4", "bc5"))
+        self.old("bc1")
+        o = self.open_page(boss, "Sun Works")
+        self.change("UPDATE orgs SET status='confirmed' WHERE id=?", o)
+        db = Database(self.url)
+        for n in ("bc2", "bc4", "bc5"):
+            for skill in ("Soldering", "Solar wiring"):
+                db.insert("skills", user_id=self.uid(n), name=skill)
+        db.insert("skills", user_id=self.uid("bc3"), name="Singing")
+        db.commit(); db.close()
+        self.change("UPDATE users SET place='Musanze', headline='I repair solar batteries' WHERE username='bc2'")
+        self.change("UPDATE users SET door='links' WHERE username='bc4'")
+        off.ok("/opportunities/preferences", places="Musanze")  # the box "Pages can find me" is empty
+        good.ok("/opportunities/preferences", places="Musanze", kinds="job", remote="onsite", findable="1")
+        j = self.job(boss, o)
+        url = f"/opportunities/{j}/candidates"
+        page = boss.get(url)
+        self.assertIn("/p/bc2", page)
+        for hidden in ("bc3", "bc4", "bc5", "bc1"):
+            self.assertNotIn(f'"/p/{hidden}"', page.split("<main", 1)[1], hidden)
+        self.assertIn("looks for: job", page)
+        good.get(url, 403)
+        boss.refused(url, user_id=self.uid("bc4"))
+        boss.ok(url, user_id=self.uid("bc2"))
+        boss.ok(url, user_id=self.uid("bc2"))
+        self.assertEqual(self.val("SELECT COUNT(*) FROM invites"), 1)
+        self.assertIn("invites you to apply", good.get("/alerts"))
+        self.assertIn("Only you see this", good.get(f"/opportunities/{j}"))
+        self.assertIn("Not on your profile: Soldering", weak.get(f"/opportunities/{j}"))
+        good.ok(f"/opportunities/{j}", do="apply", letter="I repaired ten systems")
+        self.assertIn("of 100", boss.get(f"/opportunities/{j}/applications"))
+        self.assertNotIn('"/p/bc2"', boss.get(url).split("<main", 1)[1], "who applied is not a candidate to find")
+        # a member without a Page can publish, but only Pages search for people
+        k = self.job(weak, "me", employer="My family")
+        self.change("UPDATE jobs SET status='published' WHERE id=?", k)
+        weak.refused(f"/opportunities/{k}/candidates", user_id=self.uid("bc2"))
+
+    def test_points_never_use_who_a_person_is(self):
+        from ingazi import match
+        with self.app.test_request_context():
+            job = dict(kind="job", title="Baker", duties="Bake bread every morning", skills="Baking, Python", place="Huye", remote="onsite")
+            u = dict(id=1, headline="Baker of bread", about="", place="Huye", open_to="", open_who="nobody")
+            a = match.fit(job, u, dict(skills={"Baking": 1}, items=[], want=None))
+            b = match.fit(job, u, dict(skills={"baking": 4}, items=[], want=None))
+            self.assertGreater(b["points"], a["points"], "a confirmed skill counts more")
+            self.assertEqual(a["missing"], ["Python"])
+            self.assertEqual(a, match.fit(job, dict(u, names="X", photo_id=5, id=9), dict(skills={"Baking": 1}, items=[], want=None)))
+            full = match.fit(dict(job, skills="Baking"), dict(u, about="bake bread every morning huye oven flour", open_to="work", open_who="members"), dict(skills={"Baking": 4}, items=[], want=dict(kinds="job", remote="onsite", places="")))
+            self.assertLessEqual(full["points"], 100)
+
+    def test_a_service_belongs_to_a_page(self):
+        p, q = self.join("sv1"), self.join("sv2")
+        self.old("sv1")
+        o = self.open_page(p, "Fix It Fast")
+        p.ok("/services", title="Inverter repair", about="I repair", price="RWF 5,000", org_id=o, hours="Monday to Friday")
+        self.assertIn("Inverter repair", q.get(f"/organisations/{o}"))
+        self.assertIn("Fix It Fast", q.get("/services"))
+        q.refused("/services", title="False", about="I repair", price="RWF 5,000", org_id=o)
+
+    # ---------- market ----------
+    def product(self, p, **more):
+        r = p.ok("/market", **{"kind": "agriculture", "title": "Dry beans", "about": "Clean", "price": 800, "unit": "kg", "qty": 100, "least": 5, "quality": "first", "brand": "Umusaruro", "delivers": "1", "district": "Huye", **more})
+        i = int(r.location.split("/")[-1])
+        self.change("UPDATE products SET status='approved' WHERE id=?", i)
+        return i
+
+    def test_an_order_with_a_deliverer(self):
+        s, b, k, x = (self.join(n) for n in ("or1", "or2", "or3", "or4"))
+        i = self.product(s)
+        page = b.get(f"/market/{i}")
+        for word in ("100 kg left", "Umusaruro", "Farm produce, first grade", "Smallest order"):
+            self.assertIn(word, page)
+        b.refused(f"/market/{i}", do="buy", qty=2, way="pick", address="Huye")
+        b.refused(f"/market/{i}", do="buy", qty=101, way="pick", address="Huye")
+        s.refused(f"/market/{i}", do="buy", qty=5, way="pick", address="Huye")
+        url = b.ok(f"/market/{i}", do="buy", qty=60, way="deliver", address="Ngoma").location
+        o = int(url.split("/")[-1])
+        row = lambda: self.db("SELECT * FROM buys WHERE id=?", o)
+        code = row()["code"]
+        self.assertIn(code, b.get(url))
+        self.assertNotIn(f">{code}<", s.get(url), "only the buyer knows the code")
+        x.get(url, 404)
+        b.refused(url, do="accept")
+        s.ok(url, do="accept")
+        self.assertEqual(self.val("SELECT qty FROM products WHERE id=?", i), 40)
+        # deliverers must be known and approved
+        self.assertIn("Verify your identity", k.refused("/market/deliverers", vehicle="moto", plate="RA 1", districts="Huye", price="RWF 500"))
+        self.change("INSERT INTO id_checks (user_id,status,at) VALUES (?,'approved','2026-01-01 10:00')", self.uid("or3"))
+        k.refused("/market/deliverers", vehicle="moto", districts="Huye", price="RWF 500")
+        k.ok("/market/deliverers", vehicle="moto", plate="RA 1", districts="Huye", price="RWF 500")
+        s.refused(url, do="call", carrier_id=self.uid("or3"), fee=500)
+        self.assertNotIn("/p/or3", b.get("/market/deliverers"))
+        self.who(self.val("SELECT username FROM users WHERE staff LIKE '%checker%' LIMIT 1")).ok("/market/desk", do="approve", who=self.uid("or3"))
+        self.assertIn("/p/or3", b.get("/market/deliverers?district=Huye"))
+        self.assertNotIn("/p/or3", b.get("/market/deliverers?district=Rubavu"))
+        self.assertNotIn("RA 1", b.get("/market/deliverers"), "only the checker sees the plate")
+        s.ok(url, do="call", carrier_id=self.uid("or3"), fee=500)
+        k.ok(url, do="take"), k.ok(url, do="goods")
+        self.assertNotIn(f">{code}<", k.get(url))
+        s.refused(url, do="cancel", reason="late")
+        k.refused(url, do="code", code="0000")
+        k.ok(url, do="code", code=code)
+        self.assertEqual(row()["status"], "done")
+        self.assertIn("1 received", b.get("/market/deliverers"))
+
+    def test_stock_comes_back_and_never_goes_below_zero(self):
+        s, a, b = self.join("st1"), self.join("st2"), self.join("st3")
+        i = self.product(s, qty=10, least=1)
+        ua = a.ok(f"/market/{i}", do="buy", qty=8, way="pick", address="Huye").location
+        ub = b.ok(f"/market/{i}", do="buy", qty=8, way="pick", address="Huye").location
+        s.ok(ua, do="accept")
+        self.assertIn("this quantity", s.refused(ub, do="accept"))
+        self.assertEqual(self.val("SELECT qty FROM products WHERE id=?", i), 2)
+        a.ok(ua, do="cancel", reason="I travel")
+        self.assertEqual(self.val("SELECT qty FROM products WHERE id=?", i), 10)
+        a.refused(ua, do="cancel", reason="again")
+        self.assertEqual(self.val("SELECT qty FROM products WHERE id=?", i), 10)
+        s.ok(ub, do="accept")
+        for n in range(5):
+            s.refused(ub, do="code", code="1")
+        self.assertIn("Too many", s.refused(ub, do="code", code=self.val("SELECT code FROM buys WHERE id=?", int(ub.split("/")[-1]))))
+        b.ok(ub, do="got")
+        s.ok(f"/market/{i}", do="stock", qty=0)
+        self.assertIn("Sold out", a.get(f"/market/{i}"))
+        a.refused(f"/market/{i}", do="buy", qty=1, way="pick", address="Huye")
+
+    def test_wanted(self):
+        s, b, x = self.join("wa1"), self.join("wa2"), self.join("wa3")
+        i = self.product(s, title="Yellow maize flour")
+        url = b.ok("/market/wanted", title="Maize flour for a school", about="Fine", amount="50 kg", price=700, district="Huye", until=base_day(5)).location
+        self.assertIn("wants to buy", s.get("/alerts"))
+        b.refused(url, do="offer", price=1, words="me")
+        s.ok(url, do="offer", price=650, words="Ready on Monday", product_id=i)
+        self.assertIn("Ready on Monday", b.get(url))
+        self.assertNotIn("Ready on Monday", x.get(url), "an offer is private")
+        x.refused(url, do="stop")
+        b.refused("/market/wanted", title="Old", about="x", district="Huye", until="2020-01-01")
+        b.ok(url, do="stop")
+        s.get(url, 404)
+
+    def test_closing_an_account_ends_its_orders(self):
+        s, b = self.join("ce1"), self.join("ce2")
+        i = self.product(s, qty=10, least=1)
+        url = b.ok(f"/market/{i}", do="buy", qty=4, way="pick", address="My house").location
+        s.ok(url, do="accept")
+        b.ok("/my-data", old=NEW, sure="1")
+        self.assertEqual(self.val("SELECT qty FROM products WHERE id=?", i), 10)
+        self.assertEqual(self.db("SELECT status,address FROM buys WHERE id=?", int(url.split("/")[-1])), {"status": "cancelled", "address": ""})
+
+    def test_new_pages_open(self):
+        a = self.who("aline")
+        for url in ("/market", "/market?kind=agriculture", "/market/sell", "/market/orders", "/market/wanted", "/market/deliverers", "/opportunities/preferences", "/pages", "/services", "/settings"):
+            a.get(url)
+        for url in ("/market", "/market/wanted", "/market/deliverers"):
+            Person(self.app).get(url)
+        self.assertIn('data-whole', Person(self.app).get("/join") if Person(self.app).c.get("/join").status_code == 200 else Person(self.app).get("/register"))
+
+    def test_admin_adds_staff(self):
+        admin, p = self.who("admin"), self.join("sf1")
+        role = lambda: self.val("SELECT staff FROM users WHERE username='sf1'")
+        PASSWORD = PW
+        ok = dict(do="add", username="@sf1", old=PASSWORD)
+        self.assertIn("your own password", admin.refused("/team", **{**ok, "old": "wrong"}, roles=["checker"]).lower())
+        admin.refused("/team", **ok)
+        admin.refused("/team", **{**ok, "username": "nobody-here"}, roles=["checker"])
+        p.post("/team", **ok, roles=["admin"])
+        self.assertEqual(role(), "", "only an administrator adds staff")
+        p.get("/market/desk", 403)
+        admin.ok("/team", **ok, roles=["checker"])
+        p.get("/market/desk"), p.get("/team", 403)
+        admin.ok("/team", **ok, roles=["moderator"])
+        self.assertEqual(set(role().split()), {"checker", "moderator"}, "adding keeps the earlier role")
+        self.assertIn("Your staff roles", p.get("/alerts"))
+        self.assertIn("Change the roles of", admin.get("/team?who=sf1"))
+        admin.ok("/team", **{**ok, "do": "change"}, roles=["admin"])
+        self.assertEqual(role(), "admin")
+        p.get("/team")
+        admin.ok("/team", do="remove", username="sf1")
+        self.assertEqual(role(), "")
+        p.get("/team", 403)
 
     def test_shorts(self):
         a, k = self.who("aline"), self.who("kevin")

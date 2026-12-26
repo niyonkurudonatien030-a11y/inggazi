@@ -133,7 +133,7 @@ def attack():
 
 
 # ---------- my data ----------
-MINE = {"items": "user_id", "skills": "user_id", "letters": "by_id", "posts": "by_id", "comments": "by_id", "reacts": "user_id", "saves": "user_id", "follows": "user_id", "applies": "user_id", "job_alerts": "user_id", "services": "user_id", "orders": "client_id", "goers": "user_id", "passed": "user_id", "certificates": "user_id", "snapshots": "user_id", "security_events": "user_id", "sessions": "user_id", "reports": "by_id", "visits": "user_id", "shelves": "user_id", "user_links": "user_id", "problems": "user_id"}
+MINE = {"items": "user_id", "skills": "user_id", "letters": "by_id", "posts": "by_id", "comments": "by_id", "reacts": "user_id", "saves": "user_id", "follows": "user_id", "applies": "user_id", "job_alerts": "user_id", "services": "user_id", "orders": "client_id", "goers": "user_id", "passed": "user_id", "certificates": "user_id", "snapshots": "user_id", "security_events": "user_id", "sessions": "user_id", "reports": "by_id", "visits": "user_id", "shelves": "user_id", "user_links": "user_id", "problems": "user_id", "wants": "user_id", "invites": "user_id", "carriers": "user_id", "buys": "buyer_id", "wishes": "user_id", "answers": "user_id"}
 
 
 def my_data(uid):
@@ -167,6 +167,13 @@ def erase(uid):
     db.run("UPDATE comments SET hidden=3, body='' WHERE by_id=?", uid)
     db.run("UPDATE messages SET body='(erased)' WHERE by_id=?", uid)
     db.run("UPDATE services SET hidden=1, about='' WHERE user_id=?", uid)
+    from .market import _back_in_stock
+    for b in db.all("SELECT b.* FROM buys b JOIN products p ON p.id=b.product_id WHERE (b.buyer_id=? OR p.user_id=?) AND b.status IN ('asked','agreed','called','taken','carried')", uid, uid):
+        _back_in_stock(b)
+        db.update("buys", b["id"], status="cancelled", reason="The account was closed")
+    db.run("UPDATE buys SET status='agreed', carrier_id=NULL, fee=0 WHERE carrier_id=? AND status IN ('called','taken')", uid)
+    db.run("UPDATE buys SET words='', address='' WHERE buyer_id=?", uid)
+    db.run("UPDATE wishes SET hidden=1, title='', about='' WHERE user_id=?", uid)
     db.run("UPDATE applies SET letter='', status='withdrawn' WHERE user_id=?", uid)
     db.run("DELETE FROM links WHERE a_id=? OR b_id=?", uid, uid)
     db.run("DELETE FROM meets WHERE host_id=? OR guest_id=?", uid, uid)
@@ -176,7 +183,7 @@ def erase(uid):
     db.run("DELETE FROM letters WHERE user_id=? OR by_id=?", uid, uid)
     db.run("DELETE FROM trusted WHERE user_id=? OR friend_id=?", uid, uid)
     db.run("DELETE FROM visits WHERE user_id=? OR visitor_id=?", uid, uid)
-    for t in ("items", "skills", "reacts", "saves", "follows", "job_alerts", "goers", "passed", "poll_votes", "snapshots", "security_events", "sessions", "notifications", "org_staff", "circle_people", "shelves", "user_links", "near", "problems"):
+    for t in ("items", "skills", "reacts", "saves", "follows", "job_alerts", "goers", "passed", "poll_votes", "snapshots", "security_events", "sessions", "notifications", "org_staff", "circle_people", "shelves", "user_links", "near", "problems", "wants", "invites", "carriers", "answers"):
         db.run(f"DELETE FROM {t} WHERE user_id=?", uid)
     db.run("UPDATE products SET hidden=1, about='', title='', sector='', cell='' WHERE user_id=?", uid)
     for t in ("id_documents", "id_checks", "phone_codes", "old_logins", "hafi_archive"):

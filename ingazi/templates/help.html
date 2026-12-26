@@ -5,6 +5,9 @@
 ('A call does not connect','Both phones need the page open, a microphone and internet. Some mobile networks block direct calls: try Wi-Fi.',url_for('talks.index')),
 ('How does a skill climb?','Connect it to a project, ask a colleague to confirm it with one sentence, or ask an organisation to confirm your work there.',url_for('people.skills')),
 ('How do I confirm my company or school?','Open its page, press “Ask for confirmation” and say how we can check it.',url_for('jobs.orgs')),
+('How do I open a Page?','Your account is six months old, or it is upgraded. One person manages three Pages at most. Without a Page you can still offer a service, sell, and publish an opportunity that a checker reads.',url_for('jobs.my_pages')),
+('How does an order work?','The seller accepts, then you pick it up or an approved deliverer brings it. Give your code of four numbers only when the goods are in your hands. Ingazi holds no money: pay the seller directly.',url_for('market.orders') if g.user else url_for('market.index')),
+('How do I become a deliverer?','Verify your identity, then open Market, Deliverers. A checker approves you before you receive work.',url_for('market.carriers')),
 ('An opportunity asks me for money','Do not pay. Open it and press Report.',url_for('jobs.index')),
 ('I think a decision about me is wrong','Open the Trust centre. You see the reason and the evidence, and you can appeal.',url_for('trust.mine')),
 ('How do I close my account?','My data and closing. It happens at once.',url_for('safety.data'))] %}<h2>{{ q }}</h2><p>{{ a_ }} <a href="{{ u }}">Open</a></p>{% endfor %}<p class="note red">In danger now? Call 112. Child Help Line 116. Isange One Stop Centre 3029.</p></article>{% endmacro %}{% block main %}{{ body() }}{% endblock %}{% block public %}<main class="open">{{ body() }}</main>{% endblock %}

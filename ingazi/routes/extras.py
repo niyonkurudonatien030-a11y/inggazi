@@ -183,7 +183,7 @@ def premium():
     c = current_app.config
     rows = db.all("SELECT * FROM payments WHERE user_id=? ORDER BY id DESC LIMIT 20", me["id"])
     active = me["premium_until"] >= today()
-    return page("Premium and featured", note(f"Featured: your listing comes first, marked 'Featured (paid)'. 7 days RWF {c['PRICES'][7]:,}, 30 days RWF {c['PRICES'][30]:,}. Premium: RWF {c['PRICE_PREMIUM']:,} for 30 days, 20 market listings and a badge.", "gold"),
+    return page("Premium and featured", note(f"Featured: your listing comes first, marked 'Featured (paid)'. 7 days RWF {c['PRICES'][7]:,}, 30 days RWF {c['PRICES'][30]:,}. Premium: RWF {c['PRICE_PREMIUM']:,} for 30 days, 20 market listings, a badge, and Pages (three at most) without waiting six months.", "gold"),
                 note("TEST MODE: no money moves.", "red") if c["PAYMENTS"] == "test" else None,
                 note(f"Premium until {me['premium_until']}.", "green") if active else None,
                 form("Pay with Mobile Money", url, [field("what", "For", "select", options=[("premium", "Premium, 30 days")] + mine), field("days", "Days (featured)", "select", options=[("7", "7"), ("30", "30")]), field("phone", "Mobile Money number", value=me["phone"])], "Pay", open=True),

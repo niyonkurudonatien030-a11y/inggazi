@@ -96,7 +96,7 @@ Never write real values in GitHub.
 | Real connections | A code approved by both within 2 minutes, or a week of real talk (part 11). Everybody also says how they know each other |
 | Evidence over status | Four steps: said, shown with work, confirmed by a person, confirmed by an organisation. A changed claim loses its confirmation |
 | No fake jobs | Pay and a promised answer day are required. Words about fees, sure profit or passwords bring a checker |
-| Pages wait, opportunities do not | A Page needs an account of 6 months. Any member can publish an opportunity at once, without a Page: they name the employer, the post says "Posted by a member", and a checker reads it before anybody sees it |
+| Pages wait, opportunities do not | A Page needs an account of 6 months, or an upgraded account. One person manages 3 at most. Any member can publish an opportunity at once, without a Page: they name the employer, the post says "Posted by a member", and a checker reads it before anybody sees it |
 | Answer every applicant | Each organisation's page shows how often it answers in time |
 | No endless feed | Newest first, with an end. Reactions are counted only for the writer |
 | Commercial honesty | Every post says what the writer gains |
@@ -112,7 +112,7 @@ Never write real values in GitHub.
 
 **Before real people join**
 
-1. Team: at least two moderators, one appeals reviewer, one recovery helper, one checker. One person alone cannot run appeals.
+1. Staff members: at least two moderators, one appeals reviewer, one recovery helper, one checker. One person alone cannot run appeals.
 2. **Pages need accounts of 6 months.** Opportunities do not wait: any member publishes them without a Page, and a checker reads each one first. So the checkers will be busy in the first months. Change `page_months` in `ingazi/words.py` if you want Pages sooner.
 3. A lawyer reads the terms, the code of conduct and the privacy page. Rwanda's Law No. 058/2021 covers this data, and the database is outside Rwanda. Ask the National Cyber Security Authority (dpo.gov.rw).
 4. Correct the draft words in `ingazi/kinyarwanda.csv`.
@@ -124,13 +124,22 @@ Never write real values in GitHub.
 |---|---|
 | Opportunities without a Page | Opportunities > Publish > "Myself, without a Page". Your list: Opportunities > What I published |
 | Answers to comments, and @names | Under every comment: Answer. Write @username in a post or comment: that member gets an alert |
+| Forms in steps | Every long form: one or two questions, Next, then "Check your answers". Creating an account stays on one page. What you wrote stays in this tab until it is sent. Without JavaScript the whole form shows |
+| Best candidates | Your Page > Opportunities > Best candidates. The points are in `ingazi/match.py`: skills 50, experience 20, place 10, preferences 20 |
+| Job preferences | Opportunities > My preferences. A member can also leave the candidate lists there |
+| Upgrade a member by hand | Staff members > Upgrade a member. It is written in the activity log |
+| Services of a Page | Services > Offer a service > Who offers it. Photo and hours too |
+| Market | Buy, Wanted, Deliverers, My orders, Sell. Brand, quality, quantity, up to 4 photos. The quantity goes down when the seller accepts |
+| Deliverers | Approved identity first, then a checker approves in Listings and deliverers to check |
+| Code of the buyer | Four numbers that close an order. Ingazi holds no money |
+| Add staff members | Menu > Staff members (administrators only): add, change roles, remove. It asks for your password and is written in the activity log |
 | Links, @names and #topics become links | In posts, comments and messages. Links of accounts younger than 7 days stay text |
 | Photos and documents in messages | Messages > a conversation > Photo or document (5 MB). Only the two people can open it. A "Seen" mark under your last message |
 | Alerts on the phone when Ingazi is closed | Notifications or Settings > "Alerts on this phone". The phone keeps its key; the push service sees only an encrypted message |
 | Link previews | A shared profile, post, opportunity or Page shows a sentence and a picture in WhatsApp, Facebook, X and LinkedIn. Private words never go into a preview |
 | More search results | 40 on a page, then "More results". Every word counts: "technician huye" finds technicians in Huye |
 | Faster pages | 24 indexes; the unread check rests while the page is hidden |
-| Space on the database | Team page: how many MB the files use, with a warning before 1 GB |
+| Space on the database | Staff members page: how many MB the files use, with a warning before 1 GB |
 | Colours | Gradient buttons and frame, the same palette in light and night, white text at a contrast of 5.2:1 or more |
 
 ## 7. Backup

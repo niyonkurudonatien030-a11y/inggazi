@@ -114,6 +114,12 @@ def create_tables(db):
     add_column(db, "messages", "ai", "TEXT NOT NULL DEFAULT ''")
     add_column(db, "saves", "shelf_id", "INTEGER")
     add_column(db, "posts", "short", "INTEGER NOT NULL DEFAULT 0")
+    for name, kind in (("brand", "TEXT NOT NULL DEFAULT ''"), ("quality", "TEXT NOT NULL DEFAULT ''"), ("qty", "INTEGER"), ("least", "INTEGER NOT NULL DEFAULT 1"), ("delivers", "INTEGER NOT NULL DEFAULT 0"), ("org_id", "INTEGER")):
+        add_column(db, "products", name, kind)  # qty empty: the trader did not count
+    add_column(db, "services", "org_id", "INTEGER")
+    add_column(db, "services", "hours", "TEXT NOT NULL DEFAULT ''")
+    add_column(db, "jobs", "people", "INTEGER NOT NULL DEFAULT 1")
+    add_column(db, "users", "findable", "INTEGER NOT NULL DEFAULT 1")
     # conversations are never closed any more, only people are blocked: older closed ones come back, waiting if they were never accepted
     db.run("UPDATE talks SET status=CASE WHEN EXISTS (SELECT 1 FROM messages m WHERE m.talk_id=talks.id AND m.by_id=talks.b_id) OR EXISTS (SELECT 1 FROM pairs p WHERE p.talk_id=talks.id) OR EXISTS (SELECT 1 FROM links l WHERE l.status IN ('linked','slept') AND (l.a_id=talks.a_id AND l.b_id=talks.b_id OR l.a_id=talks.b_id AND l.b_id=talks.a_id)) THEN 'open' ELSE 'asked' END WHERE status='closed'")
     add_column(db, "users", "cover_id", "INTEGER")

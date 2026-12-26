@@ -1,11 +1,12 @@
 """Settings of the person, the language and colours, the team, the log, and the end of the demo."""
 from flask import Blueprint, current_app, flash, g, redirect, request, session, url_for
+from werkzeug.security import check_password_hash
 
 from ..db import get_db
-from ..helpers import FormError, check_log, choice, event, log, notify, now, row_id, setting, staff, text
-from ..security import need, slow_down
+from ..helpers import FormError, check_log, choice, event, later, log, notify, now, row_id, setting, staff, text, today
+from ..security import need, record_attempt, slow_down, too_many_attempts
 from ..ui import a, act, card, cards, field, form, join, note, page, stack, table
-from ..words import DOORS, STAFF, WHO
+from ..words import DOORS, STAFF, STAFF_WORK, WHO
 
 bp = Blueprint("more", __name__)
 
@@ -69,11 +70,11 @@ def settings():
             snapshot(me)
             event(me["id"], "Email or phone changed")
             db.add("notifications", user_id=me["id"], title="Your email or phone changed. Was it not you? Press here.", link=url_for("safety.attack"), tone="gold", at=now())
-        db.update("users", me["id"], door=choice("door", DOORS), show_contact=choice("show_contact", WHO), email=email, phone=phone, searchable=int(bool(request.form.get("searchable"))), show_visits=int(bool(request.form.get("show_visits"))))
+        db.update("users", me["id"], door=choice("door", DOORS), show_contact=choice("show_contact", WHO), email=email, phone=phone, searchable=int(bool(request.form.get("searchable"))), findable=int(bool(request.form.get("findable"))), show_visits=int(bool(request.form.get("show_visits"))))
         flash("Saved.", "green")
         return redirect(url_for("more.settings"))
     f = lambda n, l, t="text", **k: field(n, l, t, False, me[n], **k)
-    return page("Privacy", form("Who sees me", url_for("more.settings"), [f("door", "Who can see my profile", "select", options=list(DOORS.items())), f("searchable", "People can find me with search", "checkbox"), f("show_visits", "Show my name when I open a profile, and show me who opened mine", "checkbox"), f("email", "Email"), f("phone", "Phone"), f("show_contact", "Who can see my email and phone", "select", options=list(WHO.items()))], "Save", open=True),
+    return page("Privacy", form("Who sees me", url_for("more.settings"), [f("door", "Who can see my profile", "select", options=list(DOORS.items())), f("searchable", "People can find me with search", "checkbox"), f("findable", "Pages can find me as a candidate for an opportunity", "checkbox"), f("show_visits", "Show my name when I open a profile, and show me who opened mine", "checkbox"), f("email", "Email"), f("phone", "Phone"), f("show_contact", "Who can see my email and phone", "select", options=list(WHO.items()))], "Save", open=True),
                 note(join(a("What Ingazi keeps about you", "home.privacy"), a("Muted and blocked people", "people.network"), a("My data", "safety.data")), "blue"))
 
 
@@ -113,7 +114,7 @@ def problems():
 
 @bp.get("/apps")
 def apps():
-    """Other apps of the same team. The administrator writes the list on the Team page."""
+    """Other apps of the same team. The administrator writes the list on the Staff members page."""
     rows = [x.split("|", 1) for x in setting("apps").splitlines() if "|" in x]
     return page("Our apps", dict(block="phone"), cards("", [card(n.strip(), u.strip(), u.strip().replace("https://", "")) for n, u in rows if u.strip().startswith("https://")], "Only Ingazi for now."))
 
@@ -138,25 +139,63 @@ def team():
         u = db.one("SELECT * FROM users WHERE username=? AND active=1", text("username").lower().lstrip("@"))
         if not u:
             raise FormError("No active member has this username.")
-        roles = [r for r in request.form.getlist("roles") if r in STAFF]
-        if "admin" in u["staff"].split() and "admin" not in roles and not db.one("SELECT 1 AS x FROM users WHERE active=1 AND id<>? AND staff LIKE '%admin%'", u["id"]):
-            raise FormError("The network needs one administrator.")
-        db.update("users", u["id"], staff=" ".join(roles))
-        log(f"Team roles of @{u['username']}", " ".join(roles) or "none")
-        db.add("notifications", user_id=u["id"], title="Your team roles: " + (", ".join(STAFF[r] for r in roles) or "none"), link=url_for("home.dashboard"), tone="blue", at=now())
-        return redirect(url_for("more.team"))
+        if do == "upgrade":
+            until = later(int(choice("days", ("30", "90", "365"), "days")), max(today(), u["premium_until"]))
+            db.update("users", u["id"], premium_until=until)
+            log(f"Account of @{u['username']} upgraded", f"until {until}. {text('why', 'Reason', limit=200)}")
+            notify([u["id"]], f"Your account is upgraded until {until}. You can open a Page", url_for("jobs.my_pages"), "green")
+            return redirect(url_for("more.team"))
+        return staff_change(db, me, u, do)
     rows = [u for u in db.all("SELECT * FROM users WHERE staff<>'' AND active=1 ORDER BY names")]
     have = {r for u in rows for r in u["staff"].split()}
     count = {r: sum(r in u["staff"].split() for u in rows) for r in STAFF}
     demo = db.val("SELECT COUNT(*) FROM users WHERE is_demo=1")
     used = (db.val("SELECT COALESCE(SUM(size),0) FROM files") or 0) / 1e6
     whole_db = db.val("SELECT pg_database_size(current_database())") / 1e6 if db.pg else None
+    who = next((u for u in rows if u["username"] == request.args.get("who")), None)
+    work = [(k, f"{name}: {STAFF_WORK[k]}") for k, name in STAFF.items()]
+    secret = field("old", "Your own password", "password", autocomplete="current-password", help="So that nobody can do this with your open phone.")
     space = note(f"Photos and documents use {used:.0f} MB" + (f"; the whole database uses {whole_db:.0f} MB" if whole_db is not None else "") + ". A free Render database holds 1,000 MB and stops after 30 days: make a backup before, and move to a paid database before real people depend on it.", "red" if (whole_db or used) > 800 else "gold" if (whole_db or used) > 500 else "blue")
-    return page("Team", space, note("Missing: " + "; ".join(([f"no {STAFF[r].lower()}" for r in STAFF if r not in have] + (["only one moderator and no separate appeals reviewer"] if count["moderator"] + count["senior"] < 2 else [])) or ["nothing"]) + ". An appeal and the closing of an account need different people.", "gold"),
-                table("People with a role", ["Person", "Roles"], [[stack(u["names"], "@" + u["username"]), ", ".join(STAFF[r] for r in u["staff"].split())] for u in rows]),
-                form("Give or change roles", url_for("more.team"), [field("username", "Username"), field("roles", "Roles", "checks", False, options=list(STAFF.items()), help="Leave all empty to take every role away.")], "Save"),
+    return page("Staff members", note("Missing: " + "; ".join(([f"no {STAFF[r].lower()}" for r in STAFF if r not in have] + (["only one moderator and no separate appeals reviewer"] if count["moderator"] + count["senior"] < 2 else [])) or ["nothing"]) + ". An appeal and the closing of an account need different people.", "gold"),
+                form(f"Change the roles of {who['names']}", url_for("more.team"), [field("do", "", "hidden", value="change"), field("id", "", "hidden", value=who["id"]), field("username", "", "hidden", value=who["username"]), field("roles", "Roles", "checks", True, who["staff"].split(), work), secret], "Save these roles", open=True, note="A role without a mark is taken away.") if who else None,
+                form("Add a staff member", url_for("more.team"), [field("do", "", "hidden", value="add"), field("username", "Username", help="The person must have an Ingazi account first."), field("roles", "Roles", "checks", True, options=work), secret], "Add to the staff", tone="green", note="Give only the roles the person needs. Somebody already on the staff keeps the roles they have."),
+                table("Staff members", ["Person", "Roles", ""], [[stack(a(u["names"], "people.profile", username=u["username"]), "@" + u["username"]), ", ".join(STAFF[r] for r in u["staff"].split() if r in STAFF), join(a("Change roles", "more.team", who=u["username"]), act("Remove from staff", url_for("more.team"), "ghost", f"Remove {u['names']} from the staff? The account stays.", do="remove", username=u["username"]))] for u in rows]),
+                form("Upgrade a member", url_for("more.team"), [field("do", "", "hidden", value="upgrade"), field("username", "Username"), field("days", "For how long", "select", options=[("30", "30 days"), ("90", "90 days"), ("365", "One year")]), field("why", "Reason", help="Example: paid RWF 10,000 by hand, receipt 12. It is written in the activity log.")], "Upgrade", tone="green", note="An upgraded member can open a Page before six months, and have 20 market listings."),
                 form("Contact on the public pages", url_for("more.team"), [field("do", "", "hidden", value="contact"), *[field(k, k.capitalize(), required=False, value=setting(k)) for k in ("email", "phone", "place")], field("apps", "Our apps, one on each line: Name | https://address", "textarea", False, value=setting("apps"))], "Save"),
-                form("Erase the demo", url_for("more.team"), [field("do", "", "hidden", value="erase"), field("word", "Write ERASE")], "Erase", tone="red", note=f"It removes {demo} invented people, every other account except yours, and everything written during the demo. It cannot be undone.") if demo else None)
+                form("Erase the demo", url_for("more.team"), [field("do", "", "hidden", value="erase"), field("word", "Write ERASE")], "Erase", tone="red", note=f"It removes {demo} invented people, every other account except yours, and everything written during the demo. It cannot be undone.") if demo else None, space)
+
+
+def staff_change(db, me, u, do):
+    """Add, change or remove a staff member. Adding never takes a role away."""
+    have, asked = u["staff"].split(), [r for r in STAFF if r in request.form.getlist("roles")]
+    if do == "remove":
+        roles = []
+    elif do in ("add", "change"):
+        if not asked:
+            raise FormError("Choose at least one role.")
+        if u["state"] != "normal":
+            raise FormError("This account is restricted, so it cannot join the staff.")
+        if too_many_attempts(f"staff|{me['id']}", "", 5):
+            raise FormError("Too many wrong passwords. Wait 15 minutes.")
+        if not check_password_hash(me["password_hash"], request.form.get("old", "")[:200]):
+            record_attempt(f"staff|{me['id']}", "")
+            db.commit()
+            raise FormError("Your own password is not right.")
+        roles = [r for r in STAFF if r in asked or do == "add" and r in have]
+    else:
+        raise FormError("Choose what to do.")
+    if "admin" in have and "admin" not in roles and not db.one("SELECT 1 AS x FROM users WHERE active=1 AND state='normal' AND id<>? AND staff LIKE '%admin%'", u["id"]):
+        raise FormError("The network needs one administrator. Add another one first.")
+    if set(roles) == set(have):
+        flash("Nothing changed: this person already has these roles." if roles else "This person is not on the staff.", "gold")
+        return redirect(url_for("more.team"))
+    db.update("users", u["id"], staff=" ".join(roles))
+    names = ", ".join(STAFF[r] for r in roles) or "none"
+    log(f"Staff roles of @{u['username']}", names)
+    notify([u["id"]], f"Your staff roles: {names}", url_for("home.dashboard"), "blue")
+    notify(staff("staff", but=(me["id"], u["id"])), f"{me['names']} changed the staff roles of @{u['username']}: {names}", url_for("more.team"), "blue")
+    flash(f"{u['names']}: {names}." if roles else f"{u['names']} is no longer on the staff.", "green")
+    return redirect(url_for("more.team") if me["id"] != u["id"] or "admin" in roles else url_for("home.dashboard"))
 
 
 def erase_demo(db):

@@ -15,8 +15,8 @@ from ..ui import a, act, field, form, join, note, page, pill, stack, stats, tabl
 from ..words import LIMITS, OUTCOMES, REASONS, STATES, STEPS
 
 bp = Blueprint("trust", __name__)
-KINDS = {"person": "Profile", "post": "Post", "comment": "Answer", "job": "Opportunity", "org": "Organisation", "talk": "Conversation", "circle": "Group", "event": "Event", "course": "Course", "service": "Service", "product": "Market listing", "rating": "Rating"}
-WHERE = {"post": ("posts", "by_id", "title||' '||body"), "comment": ("comments", "by_id", "body"), "event": ("events", "by_id", "title||' '||about"), "course": ("courses", "by_id", "title||' '||about"), "service": ("services", "user_id", "title||' '||about"), "product": ("products", "user_id", "title||' '||about"), "rating": ("ratings", "user_id", "body")}
+KINDS = {"person": "Profile", "post": "Post", "comment": "Answer", "job": "Opportunity", "org": "Organisation", "talk": "Conversation", "circle": "Group", "event": "Event", "course": "Course", "service": "Service", "product": "Market listing", "wish": "Request to buy", "rating": "Rating"}
+WHERE = {"post": ("posts", "by_id", "title||' '||body"), "comment": ("comments", "by_id", "body"), "event": ("events", "by_id", "title||' '||about"), "course": ("courses", "by_id", "title||' '||about"), "service": ("services", "user_id", "title||' '||about"), "product": ("products", "user_id", "title||' '||about"), "wish": ("wishes", "user_id", "title||' '||about"), "rating": ("ratings", "user_id", "body")}
 
 
 def find(kind, target):
