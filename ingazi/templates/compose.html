@@ -2,7 +2,7 @@
 {% if state!='normal' %}<p class="note gold">Publishing rests now. <a href="{{ url_for('trust.mine') }}">Read why</a></p>{% else %}
 <section class="block"><form method="post" action="{{ url_for('posts.write') }}" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><div class="fields top-space">
 <label class="wide">Your words<textarea name="body" maxlength="30000" data-write="post" rows="6"></textarea><small>Name people with @username. Say who helped you.</small></label>
-<label class="wide">Photos, video, audio or document<input type="file" name="file" multiple accept="image/*,video/*,audio/*,.pdf,.docx,.pptx,.xlsx,.txt"><small>4 photos, or 1 video (20 MB), audio (10 MB) or document (5 MB).</small></label>
+<label class="wide">Photos, video, audio or document<input type="file" name="file" multiple accept="image/*,video/*,audio/*,.pdf,.docx,.pptx,.xlsx,.txt"><small>4 photos, 1 video, 1 audio (10 MB) or 1 document (5 MB). A video of one minute or less also appears in Shorts.</small></label>
 <label>Type<select name="kind" data-kind>{% for k,n in kinds.items() %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></label>
 <label>Who can read it<select name="door">{% for k,n in doors.items() %}<option value="{{ k }}" {{ 'selected' if k=='members' }}>{{ n }}</option>{% endfor %}</select></label>
 <label class="wide" data-only="poll">Choices of the poll, one on each line<textarea name="choices" maxlength="600"></textarea></label>

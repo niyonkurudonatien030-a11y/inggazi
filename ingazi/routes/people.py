@@ -101,6 +101,25 @@ def edit():
                 note(join(a("Who can see my profile", "more.settings"), a("Earlier versions", "safety.attack")), "blue"))
 
 
+@bp.post("/me/photo")
+@need()
+def photo():
+    """The profile picture alone, so that no other field can stop it."""
+    db, me = get_db(), g.user
+    if request.form.get("do") == "drop":
+        snapshot(me)
+        db.update("users", me["id"], photo_id=None)
+    else:
+        fid = save_file("photo", me["id"], images_only=True, keep=True)
+        if not fid:
+            raise FormError("Choose a photo first.")
+        snapshot(me)
+        db.update("users", me["id"], photo_id=fid)
+        flash("Your profile picture is saved.", "green")
+    event(me["id"], "Profile photo changed")
+    return redirect(url_for("people.mine"))
+
+
 @bp.post("/me/cover")
 @need()
 def cover():
@@ -113,6 +132,7 @@ def cover():
         if not fid:
             raise FormError("Choose a photo first.")
         db.update("users", me["id"], cover_id=fid)
+        flash("Your cover photo is saved.", "green")
     return redirect(url_for("people.mine"))
 
 

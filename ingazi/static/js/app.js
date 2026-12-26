@@ -97,11 +97,139 @@ const smaller = async (f) => {
     return new File([small], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
   } catch { return f; }
 };
-document.querySelectorAll('input[type="file"]').forEach((box) => box.addEventListener("change", async () => {
-  const bag = new DataTransfer();
-  for (const f of box.files) bag.items.add(await smaller(f));
-  box.files = bag.files;
-}));
+// ---------- video: record it here, or make a large one smaller, so that it fits and costs less internet ----------
+const MOST = 19 * 1024 * 1024, SHORT = 60; // bytes that the server accepts, with some room; seconds of a short
+const filmType = () => window.MediaRecorder && ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
+const filmFile = (parts, type) => new File(parts, `video-${Date.now()}.${type.includes("mp4") ? "mp4" : "webm"}`, { type: type.split(";")[0] });
+const secondsOf = (f) => new Promise((done) => {
+  const v = document.createElement("video"), end = (n) => { URL.revokeObjectURL(v.src); done(n); };
+  v.preload = "metadata"; v.onloadedmetadata = () => end(Number.isFinite(v.duration) ? v.duration : 0); v.onerror = () => end(0); v.src = URL.createObjectURL(f);
+});
+const lighter = async (f, say) => { // plays the video once and records it again, smaller. It takes as long as the video
+  const long = await secondsOf(f), type = filmType();
+  if (!long || !type || !HTMLCanvasElement.prototype.captureStream) throw new Error("This video is larger than 20 MB, and this browser cannot make it smaller. Record it here instead.");
+  if (long > 180) throw new Error("This video is longer than 3 minutes. Cut it first, or share a link.");
+  const v = document.createElement("video"), c = document.createElement("canvas"), pen = c.getContext("2d"), sound = new AudioContext(), out = sound.createMediaStreamDestination();
+  v.playsInline = true; v.src = URL.createObjectURL(f);
+  try {
+    await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error("This video cannot be read here.")); });
+    const k = Math.min(1, 854 / Math.max(v.videoWidth, v.videoHeight));
+    c.width = 2 * Math.round(v.videoWidth * k / 2); c.height = 2 * Math.round(v.videoHeight * k / 2);
+    sound.createMediaElementSource(v).connect(out); await sound.resume();
+    const parts = [], rec = new MediaRecorder(new MediaStream([...c.captureStream(25).getVideoTracks(), ...out.stream.getAudioTracks()]), { mimeType: type, videoBitsPerSecond: Math.min(1500000, (MOST * 6.4) / long - 96000), audioBitsPerSecond: 96000 });
+    rec.ondataavailable = (e) => e.data.size && parts.push(e.data);
+    const ended = new Promise((ok) => (rec.onstop = ok));
+    pen.drawImage(v, 0, 0, c.width, c.height); rec.start(1000); await v.play();
+    const paint = setInterval(() => { pen.drawImage(v, 0, 0, c.width, c.height); say(`Making the video smaller: ${Math.min(99, Math.round(100 * v.currentTime / long))}%. Keep this page open.`); }, 40);
+    await new Promise((ok) => (v.onended = ok));
+    clearInterval(paint); rec.stop(); await ended;
+    return Object.assign(filmFile(parts, type), { long });
+  } finally { URL.revokeObjectURL(v.src); sound.close(); }
+};
+const recorder = () => new Promise((done) => { // the camera inside Ingazi, one minute at most
+  const box = Object.assign(document.createElement("div"), { className: "recorder" }), view = document.createElement("video"), say = document.createElement("p"), keys = document.createElement("div");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Record a video"); say.setAttribute("role", "status");
+  view.playsInline = view.muted = view.autoplay = true; box.append(say, view, keys); document.body.append(box); document.body.classList.add("held");
+  let stream, rec, clock, face = "user", film;
+  const off = () => { clearInterval(clock); stream?.getTracks().forEach((t) => t.stop()); stream = null; };
+  const close = (f) => { off(); if (view.src) URL.revokeObjectURL(view.src); box.remove(); document.body.classList.remove("held"); done(f); };
+  const show = (...list) => { keys.replaceChildren(...list.map(([label, press, tone = "ghost"]) => { const b = Object.assign(document.createElement("button"), { type: "button", className: `btn ${tone}`, textContent: label }); b.addEventListener("click", press); return b; })); keys.querySelector("button")?.focus(); };
+  const ready = async () => {
+    off(); say.textContent = "Opening the camera"; show(["Cancel", () => close(null)]);
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true }, video: { facingMode: face, width: { ideal: 854 }, height: { ideal: 480 }, frameRate: { ideal: 25 } } }); }
+    catch { say.textContent = "Allow the camera and microphone for this site, then try again."; show(["Try again", ready, ""], ["Cancel", () => close(null)]); return; }
+    if (!box.isConnected) return off();
+    if (view.src) { URL.revokeObjectURL(view.src); view.removeAttribute("src"); }
+    view.controls = false; view.muted = true; view.srcObject = stream; view.classList.toggle("flip-face", face === "user"); view.play().catch(() => {});
+    say.textContent = "One minute at most"; show(["Record", start, "red"], ["Other camera", () => { face = face === "user" ? "environment" : "user"; ready(); }], ["Cancel", () => close(null)]);
+  };
+  const start = () => {
+    const type = filmType(), parts = [], at = Date.now();
+    rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 1300000, audioBitsPerSecond: 96000 });
+    rec.ondataavailable = (e) => e.data.size && parts.push(e.data);
+    rec.onstop = () => {
+      film = Object.assign(filmFile(parts, type), { long: Math.min(SHORT, (Date.now() - at) / 1000) }); off();
+      view.srcObject = null; view.classList.remove("flip-face"); view.muted = false; view.controls = true; view.src = URL.createObjectURL(film); say.textContent = `${Math.round(film.long)} seconds`;
+      show(["Use this video", () => close(film), "gold"], ["Record again", ready], ["Cancel", () => close(null)]);
+    };
+    rec.start(1000); show(["Stop", () => rec.state === "recording" && rec.stop(), "red"]);
+    const tick = () => { const s = (Date.now() - at) / 1000; say.textContent = `● ${Math.floor(s)} / ${SHORT} seconds`; if (s >= SHORT && rec.state === "recording") rec.stop(); };
+    tick(); clock = setInterval(tick, 200);
+  };
+  box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(null); });
+  ready();
+});
+
+// Every place that takes pictures or videos offers both: the camera, or something that is already on the phone.
+document.querySelectorAll('input[type="file"]').forEach((box) => {
+  const form = box.form, button = form?.querySelector("button:not([type=button])"), words = button?.textContent;
+  const takes = /image|jpe?g|png/.test(box.accept), only = /^image\/\*$/.test(box.accept), films = /video/.test(box.accept), auto = form && "auto" in form.dataset;
+  let shown;
+  const use = async (files) => {
+    if (!files.length) return;
+    if (button) { button.disabled = true; button.textContent = "Preparing"; } // sending waits until everything is small
+    const bag = new DataTransfer(); let short = "", wrong = "";
+    for (const f of files) {
+      if (f.type.startsWith("video/")) {
+        try {
+          const g = f.size > MOST ? await lighter(f, (t) => shown && (shown.textContent = t)) : f;
+          const long = g.long || f.long || (await secondsOf(g));
+          if (g.size > MOST) throw new Error("This video is still larger than 20 MB. Choose a shorter one.");
+          if (long && long <= SHORT + 1) short = "1";
+          bag.items.add(g);
+        } catch (e) { wrong = e.message; }
+      } else bag.items.add(await smaller(f));
+    }
+    box.files = bag.files;
+    if (films && form) { let mark = form.querySelector('input[name="short"]'); if (!mark) { mark = Object.assign(document.createElement("input"), { type: "hidden", name: "short" }); form.append(mark); } mark.value = short; }
+    if (button) { button.disabled = false; button.textContent = words; }
+    if (shown) {
+      shown.querySelectorAll("img,video").forEach((i) => URL.revokeObjectURL(i.src));
+      shown.replaceChildren(...[...box.files].map((f) => /^image\/(jpeg|png|webp|gif)$/.test(f.type) ? Object.assign(document.createElement("img"), { src: URL.createObjectURL(f), alt: "Chosen picture" })
+        : f.type.startsWith("video/") ? Object.assign(document.createElement("video"), { src: URL.createObjectURL(f), controls: true, playsInline: true, preload: "metadata" })
+        : Object.assign(document.createElement("span"), { className: "pre", textContent: f.name })), ...(wrong ? [Object.assign(document.createElement("span"), { className: "note red", textContent: wrong })] : []));
+    }
+    if (auto && box.files.length) { form.requestSubmit(); if (button) { button.disabled = true; button.textContent = "Saving"; } } // one photo, nothing else to fill: it saves itself
+  };
+  box.addEventListener("change", () => use([...box.files]));
+  if (!takes) return;
+  const row = Object.assign(document.createElement("span"), { className: "picker" }), touch = matchMedia("(any-pointer: coarse)").matches;
+  shown = Object.assign(document.createElement("span"), { className: "chosen" });
+  shown.setAttribute("aria-live", "polite");
+  const key = (label, press) => { const b = Object.assign(document.createElement("button"), { type: "button", className: "btn small ghost", textContent: label }); b.addEventListener("click", (e) => { e.preventDefault(); press(); }); row.append(b); return b; };
+  const ask = (accept, camera, add) => { // opens the camera app or the gallery of the phone
+    const eye = Object.assign(document.createElement("input"), { type: "file", accept, hidden: true, multiple: !camera && box.multiple });
+    if (camera) eye.setAttribute("capture", camera);
+    eye.addEventListener("change", () => { use([...(add && box.multiple ? [...box.files].filter((f) => f.type.startsWith("image/")) : []), ...eye.files]); eye.remove(); });
+    document.body.append(eye); eye.click();
+  };
+  if (touch) key("Take a photo", () => ask("image/*", box.dataset.face ? "user" : "environment", true)); // a computer has no camera app to open
+  if (films && (touch || navigator.mediaDevices)) {
+    const film = key("Record a video", async () => { if (!navigator.mediaDevices?.getUserMedia || !filmType()) return ask("video/*", "environment"); const f = await recorder(); if (f) use([f]); });
+    if (location.hash === "#video") { film.classList.replace("ghost", "gold"); film.scrollIntoView({ block: "center" }); }
+  }
+  if (films) key("Choose from gallery", () => ask("image/*,video/*"));
+  key(only ? "Choose from gallery" : films ? "Other file" : "Choose a file", () => box.click());
+  box.classList.add("tucked"); box.tabIndex = -1; box.after(row, shown);
+  if (form) form.addEventListener("submit", () => { if (box.files.length && button && !auto) setTimeout(() => { button.disabled = true; button.textContent = "Sending"; }, 0); });
+});
+window.addEventListener("pageshow", (e) => { if (e.persisted && document.querySelector(".tucked")) location.reload(); }); // back after sending: start clean
+
+// Shorts: the one on the screen plays, the others rest.
+(() => {
+  const films = document.querySelectorAll(".short video"); if (!films.length) return;
+  const list = document.querySelector(".shorts"), fit = () => { list.style.height = Math.max(380, innerHeight - (list.getBoundingClientRect().top + scrollY) - (document.querySelector(".tabs")?.offsetHeight || 0) - 10) + "px"; };
+  fit(); addEventListener("resize", fit); document.fonts?.ready.then(fit);
+  let loud = false;
+  const set = () => { films.forEach((v) => (v.muted = !loud)); document.querySelectorAll('[data-do="loud"]').forEach((b) => (b.textContent = loud ? "Sound on" : "Sound off")); };
+  const eye = new IntersectionObserver((all) => all.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) return v.pause();
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    const next = v.closest(".short").nextElementSibling?.querySelector("video"); if (next) next.preload = "metadata";
+  }), { threshold: 0.6 });
+  films.forEach((v) => { eye.observe(v); v.addEventListener("click", () => (v.paused ? v.play() : v.pause())); });
+  document.querySelectorAll('[data-do="loud"]').forEach((b) => b.addEventListener("click", () => { loud = !loud; set(); }));
+})();
 
 // Send a link with the phone's own share sheet, or copy it.
 document.addEventListener("click", async (e) => {

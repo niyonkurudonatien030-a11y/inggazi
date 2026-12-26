@@ -31,7 +31,7 @@ def shelves():
 def back(post_id):
     """Returns to the list where the button was pressed. Only our own lists are accepted."""
     where = request.form.get("back", "")
-    return redirect(where + f"#post-{post_id}") if re.fullmatch(r"/(home|read|me/posts|saved)(\?[\w=&]*)?", where) else None
+    return redirect(where + f"#post-{post_id}") if re.fullmatch(r"/(home|read|shorts|me/posts|saved)(\?[\w=&]*)?", where) else None
 
 
 def load(where="1=1", *params, limit=15, page=1):

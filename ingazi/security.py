@@ -17,7 +17,7 @@ ALWAYS = ("auth.", "trust.", "recover.", "safety.", "more.view", "more.problem",
 
 
 # what a person can still do before the identity check: build the profile and send the documents
-OPEN_UNCHECKED = ("verify.", "people.edit", "people.add", "people.skills", "more.settings", "documents.", "extras.save", "extras.for_you", "people.cover", "people.weblinks", "posts.keep", "posts.shelves", "extras.assistant")
+OPEN_UNCHECKED = ("verify.", "people.edit", "people.add", "people.skills", "more.settings", "documents.", "extras.save", "extras.for_you", "people.cover", "people.photo", "people.weblinks", "posts.keep", "posts.shelves", "extras.assistant")
 
 
 def unchecked(me):
@@ -95,7 +95,7 @@ def init_security(app):
         h["X-Content-Type-Options"] = "nosniff"
         h["X-Frame-Options"] = "DENY"
         h["Referrer-Policy"] = "same-origin"
-        h["Content-Security-Policy"] = ("default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+        h["Content-Security-Policy"] = ("default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
         if not current_app.testing and session.get("token") and request.endpoint not in ("static", "files.show"):
             h["Cache-Control"] = "no-store"
         return response

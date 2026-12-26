@@ -226,3 +226,7 @@ The pages added from Hafi are in English only; their Kinyarwanda words still nee
 **Ending contact:** a conversation cannot be closed. **Block this person**, in the chat or on the profile, stops messages, calls and the connection. The person who blocked can unblock, and then the conversation continues. The call buttons are always at the top of a conversation; they are pale until the other person accepts.
 
 **Download the app:** in a web browser every page shows a Download button. Chrome and Edge install with one press; iPhone and other browsers get the steps at `/app`. Inside the installed app the button disappears. This is a web app, not a file from Google Play or the App Store.
+
+**Pictures:** on a phone, every place that takes a picture offers "Take a photo" (opens the camera) and "Choose from gallery" or "Choose a file". The profile picture and the cover have a camera button and save as soon as a picture is chosen.
+
+**Videos and Shorts:** "Record a video" opens a camera inside Ingazi, one minute at most. A chosen video larger than 20 MB (up to 3 minutes) is made smaller on the phone first; it takes as long as the video. Every video of one minute or less also appears in Shorts (`/shorts`, a tab in Read posts). Videos are kept in the database, so watch its size: one minute is about 10 MB.

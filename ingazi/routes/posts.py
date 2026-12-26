@@ -42,6 +42,18 @@ def read():
     return render_template("read.html", title="Read posts", rows=rows[:15], kinds=POSTS, kind=kind, back=url(p=n if n > 1 else ""), more=url(p=n + 1) if len(rows) > 15 else None)
 
 
+@bp.get("/shorts")
+@need()
+def shorts():
+    """Videos of one minute or less, one on each screen, newest first. The list ends."""
+    raw = request.args.get("p", "1")
+    n = min(int(raw), 500) if raw.isascii() and raw.isdigit() and int(raw) else 1
+    rows = feed.load("p.short=1 AND p.circle_id IS NULL AND p.by_id NOT IN (SELECT other_id FROM blocks WHERE kind='mute' AND user_id=?)", g.user["id"], limit=11, page=n)
+    for p in rows:
+        p["film"] = next((f for f in p["files"] if f["mime"].startswith("video/")), None)
+    return render_template("shorts.html", title="Shorts", rows=[p for p in rows[:10] if p["film"]], more=url_for("posts.shorts", p=n + 1) if len(rows) > 10 else None, back="/shorts" + (f"?p={n}" if n > 1 else ""))
+
+
 @bp.post("/posts")
 @need()
 def write():
@@ -70,6 +82,8 @@ def write():
         choices = "\n".join(lines)
     pid = db.insert("posts", by_id=me["id"], org_id=org, circle_id=circle, again_id=again, kind=kind, title=title, body=body, topics=" ".join(topics(request.form.get("topics", "") + " " + " ".join(re.findall(r"#([\w'-]+)", body)))), link=link, disclose=disclose, paid_by=paid if disclose == "paid" else "", door="members" if circle else choice("door", DOORS, "who can read it"), choices=choices, closes_on=later(7) if kind == "poll" else "", at=now())
     save_media(pid)
+    if request.form.get("short") == "1" and not circle and db.one("SELECT 1 AS x FROM files WHERE context='post' AND context_id=? AND mime LIKE 'video/%'", pid):
+        db.update("posts", pid, short=1)  # a video of one minute or less also appears in Shorts
     if again:
         notify([db.val("SELECT by_id FROM posts WHERE id=?", again)], f"{me['names']} shared your post with their own words", url_for("posts.show", post_id=pid), "green")
     people = [db.one("SELECT id FROM users WHERE username=? AND active=1", u) for u in set(re.findall(r"(?<!\w)@([a-z0-9][a-z0-9._-]{2,29})", body.lower()))]

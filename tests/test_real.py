@@ -282,6 +282,33 @@ class RealTest(base.IngaziTest):
         self.assertIn("Add to Home Screen", g.get("/app"))
         self.assertIn("Download the app", a.get("/app"))
 
+    def test_shorts(self):
+        a, k = self.who("aline"), self.who("kevin")
+        film = lambda: (io.BytesIO(b"\x1a\x45\xdf\xa3" + b"0" * 500), "me.webm")
+        post = lambda **m: int(a.ok("/posts", kind="work", disclose="none", body="My pump", **m).location.split("/")[-1])
+        yes, long, words, circle = post(door="members", short="1", file=film()), post(door="members", file=film()), post(door="members", short="1"), post(door="links", short="1", file=film())
+        page = k.get("/shorts")
+        self.assertIn(f'id="post-{yes}"', page)
+        for i in (long, words):
+            self.assertNotIn(f'id="post-{i}"', page)
+        self.assertNotIn(f'id="post-{circle}"', self.who("josiane").get("/shorts"), "privacy holds in Shorts too")
+        self.assertEqual(k.ok(f"/posts/{yes}", do="like", back="/shorts").location, f"/shorts#post-{yes}")
+        self.assertIn("/shorts", k.get("/read"))
+
+    def test_profile_picture(self):
+        from test_from_hafi import picture
+        p, seen = self.join("pic1"), self.who("aline")
+        self.assertIn('action="/me/photo"', p.get("/p/pic1"))
+        self.assertNotIn('action="/me/photo"', seen.get("/p/pic1"))
+        p.refused("/me/photo")
+        p.refused("/me/photo", file=(io.BytesIO(b"not a photo"), "a.jpg"))
+        p.ok("/me/photo", file=(io.BytesIO(picture("red")), "me.jpg"))
+        f = self.val("SELECT photo_id FROM users WHERE username='pic1'")
+        self.assertIn(f"/files/{f}", seen.get("/p/pic1"))
+        self.assertEqual(seen.c.get(f"/files/{f}").status_code, 200)
+        p.ok("/me/photo", do="drop")
+        self.assertIsNone(self.val("SELECT photo_id FROM users WHERE username='pic1'"))
+
     def test_block_instead_of_close(self):
         a, b = self.join("bz1"), self.join("bz2")
         url = a.ok("/messages/to/bz2", body="Hello").location
