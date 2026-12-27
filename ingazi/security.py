@@ -45,7 +45,9 @@ def init_security(app):
             request.max_content_length = 32 * 1024 * 1024
         if request.endpoint == "verify.index":
             request.max_content_length = 20 * 1024 * 1024
-        if request.endpoint in ("static", "healthz", "more.worker"):
+        if request.endpoint == "more.app_setup":
+            request.max_content_length = 25 * 1024 * 1024
+        if request.endpoint in ("static", "healthz", "more.worker", "more.app_links"):
             return None
         db, token = get_db(), session.get("token")
         if clock() - app.extensions.get("swept", 0) > 3600:  # quiet connections fall asleep without a timer outside the app

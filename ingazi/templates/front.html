@@ -1,6 +1,6 @@
-{% extends "base.html" %}{% from "post.html" import post %}{% block public %}
+{% extends "base.html" %}{% from "getapp.html" import get_words %}{% from "post.html" import post %}{% block public %}
 <section class="hero"><img src="{{ url_for('static',filename='img/logo.svg') }}" alt="" width="62" height="70"><h1>Ingazi</h1><div class="row"><a class="btn gold" href="{{ url_for('auth.register') }}">Join</a><a class="btn line-btn" href="{{ url_for('auth.login') }}">Sign in</a></div>
-<p class="getapp hero-get"><a href="{{ url_for('home.app') }}" data-do="install">{{ icon('get') }}Download the app</a></p>
+<p class="getapp hero-get"><a href="{{ url_for('home.app') }}" data-do="install">{{ icon('get') }}{{ get_words() }}</a></p>
 <dl class="live">{% for label,n in counts %}<div><dt>{{ label }}</dt><dd>{{ n }}</dd></div>{% endfor %}</dl></section>
 <main class="open">{% include "flash.html" %}{% set ad = advert() %}{% if ad %}<aside class="note gold"><small>Advert</small> <a href="{{ ad.link }}" target="_blank" rel="noopener noreferrer nofollow">{{ ad.title }}</a><br>{{ ad.body }}</aside>{% endif %}
 {% if rows %}<h2 class="who">Public posts</h2>{% for p in rows %}{{ post(p) }}{% endfor %}{% endif %}

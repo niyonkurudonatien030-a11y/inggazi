@@ -5,7 +5,7 @@ from flask import Flask, flash, g, redirect, render_template, request, url_for
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from . import feed, rich, ui
+from . import feed, phoneapp, rich, ui
 from .config import Config
 from .db import INTEGRITY_ERRORS, create_tables, get_db
 from .helpers import FormError, now, setting, today
@@ -34,7 +34,7 @@ def create_app(**override):
 
     @app.context_processor
     def numbers():
-        return {"count": badges(g.user) if getattr(g, "user", None) else {}}
+        return {"count": badges(g.user) if getattr(g, "user", None) else {}, "phoneapp": phoneapp.current}
 
     @app.get("/healthz")
     def healthz():

@@ -148,7 +148,7 @@ def about():
 @bp.get("/app")
 def app():
     """How to put Ingazi on this phone or computer, for browsers that cannot do it with one press."""
-    return render_template("app.html", title="Download the app")
+    return render_template("app.html", title="Get the app")
 
 
 @bp.get("/terms")

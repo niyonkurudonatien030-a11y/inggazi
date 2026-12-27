@@ -284,7 +284,39 @@ class RealTest(base.IngaziTest):
             self.assertIn('id="getbar"', page)
             self.assertIn('href="/app"', page)
         self.assertIn("Add to Home Screen", g.get("/app"))
-        self.assertIn("Download the app", a.get("/app"))
+        self.assertNotIn("Download the app</a>", a.get("/app"))  # nothing to download yet, so the page does not say it
+        self.assertEqual(g.c.get("/app/file").status_code, 404)
+        self.assertEqual(g.c.get("/.well-known/assetlinks.json").json, [])
+
+    def test_the_administrator_adds_the_android_file(self):
+        def pack(**files):
+            out = io.BytesIO()
+            with zipfile.ZipFile(out, "w") as z:
+                for n, d in files.items():
+                    z.writestr(n.replace("__", "."), d)
+            return out.getvalue()
+        apk = pack(AndroidManifest__xml=b"x", classes__dex=b"dex")
+        paper = lambda **t: json.dumps([{"relation": ["x"], "target": {"namespace": "android_app", "package_name": "com.ingazi.app", "sha256_cert_fingerprints": [":".join(["AB"] * 32)], **t}}])
+        whole = pack(Ingazi__apk=apk, assetlinks__json=paper(), signing__keystore=b"SECRETKEY")
+        admin, a, g = self.who("admin"), self.who("aline"), Person(self.app)
+        send = lambda who, data: who.refused("/app/setup", do="save", file=(io.BytesIO(data), "Ingazi.zip"))
+        self.assertEqual(a.c.get("/app/setup").status_code, 403)
+        a.post("/app/setup", do="save", file=(io.BytesIO(whole), "Ingazi.zip"))
+        for bad in (b"hello", pack(a__txt=b"x"), pack(b__apk=b"no"), pack(b__apk=pack(a__txt=b"x")), pack(b__apk=apk, assetlinks__json="{}"), pack(b__apk=apk, assetlinks__json=paper(package_name="<b>"))):
+            send(admin, bad)
+            self.assertEqual(self.val("SELECT COUNT(*) FROM files WHERE context='app'"), 0)
+        admin.ok("/app/setup", do="save", file=(io.BytesIO(whole), "Ingazi.zip"))
+        r = g.c.get("/app/file")
+        self.assertEqual((r.data, r.mimetype), (apk, "application/vnd.android.package-archive"))
+        self.assertIn("attachment; filename=Ingazi.apk", r.headers["Content-Disposition"])
+        self.assertEqual(g.c.get("/.well-known/assetlinks.json").json[0]["target"]["package_name"], "com.ingazi.app")
+        self.assertIn('data-apk="/app/file"', g.get("/"))
+        self.assertIn("Android file", g.get("/app"))
+        self.assertEqual(self.val("SELECT COUNT(*) FROM files WHERE data LIKE '%SECRETKEY%'"), 0)
+        admin.ok("/app/setup", do="save", file=(io.BytesIO(apk), "Ingazi.apk"))
+        self.assertEqual(self.val("SELECT COUNT(*) FROM files WHERE context='app'"), 1)
+        admin.ok("/app/setup", do="remove")
+        self.assertEqual(g.c.get("/app/file").status_code, 404)
 
     # ---------- Pages, candidates, services ----------
     def old(self, *names):

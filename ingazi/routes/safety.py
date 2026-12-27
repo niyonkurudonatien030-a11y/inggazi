@@ -194,7 +194,7 @@ def erase(uid):
     db.run("UPDATE subs SET status='ended', why='' WHERE user_id=?", uid)  # bills stay without a name: the law asks for money records
     db.run("DELETE FROM boosts WHERE user_id=?", uid)
     db.run("UPDATE payments SET phone='' WHERE user_id=?", uid)  # money records are kept without the number
-    db.run("DELETE FROM files WHERE owner_id=? AND context<>'logo'", uid)
+    db.run("DELETE FROM files WHERE owner_id=? AND context NOT IN ('logo','app')", uid)
     db.update("users", uid, username=f"closed-{uid}", names="Closed account", email="", phone="", headline="", about="", place="", open_to="", topics="", photo_id=None, cover_id=None, active=0, staff="", totp="", totp_spare="", key_hash="", password_hash=secrets.token_hex(20), searchable=0)
     log("An account was closed by its owner")
 

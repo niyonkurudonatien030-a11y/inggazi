@@ -50,7 +50,7 @@ let installer;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   installer = e;
-  document.querySelectorAll('[data-do="install"]').forEach((b) => (b.hidden = false));
+  getWords();
 });
 const remember = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 const beep = () => {
@@ -65,17 +65,29 @@ document.querySelectorAll('[data-do="sound"]').forEach((b) => {
   b.hidden = false; show();
   b.addEventListener("click", () => { remember.set("sound", remember.get("sound") ? "" : "1"); show(); if (remember.get("sound")) beep(); });
 });
-// One press where the browser allows it. Everywhere else the link opens a page with the steps for this device.
-document.addEventListener("click", (e) => { if (e.target.closest('[data-do="install"]') && installer) { e.preventDefault(); installer.prompt(); installer = null; } });
-window.addEventListener("appinstalled", () => document.querySelectorAll(".getapp").forEach((b) => (b.hidden = true)));
+// The button says what it does: Install when the browser is ready, Download when there is a file for Android, and otherwise Get the app, a page with the steps.
+const agent = navigator.userAgent, device = /FBAN|FBAV|Instagram|WhatsApp|; wv\)/.test(agent) ? "inside" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(agent) ? "android" : "computer";
+let already = false;
+function getWords() {
+  const root = document.documentElement, file = root.dataset.apk;
+  root.dataset.get = installer ? "install" : file && device === "android" ? "file" : "how";
+  root.dataset.device = device;
+  document.querySelectorAll('a[data-do="install"]').forEach((b) => (b.href = root.dataset.get === "file" ? file : "/app"));
+  const say = document.getElementById("getsay"); if (!say) return;
+  const which = already ? "installed" : installer || root.dataset.get === "file" ? "" : "onbeforeinstallprompt" in window && device !== "inside" ? "wait" : "steps";
+  say.hidden = !which; say.querySelectorAll("[data-say]").forEach((s) => (s.hidden = s.dataset.say !== which));
+}
+getWords();
+navigator.getInstalledRelatedApps?.().then((all) => { already = all.length > 0; getWords(); }).catch(() => {});
+document.addEventListener("click", (e) => { if (e.target.closest('[data-do="install"]') && installer) { e.preventDefault(); const ask = installer; installer = null; ask.prompt(); ask.userChoice.finally(getWords); } });
+window.addEventListener("appinstalled", () => { already = true; installer = null; getWords(); document.querySelectorAll(".getapp").forEach((b) => (b.hidden = true)); });
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.documentElement.classList.add("asapp"); // already the app: no download button
 {
   const bar = document.getElementById("getbar"), key = "ingazi-getbar";
   let until = 0; try { until = +localStorage.getItem(key) || 0; } catch { /* private window */ }
   if (bar && Date.now() > until) bar.hidden = false;
   document.querySelector('[data-do="getbar-close"]')?.addEventListener("click", () => { bar.hidden = true; try { localStorage.setItem(key, Date.now() + 7 * 864e5); } catch { /* private window */ } });
-  const agent = navigator.userAgent, kind = /FBAN|FBAV|Instagram|WhatsApp|; wv\)/.test(agent) ? "inside" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(agent) ? "android" : "computer";
-  document.querySelectorAll("[data-device]").forEach((d) => (d.open = d.dataset.device === kind));
+  document.querySelectorAll("[data-device]").forEach((d) => (d.open = d.dataset.device === device));
 }
 
 // Questions that appear only when they are needed, such as the choices of a poll.

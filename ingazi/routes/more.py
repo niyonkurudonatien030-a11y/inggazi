@@ -1,7 +1,10 @@
 """Settings of the person, the language and colours, the team, the log, and the end of the demo."""
-from flask import Blueprint, current_app, flash, g, redirect, request, session, url_for
+import io
+
+from flask import Blueprint, abort, current_app, flash, g, redirect, request, send_file, session, url_for
 from werkzeug.security import check_password_hash
 
+from .. import phoneapp
 from ..db import get_db
 from ..helpers import FormError, check_log, clean_link, choice, day, event, log, notify, now, row_id, setting, staff, text, today
 from ..security import need, record_attempt, slow_down, too_many_attempts
@@ -55,6 +58,51 @@ def push_off():
 @bp.get("/sw.js")
 def worker():
     return current_app.send_static_file("js/sw.js")
+
+
+@bp.get("/.well-known/assetlinks.json")
+def app_links():
+    """Android reads this to know that the app file belongs to this website."""
+    return current_app.response_class(phoneapp.links(), mimetype="application/json")
+
+
+@bp.get("/app/file")
+def app_file():
+    f = phoneapp.current() or abort(404)
+    data = get_db().val("SELECT data FROM files WHERE id=?", f["id"])
+    r = send_file(io.BytesIO(bytes(data)), mimetype=phoneapp.APK, as_attachment=True, download_name="Ingazi.apk", etag=f"app-{f['id']}")
+    r.headers["Cache-Control"] = "no-cache"
+    return r
+
+
+@bp.route("/app/setup", methods=["GET", "POST"])
+@need("settings")
+def app_setup():
+    """The administrator puts the Android file here. Then the button on Android phones downloads it."""
+    db, me, url = get_db(), g.user, url_for("more.app_setup")
+    if request.method == "POST":
+        do = choice("do", ("save", "remove"), "step")
+        if do == "save":
+            up = request.files.get("file")
+            if not up or not up.filename:
+                raise FormError("Choose the package first.")
+            data, links = phoneapp.open_package(up.read())
+        db.run("DELETE FROM files WHERE context='app'")
+        if do == "save":
+            db.insert("files", name="Ingazi.apk", mime=phoneapp.APK, size=len(data), data=data, owner_id=me["id"], context="app", context_id=0)
+            if links:
+                db.run("INSERT INTO settings (key,value) VALUES ('assetlinks',?) ON CONFLICT (key) DO UPDATE SET value=excluded.value", links)
+        else:
+            db.run("DELETE FROM settings WHERE key='assetlinks'")
+        log("App file " + ("added" if do == "save" else "removed"))
+        db.commit()
+        flash("Saved. Android phones can download it now." if do == "save" else "Removed.", "green")
+        return redirect(url)
+    f = phoneapp.current()
+    return page("App file", note(join(f"Android phones download this file: {f['size'] / 1048576:.1f} MB.", a("Download it", "more.app_file"), act("Remove", url, "red", "Remove the app file? The button on Android will show the steps again.", do="remove")) if f else "There is no app file yet. The button installs from the browser where that is possible, and otherwise shows the steps.", "blue"),
+                note("This package has no assetlinks.json. The app works, but shows the address bar.", "gold") if f and phoneapp.links() == "[]" else None,
+                form("Upload the Android package", url, [field("do", "", "hidden", value="save"), field("file", "The .zip from PWABuilder, or an .apk", "file", accept=".zip,.apk,application/zip,application/vnd.android.package-archive", help="Only the app file and assetlinks.json are kept. The signing key in the .zip is not saved here.")], "Save", open=True),
+                note("How to make it: open pwabuilder.com, write the address of this website, press Start, then Package For Stores, and choose Android (Google Play). Leave the signing key on New and download the package. Keep the .zip in a safe private place: its key is needed for every later version.", "blue"))
 
 
 @bp.route("/settings", methods=["GET", "POST"])
