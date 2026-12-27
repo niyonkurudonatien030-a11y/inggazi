@@ -5,13 +5,13 @@ from datetime import date
 from flask import Blueprint, Response, abort, flash, g, redirect, request, url_for
 from werkzeug.security import check_password_hash
 
-from .. import backup, docmaker, suggest, twostep
+from .. import ai, backup, docmaker, suggest, twostep
 from ..access import sellable
 from ..ai import company as ai_company
 from ..db import get_db
 from ..people import walled
 from ..helpers import FormError, choice, day, log, now, row_id, text, today, web_link, whole
-from ..security import need, record_attempt, slow_down, too_many_attempts
+from ..security import can, need, record_attempt, slow_down, too_many_attempts
 from ..ui import a, act, card, cards, field, form, join, note, page, pill, stack, table
 
 bp = Blueprint("extras", __name__)
@@ -78,6 +78,14 @@ def assistant():
     if request.method == "POST":
         if not on:
             abort(404)
+        if request.form.get("do") == "test":
+            if not can(me, "settings"):
+                abort(403)
+            slow_down(f"aitest{me['id']}", 10)
+            if not ai.write("Answer with one short sentence.", "Say that you are ready.", 100, 40):
+                raise FormError(ai.failed(""))
+            flash(f"The AI works. {on} answered.", "green")
+            return redirect(url_for("extras.assistant"))
         asked, key = text("question", "Your question", limit=2000), f"assistant|{me['id']}"
         if too_many_attempts(key, "", 5):
             raise FormError("Five questions in 15 minutes is the limit.")
@@ -85,9 +93,18 @@ def assistant():
         said = docmaker.answer(asked)
     return page("AI Assistant", dict(block="text", title=asked, body=said) if said else None,
                 form("Ask about work, study or writing", url_for("extras.assistant"), [field("question", "Your question", "textarea", maxlength=2000)], "Ask", open=True, tone="green", note=f"Your question goes to {on}, a company outside Rwanda, which may read and keep it. Do not write private facts. An AI can be wrong: check what matters.") if on else None,
+                team_note(on) if can(me, "settings") else None,
                 dict(block="writing"),
                 cards("Make", [card("CV or letter", url_for("documents.make"), "Fill a form, then download PDF or Word."), card("Suggestions for me", url_for("extras.for_you"), "Opportunities, courses, events and people that match your profile. Each one says why.")]),
                 None if on else note("Questions to an AI are off on this network. The administrator can turn them on with a key.", "blue"))
+
+
+def team_note(on):
+    """What only administrators see: whether the AI works, and why not."""
+    p = ai.problem()
+    if not on:
+        return note("For administrators: put a key in Render under Environment, with the name GEMINI_API_KEY. Never write it here.", "gold")
+    return note(join(f"For administrators: the AI failed at {p[0][11:]}. {p[1]} Details: {p[2]}" if p else "For administrators:", act("Test the AI now", url_for("extras.assistant"), "ghost", do="test")), "red" if p else "blue")
 
 
 # ---------- saving ----------

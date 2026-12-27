@@ -49,7 +49,7 @@ def ask_ai(ask):
         raise FormError("No AI key is in Render. Copy the text for the AI and use any AI you like.")
     out = ai.write("You are a careful Python developer. Follow the rules in the request exactly. Say plainly what you are not sure about.", brief(ask), 8000, 55)
     if not out:
-        raise FormError("The AI did not answer in time. Try again, or copy the text and use another AI.")
+        raise FormError(ai.failed("Copy the text and use another AI."))
     return out[:150_000]
 
 

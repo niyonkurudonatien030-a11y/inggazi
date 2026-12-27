@@ -66,15 +66,19 @@
   // ---------- the connection ----------
   const media = async () => {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("This browser cannot make calls.");
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false }, video: video && { width: 640, height: 480, facingMode: "user" } }); }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false }, video: video && { width: { ideal: 960 }, height: { ideal: 540 }, facingMode: "user" } }); }
     catch { throw new Error(video ? "Allow the microphone and camera for this site, then call again." : "Allow the microphone for this site, then call again."); }
-    if (video) $("ours").srcObject = stream;
+    if (video) { $("ours").srcObject = stream; box.classList.add("selfview"); }
     ["mute", "camera", "voices"].forEach((id) => $(id) && ($(id).hidden = false));
     listen();
   };
   const connect = () => {
     peer = new RTCPeerConnection({ iceServers: JSON.parse(box.dataset.ice) });
     stream.getTracks().forEach((t) => peer.addTrack(t, stream));
+    for (const s of peer.getSenders()) if (s.track?.kind === "video") { // a clear face, as far as the network allows
+      const p = s.getParameters(); if (!p.encodings?.length) p.encodings = [{}];
+      p.encodings[0].maxBitrate = 1400000; p.degradationPreference = "balanced"; s.setParameters(p).catch(() => {});
+    }
     peer.ontrack = (e) => { $("theirs").srcObject = e.streams[0]; };
     peer.onicecandidate = (e) => e.candidate && waiting.push(JSON.stringify({ ice: e.candidate }));
     peer.onconnectionstatechange = () => {

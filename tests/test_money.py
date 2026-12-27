@@ -378,18 +378,43 @@ class MoneyTest(base.IngaziTest):
         p.refused("/assistant", question="Hi")
         c.update(GEMINI_API_KEY=secret, AI_MODEL="claude-old-name")
         self.assertIn("goes to Google", p.get("/assistant"))
-        reply = mock.Mock()
-        reply.json.return_value = {"candidates": [{"content": {"parts": [{"text": "hidden", "thought": True}, {"text": "Start with "}, {"text": "one page."}]}}]}
-        with mock.patch.object(ai.requests, "post", return_value=reply) as sent:
+        said = {"candidates": [{"content": {"parts": [{"text": "hidden", "thought": True}, {"text": "Start with "}, {"text": "one page."}]}}]}
+        reply = lambda code, data: mock.Mock(status_code=code, **{"json.return_value": data})
+        with mock.patch.object(ai.requests, "post", return_value=reply(200, said)) as sent:
             page = p.post("/assistant", question="How do I write a CV?").get_data(as_text=True)
         self.assertIn("Start with one page.", page)
         self.assertNotIn("hidden", page.split("<main", 1)[1].split("Your question")[0])
         self.assertTrue(sent.call_args[0][0].endswith("/models/gemini-flash-latest:generateContent"))
         self.assertNotIn(secret, sent.call_args[0][0] + json.dumps(sent.call_args[1]["json"]) + page)
-        for bad in ({"json.return_value": {"candidates": []}}, {"raise_for_status.side_effect": OSError(secret)}):
-            with mock.patch.object(ai.requests, "post", return_value=mock.Mock(**bad)), self.assertLogs("ingazi", "WARNING") if "raise" in str(bad) else mock.patch("builtins.id") as log:
-                self.assertIn("did not answer", p.refused("/assistant", question="Again"))
-            self.assertNotIn(secret, str(getattr(log, "output", "")))
+        # a full or missing model: the next one answers
+        with mock.patch.object(ai.requests, "post", side_effect=[reply(429, {}), reply(404, {}), reply(200, said)]) as sent:
+            self.assertIn("Start with one page.", p.post("/assistant", question="Again").get_data(as_text=True))
+            self.assertEqual(sent.call_count, 3)
+        # a wrong key: one try, the administrator reads why, and nobody reads the key
+        bad = reply(401, {"error": {"status": "UNAUTHENTICATED", "message": f"API key {secret} not valid", "details": [{"reason": "ACCESS_TOKEN_TYPE_UNSUPPORTED"}]}})
+        with mock.patch.object(ai.requests, "post", return_value=bad) as sent, self.assertLogs("ingazi", "WARNING") as log:
+            self.assertEqual(p.refused("/assistant", question="Hello"), "The AI did not answer. Try again later.")
+            self.assertEqual(sent.call_count, 1)
+            told = self.admin.refused("/assistant", do="test")
+            p.refused("/assistant", do="test")
+        self.assertIn("does not accept the key", told)
+        page = self.admin.get("/assistant")
+        self.assertIn("ACCESS_TOKEN_TYPE_UNSUPPORTED", page)
+        self.assertNotIn("For administrators", p.get("/assistant"))
+        self.assertNotIn(secret, told + page + str(log.output))
+        for code, words, wait in ((403, "Your API key was reported as leaked.", "public place"), (400, "User location is not supported for the API use.", "country"), (503, "overloaded", "busy")):
+            with mock.patch.object(ai.requests, "post", return_value=reply(code, {"error": {"message": words}})):
+                self.assertIn(wait, self.admin.refused("/assistant", do="test"))
+        with mock.patch.object(ai.requests, "post", side_effect=ai.requests.ConnectionError(secret)):
+            self.assertIn("could not reach", self.admin.refused("/assistant", do="test"))
+        with mock.patch.object(ai.requests, "post", return_value=reply(200, said)):
+            self.admin.ok("/assistant", do="test")
+        self.assertNotIn("failed at", self.admin.get("/assistant"))
+
+    def test_a_key_pasted_with_extra_signs(self):
+        from ingazi.ai import clean_key
+        for typed in ("AQ.abc-1_2", " AQ.abc-1_2\n", '"AQ.abc-1_2"', "GEMINI_API_KEY=AQ.abc-1_2", "“AQ.abc -1_2”"):
+            self.assertEqual(clean_key(typed), "AQ.abc-1_2", typed)
 
     def test_closing_an_account_keeps_the_bill_and_ends_the_package(self):
         self.pay_with(("waiting", 0, ""))

@@ -51,7 +51,7 @@ def with_ai(kind, d):
               "Format: '# ' before the person's name, '## ' before each section heading, '- ' for list items, no other markup. Return only the document.")
     out = ai.write(system, f"Document wanted: {KINDS[kind]}\n\n<facts>\n{facts}\n</facts>", 2000, 55)
     if not out:
-        raise FormError("The AI writer did not answer. Try again, or make the draft without it.")
+        raise FormError(ai.failed("Try again, or make the draft without it."))
     return out
 
 
@@ -60,7 +60,7 @@ def answer(question):
     system = "You help members of a professional network in Rwanda with work, study, writing and careers. Be short, plain and honest. Say when you are not sure. Never invent facts, names, laws, prices or opportunities. Never write a message meant to pass as the member's own chat with another person: help them say it in their own words."
     out = ai.write(system, question, 900)
     if not out:
-        raise FormError("The AI did not answer. Try again later.")
+        raise FormError(ai.failed("Try again later."))
     return out
 
 
