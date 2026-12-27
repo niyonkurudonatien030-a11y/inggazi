@@ -236,7 +236,7 @@ The pages added from Hafi are in English only; their Kinyarwanda words still nee
 
 **Ending contact:** a conversation cannot be closed. **Block this person**, in the chat or on the profile, stops messages, calls and the connection. The person who blocked can unblock, and then the conversation continues. The call buttons are always at the top of a conversation; they are pale until the other person accepts.
 
-**Get the app:** in a web browser every page shows one button, and its words say what it does. "Install the app": the browser is ready and installs with one press. "Download the app": on Android, when the administrator added a file in Menu > Team work > App file. "Get the app": a page with the steps for the device. Make the file at pwabuilder.com from the address of the website and upload its .zip. Keep that .zip private and safe: its key signs every later version.
+**Get the app:** in a web browser every page shows one button, and its words say what it does. "Install the app": the browser is ready and installs with one press. "Download the app": on Android. The file is `ingazi/app/Ingazi.apk`; a newer one can be uploaded in Menu > Team work > App file and then goes first. "Get the app": a page with the steps for the device. Make the file at pwabuilder.com from the address of the website and upload its .zip. Keep that .zip private and safe: its key signs every later version.
 
 **Pictures:** on a phone, every upload shows round buttons for what it accepts: Camera, Video, Gallery, Document and Audio. The profile picture and the cover have a camera button and save as soon as a picture is chosen.
 

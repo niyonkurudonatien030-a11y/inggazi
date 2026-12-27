@@ -5,10 +5,11 @@ import re
 import unittest
 import zipfile
 from datetime import datetime, timedelta
+from unittest import mock
 
 import test_ingazi as base
 from test_ingazi import NEW, PW, Person
-from ingazi import human
+from ingazi import human, phoneapp
 from ingazi.bonds import sweep
 from ingazi.db import Database
 from ingazi.helpers import clock, months_after, months_ago, now
@@ -284,9 +285,19 @@ class RealTest(base.IngaziTest):
             self.assertIn('id="getbar"', page)
             self.assertIn('href="/app"', page)
         self.assertIn("Add to Home Screen", g.get("/app"))
-        self.assertNotIn("Download the app</a>", a.get("/app"))  # nothing to download yet, so the page does not say it
-        self.assertEqual(g.c.get("/app/file").status_code, 404)
-        self.assertEqual(g.c.get("/.well-known/assetlinks.json").json, [])
+        self.assertIn("Download the app</a>", a.get("/app"))
+        file = g.c.get("/app/file")  # the file that comes with the code
+        self.assertTrue(file.data.startswith(b"PK"))
+        self.assertEqual({"AndroidManifest.xml", "classes.dex"} - set(zipfile.ZipFile(io.BytesIO(file.data)).namelist()), set())
+        self.assertEqual(g.c.get("/.well-known/assetlinks.json").json[0]["target"]["package_name"], "com.onrender.inggazi.twa")
+        with mock.patch.object(phoneapp, "HERE", phoneapp.HERE / "none"):  # nothing to download: the page does not say it
+            self.assertNotIn("Download the app</a>", a.get("/app"))
+            self.assertEqual(g.c.get("/app/file").status_code, 404)
+            self.assertEqual(g.c.get("/.well-known/assetlinks.json").json, [])
+
+    def test_no_signing_key_in_the_code(self):
+        root = phoneapp.HERE.parent.parent
+        self.assertEqual([p for p in root.rglob("*") if p.suffix in (".keystore", ".jks") or p.name == "signing-key-info.txt"], [])
 
     def test_the_administrator_adds_the_android_file(self):
         def pack(**files):
@@ -316,7 +327,7 @@ class RealTest(base.IngaziTest):
         admin.ok("/app/setup", do="save", file=(io.BytesIO(apk), "Ingazi.apk"))
         self.assertEqual(self.val("SELECT COUNT(*) FROM files WHERE context='app'"), 1)
         admin.ok("/app/setup", do="remove")
-        self.assertEqual(g.c.get("/app/file").status_code, 404)
+        self.assertNotEqual(g.c.get("/app/file").data, apk)  # back to the file of the code
 
     # ---------- Pages, candidates, services ----------
     def old(self, *names):

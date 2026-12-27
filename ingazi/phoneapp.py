@@ -1,11 +1,12 @@
 """The Android app file that the Download button gives, and the paper that ties it to this website.
 
-The administrator makes the package at pwabuilder.com and uploads its .zip here. Only the .apk and assetlinks.json are kept.
+The first file comes with the code, in ingazi/app. The administrator can upload a newer .zip of pwabuilder.com, which then goes first. Only the .apk and assetlinks.json are kept.
 The signing key inside the .zip is never read and never saved."""
 import io
 import json
 import re
 import zipfile
+from pathlib import Path
 
 from flask import g
 
@@ -14,12 +15,16 @@ from .helpers import FormError, setting
 
 MB = 1024 * 1024
 APK = "application/vnd.android.package-archive"
+HERE = Path(__file__).parent / "app"  # Ingazi.apk and assetlinks.json that come with the code
 
 
 def current():
-    """The newest app file without its bytes, or None. Asked once for each page."""
+    """The app file without its bytes: the uploaded one, or the one that comes with the code (id 0), or None. Asked once for each page."""
     if "phoneapp" not in g:
         g.phoneapp = get_db().one("SELECT id,name,size FROM files WHERE context='app' ORDER BY id DESC LIMIT 1")
+        own = HERE / "Ingazi.apk"
+        if not g.phoneapp and own.is_file():
+            g.phoneapp = {"id": 0, "name": "Ingazi.apk", "size": own.stat().st_size}
     return g.phoneapp
 
 
@@ -67,5 +72,14 @@ def open_package(data):
     return data, links
 
 
+def content(f):
+    return bytes(get_db().val("SELECT data FROM files WHERE id=?", f["id"])) if f["id"] else (HERE / "Ingazi.apk").read_bytes()
+
+
 def links():
-    return setting("assetlinks") or "[]"
+    """Both papers, so phones with the first app keep working after an upload."""
+    own = HERE / "assetlinks.json"
+    out = json.loads(setting("assetlinks") or "[]")
+    if own.is_file():
+        out += [x for x in json.loads(_links(own.read_text())) if x not in out]
+    return json.dumps(out)

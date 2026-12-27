@@ -8,3 +8,10 @@ venv/
 instance/
 .DS_Store
 ingazi-backup-*
+
+# The signing key of the Android app must never reach GitHub.
+*.keystore
+*.jks
+signing-key-info.txt
+*.aab
+*.zip

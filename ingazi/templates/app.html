@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% macro body() %}<div class="head"><h1>Get the app</h1></div>
 <section class="block"><div class="inner"><p>Ingazi goes on your home screen, opens on the full screen and can send alerts.</p>
-<p class="get-ready"><button type="button" class="btn tall" data-do="install">{{ icon('get') }}Install the app</button></p>
 {% set f = phoneapp() %}{% if f %}<p class="get-android"><a class="btn tall" href="{{ url_for('more.app_file') }}" download>{{ icon('get') }}Download the app</a> <small>Android file, {{ '%.1f'|format(f.size/1048576) }} MB</small></p>
 <p class="soft get-android">After the download, open the file. Android asks you to allow installs from this browser. Allow it only for files that you trust.</p>{% endif %}
+<p class="get-ready"><button type="button" class="btn tall" data-do="install">{{ icon('get') }}Install from the browser</button></p>
 <p class="note blue" id="getsay" role="status" hidden><span data-say="installed" hidden>Ingazi is already installed here. Open it from your home screen.</span><span data-say="wait" hidden>The browser has not offered to install yet. Stay on this page for half a minute. If no Install button comes, use the steps.</span><span data-say="steps" hidden>This browser has no Install button. Use the steps for your device.</span></p></div></section>
 {% for key,name,steps in [('android','Android phone',['Open this page in Chrome.','Press the three dots at the top right.','Press “Add to Home screen” or “Install app”.','Press “Install”.']),
 ('ios','iPhone or iPad',['Open this page in Safari.','Press the Share button.','Press “Add to Home Screen”.','Press “Add”.']),

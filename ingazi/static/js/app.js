@@ -65,13 +65,13 @@ document.querySelectorAll('[data-do="sound"]').forEach((b) => {
   b.hidden = false; show();
   b.addEventListener("click", () => { remember.set("sound", remember.get("sound") ? "" : "1"); show(); if (remember.get("sound")) beep(); });
 });
-// The button says what it does: Install when the browser is ready, Download when there is a file for Android, and otherwise Get the app, a page with the steps.
+// The button says what it does: Download when there is a file for Android, Install when the browser is ready, and otherwise Get the app, a page with the steps.
 const agent = navigator.userAgent, device = /FBAN|FBAV|Instagram|WhatsApp|; wv\)/.test(agent) ? "inside" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(agent) ? "android" : "computer";
 let already = false;
 function getWords() {
   const root = document.documentElement, file = root.dataset.apk;
-  root.dataset.get = installer ? "install" : file && device === "android" ? "file" : "how";
-  root.dataset.device = device;
+  root.dataset.get = file && device === "android" ? "file" : installer ? "install" : "how";
+  root.dataset.device = device; root.toggleAttribute("data-ready", !!installer);
   document.querySelectorAll('a[data-do="install"]').forEach((b) => (b.href = root.dataset.get === "file" ? file : "/app"));
   const say = document.getElementById("getsay"); if (!say) return;
   const which = already ? "installed" : installer || root.dataset.get === "file" ? "" : "onbeforeinstallprompt" in window && device !== "inside" ? "wait" : "steps";
@@ -79,7 +79,7 @@ function getWords() {
 }
 getWords();
 navigator.getInstalledRelatedApps?.().then((all) => { already = all.length > 0; getWords(); }).catch(() => {});
-document.addEventListener("click", (e) => { if (e.target.closest('[data-do="install"]') && installer) { e.preventDefault(); const ask = installer; installer = null; ask.prompt(); ask.userChoice.finally(getWords); } });
+document.addEventListener("click", (e) => { const b = e.target.closest('[data-do="install"]'); if (b && installer && (b.tagName === "BUTTON" || document.documentElement.dataset.get === "install")) { e.preventDefault(); const ask = installer; installer = null; ask.prompt(); ask.userChoice.finally(getWords); } });
 window.addEventListener("appinstalled", () => { already = true; installer = null; getWords(); document.querySelectorAll(".getapp").forEach((b) => (b.hidden = true)); });
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.documentElement.classList.add("asapp"); // already the app: no download button
 {

@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.inggazi.twa",
+        "sha256_cert_fingerprints": ["9B:0F:75:52:1F:87:31:AA:71:E4:04:83:4D:52:05:53:E9:68:03:87:D0:06:67:40:C5:CD:88:0A:B1:40:F2:41"]
+      }
+    }]

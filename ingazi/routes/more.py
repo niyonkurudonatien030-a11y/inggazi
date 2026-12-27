@@ -69,8 +69,7 @@ def app_links():
 @bp.get("/app/file")
 def app_file():
     f = phoneapp.current() or abort(404)
-    data = get_db().val("SELECT data FROM files WHERE id=?", f["id"])
-    r = send_file(io.BytesIO(bytes(data)), mimetype=phoneapp.APK, as_attachment=True, download_name="Ingazi.apk", etag=f"app-{f['id']}")
+    r = send_file(io.BytesIO(phoneapp.content(f)), mimetype=phoneapp.APK, as_attachment=True, download_name="Ingazi.apk", etag=f"app-{f['id']}-{f['size']}")
     r.headers["Cache-Control"] = "no-cache"
     return r
 
@@ -99,8 +98,8 @@ def app_setup():
         flash("Saved. Android phones can download it now." if do == "save" else "Removed.", "green")
         return redirect(url)
     f = phoneapp.current()
-    return page("App file", note(join(f"Android phones download this file: {f['size'] / 1048576:.1f} MB.", a("Download it", "more.app_file"), act("Remove", url, "red", "Remove the app file? The button on Android will show the steps again.", do="remove")) if f else "There is no app file yet. The button installs from the browser where that is possible, and otherwise shows the steps.", "blue"),
-                note("This package has no assetlinks.json. The app works, but shows the address bar.", "gold") if f and phoneapp.links() == "[]" else None,
+    return page("App file", note(join(f"Android phones download this file: {f['size'] / 1048576:.1f} MB.", a("Download it", "more.app_file"), act("Remove", url, "red", "Remove the uploaded file? Phones will get the file that comes with the code.", do="remove") if f["id"] else "It comes with the code. A file that you upload here goes first.") if f else "There is no app file yet. The button installs from the browser where that is possible, and otherwise shows the steps.", "blue"),
+                note("This package has no assetlinks.json. The app works, but shows the address bar.", "gold") if f and f["id"] and not setting("assetlinks") else None,
                 form("Upload the Android package", url, [field("do", "", "hidden", value="save"), field("file", "The .zip from PWABuilder, or an .apk", "file", accept=".zip,.apk,application/zip,application/vnd.android.package-archive", help="Only the app file and assetlinks.json are kept. The signing key in the .zip is not saved here.")], "Save", open=True),
                 note("How to make it: open pwabuilder.com, write the address of this website, press Start, then Package For Stores, and choose Android (Google Play). Leave the signing key on New and download the package. Keep the .zip in a safe private place: its key is needed for every later version.", "blue"))
 
