@@ -1,4 +1,5 @@
 """Dates, form reading, uploads, notifications and the activity log."""
+import re
 import hmac
 import hashlib
 import csv
@@ -96,10 +97,25 @@ def moment(name, label=None, required=True):
 
 
 def web_link(name, label="Internet address", required=False):
-    value = text(name, label, required, limit=500)
-    if value and (not value.lower().startswith("https://") or any(ch.isspace() for ch in value)):
-        raise FormError(f"{label} must start with https://")
-    return value
+    value = text(name, label, required, limit=1000)
+    link = clean_link(value)
+    if value and not link:
+        raise FormError(f"{label}: this link is not complete. Write it like example.com/page" + ("." if required else ", or leave it empty."))
+    return link
+
+
+def clean_link(value):
+    """'meet.google.com/abc', 'www.x.rw' or a pasted sentence with a link in it becomes 'https://...'. Returns '' when there is no link."""
+    value = (value or "").strip()
+    inside = re.search(r"https?://\S+", value, re.I)
+    if inside:
+        value = inside[0].rstrip(".,;)>”\"'") if inside[0] != value else value
+    elif re.search(r"\s", value) or re.match(r"[a-z][a-z0-9+.-]*:(?!\d)", value, re.I):  # words, or mailto: and javascript:
+        return ""
+    value = "https://" + re.sub(r"^(https?:)?//", "", value, flags=re.I)
+    host = re.split(r"[/?#]", value[8:])[0]
+    good = re.fullmatch(r"([^\W_]([\w-]*[^\W_])?\.)+([^\W\d_]{2,}|xn--[a-z0-9-]+)\.?(:\d{1,5})?", host, re.I)
+    return value if good and len(value) <= 500 and not re.search(r"[\s<>\"\\]", value) else ""
 
 
 def choice(name, options, label=None):

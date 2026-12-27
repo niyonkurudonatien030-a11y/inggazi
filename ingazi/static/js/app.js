@@ -370,6 +370,24 @@ document.querySelectorAll('[data-do="push"]').forEach(async (b) => {
   });
 });
 
+// Links: nobody has to type https://. Under the box, the finished address can be opened to try it.
+const cleanLink = (text) => {
+  let v = text.trim(); const inside = v.match(/https?:\/\/\S+/i);
+  if (inside) v = inside[0] === v ? v : inside[0].replace(/[.,;)>”"']+$/, ""); else if (/\s/.test(v) || /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)) return "";
+  v = "https://" + v.replace(/^(https?:)?\/\//i, "");
+  const host = v.slice(8).split(/[/?#]/)[0];
+  return v.length <= 500 && !/[\s<>"\\]/.test(v) && /^([\p{L}\d]([\p{L}\d_-]*[\p{L}\d])?\.)+(\p{L}{2,}|xn--[a-z0-9-]+)\.?(:\d{1,5})?$/iu.test(host) ? v : "";
+};
+document.querySelectorAll("[data-link]").forEach((box) => {
+  const see = Object.assign(document.createElement("a"), { className: "seelink", target: "_blank", rel: "noopener noreferrer", hidden: true });
+  box.after(see);
+  const show = () => {
+    const v = cleanLink(box.value);
+    box.setCustomValidity(box.value.trim() && !v ? "Write the link like example.com/page" + (box.required ? "." : ", or leave it empty.") : "");
+    see.hidden = !v; if (v) { see.href = v; see.textContent = v; }
+  };
+  box.addEventListener("input", show); box.addEventListener("change", () => { const v = cleanLink(box.value); if (v) box.value = v; show(); }); show();
+});
 // ---------- long forms in small steps: a few questions, then Next. Creating an account stays on one page ----------
 (() => {
   const said = [...(document.getElementById("stepwords")?.content.querySelectorAll("i") || [])].map((i) => i.textContent);

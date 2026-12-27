@@ -498,6 +498,19 @@ class RealTest(base.IngaziTest):
         self.assertEqual(role(), "")
         p.get("/team", 403)
 
+    def test_links_as_people_type_them(self):
+        from ingazi.helpers import clean_link as c
+        for typed, saved in (("meet.google.com/abc-defg-hij", "https://meet.google.com/abc-defg-hij"), ("www.ur.ac.rw", "https://www.ur.ac.rw"), ("  HTTPS://Zoom.us/j/1?pwd=a.b ", "https://Zoom.us/j/1?pwd=a.b"), ("http://example.rw", "https://example.rw"),
+                             ("To join, press this link: https://meet.google.com/abc.", "https://meet.google.com/abc"), ("https://a.rw/x_(y)", "https://a.rw/x_(y)"), ("example.com:8080/a", "https://example.com:8080/a"), ("", "")):
+            self.assertEqual(c(typed), saved, typed)
+        for bad in ("Kigali", "javascript:alert(1)", "javascript://a.rw/%0aalert(1)", "mailto:a@b.rw", "me@gmail.com", "two words.com", "https://", "a..rw", 'a.rw/"onclick=x', "https://good.rw@evil.rw", "data:text/html,x.rw"):
+            self.assertEqual(c(bad), "", bad)
+        p = self.join("ln1")
+        p.ok("/me/links", label="Mine", url="github.com/ln1")
+        self.assertIn('href="https://github.com/ln1"', p.get("/p/ln1"))
+        self.assertIn("not complete", p.refused("/me/links", label="Bad", url="github"))
+        self.assertNotIn('type="url"', p.get("/events") + p.get("/write"))
+
     def test_shorts(self):
         a, k = self.who("aline"), self.who("kevin")
         film = lambda: (io.BytesIO(b"\x1a\x45\xdf\xa3" + b"0" * 500), "me.webm")

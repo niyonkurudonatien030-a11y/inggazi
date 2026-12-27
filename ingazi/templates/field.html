@@ -1,3 +1,4 @@
+{% macro link_box(at, value="") %}<input type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" data-link placeholder="example.com/page" {{ at }} value="{{ value }}">{% endmacro %}
 {% macro show(f) %}
 {% set at %}name="{{ f.name }}" {{ 'required' if f.required }}{% for k,v in f.attrs.items() %} {{ k }}="{{ v }}"{% endfor %}{% endset %}
 {% if f.type=='hidden' %}<input type="hidden" name="{{ f.name }}" value="{{ f.value }}">
@@ -6,6 +7,7 @@
 {% else %}<label class="{{ 'wide' if f.type=='textarea' }}">{{ f.label }}{% if not f.required %} <small style="display:inline">(optional)</small>{% endif %}
 {% if f.type=='textarea' %}<textarea {{ at }}>{{ f.value }}</textarea>
 {% elif f.type=='select' %}<select {{ at }}>{% for v,t in f.options %}<option value="{{ v }}" {{ 'selected' if v|string==f.value|string }}>{{ t }}</option>{% endfor %}</select>
+{% elif f.type=='url' %}{{ link_box(at, f.value) }}
 {% else %}<input type="{{ f.type }}" {{ at }} {% if f.type not in ('file','password') %}value="{{ f.value }}"{% endif %}>{% endif %}
 {% if f.help %}<small>{{ f.help }}</small>{% endif %}</label>{% endif %}
 {% endmacro %}

@@ -147,7 +147,7 @@ def adverts():
         return redirect(url)
     rows = db.all("SELECT * FROM ads ORDER BY id DESC LIMIT 40")
     return page("Adverts", table("", ["Advert", "Until", ""], [[stack(r["title"], r["body"]), r["ends_on"], act("Stop", url, "ghost", do="stop", id=r["id"]) if r["active"] else pill("stopped")] for r in rows], "No advert."),
-                form("New advert", url, [field("title", "Title", maxlength=80), field("body", "Text", maxlength=200), field("link", "Link (https)", "url"), field("ends_on", "Last day", "date")], "Add", open=True))
+                form("New advert", url, [field("title", "Title", maxlength=80), field("body", "Text", maxlength=200), field("link", "Link", "url"), field("ends_on", "Last day", "date")], "Add", open=True))
 
 
 # ---------- premium and featuring ----------
