@@ -1,0 +1,20 @@
+# Runs all tests of Ingazi on GitHub for every push and pull request.
+# To switch it on: open the repository on github.com, press Add file > Create new file,
+# write the name  .github/workflows/tests.yml  and paste this text.
+# (Termux cannot push into .github/workflows with a normal token, so use the website.)
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover tests

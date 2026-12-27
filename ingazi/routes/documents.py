@@ -2,9 +2,11 @@
 import io
 import secrets
 
-from flask import Blueprint, abort, current_app, flash, g, redirect, render_template, request, send_file, url_for
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, send_file, url_for
 
-from .. import docmaker, media
+from .. import access, docmaker, media
+from ..access import sellable
+from ..ai import company as ai_company
 from ..db import get_db
 from ..helpers import TYPES, MAGIC, FormError, choice, now, row_id, text
 from ..security import need, slow_down, unchecked
@@ -13,13 +15,12 @@ from ..ui import a, act, field, form, join, note, page
 bp = Blueprint("documents", __name__)
 KINDS = {"cv": "CV / resume", "transcript": "Academic transcript", "degree": "Degree or diploma", "certificate": "Certificate", "letter": "Letter or recommendation", "research": "Research or publication", "other": "Other"}
 ALLOWED = ("pdf", "docx", "jpg", "jpeg", "png")
-MOST = 20
 
 
 def _store(kind, title, name, data):
     db, me = get_db(), g.user
-    if db.val("SELECT COUNT(*) FROM docs WHERE user_id=?", me["id"]) >= MOST:
-        raise FormError(f"{MOST} documents is the limit. Remove one first.")
+    if db.val("SELECT COUNT(*) FROM docs WHERE user_id=?", me["id"]) >= access.amount(me, "documents"):
+        raise FormError(f"{access.amount(me, 'documents')} documents is the limit. Remove one first.")
     did = db.insert("docs", user_id=me["id"], kind=kind, title=title, at=now())
     db.insert("files", name=name, mime=TYPES[name.rsplit(".", 1)[-1].lower()], size=len(data), data=data, owner_id=me["id"], context="doc", context_id=did)
 
@@ -83,9 +84,10 @@ def _prefill():
 
 
 @bp.route("/documents/make", methods=["GET", "POST"])
+@sellable("cv", "Make a CV or letter", "POST")
 @need()
 def make():
-    ai = bool(current_app.config["AI_API_KEY"])
+    ai = ai_company()
     if request.method == "POST":
         kind = choice("kind", docmaker.KINDS, "document")
         d = {name: text(name, label, False, 3000 if big else 200) for name, label, big in docmaker.FIELDS}
@@ -102,7 +104,7 @@ def make():
     fields = [field("kind", "Document", "select", options=list(docmaker.KINDS.items()))]
     fields += [field(name, label, "textarea" if big else "text", name == "names", v[name]) for name, label, big in docmaker.FIELDS]
     if ai:
-        fields.append(field("ai", "Let AI write it. What I typed in this form is sent to an AI company (Anthropic) outside Rwanda.", "checkbox", False))
+        fields.append(field("ai", f"Let AI write it. What I typed in this form is sent to {ai}, a company outside Rwanda, which may read and keep it.", "checkbox", False))
     return page("Make a CV or letter", note("Filled from your profile. Change anything, then make the draft. You can edit the draft before downloading.", "blue"),
                 form("Your information", url_for("documents.make"), fields, "Make the draft", open=True, tone="green"))
 

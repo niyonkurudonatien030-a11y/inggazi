@@ -2,4 +2,4 @@
 {% if f.mime.startswith('image/') %}<img class="shot" src="{{ url }}" alt="Photo of this post" loading="lazy">
 {% elif f.mime.startswith('video/') %}<video class="clip" src="{{ url }}" controls preload="metadata" playsinline></video>
 {% elif f.mime.startswith('audio/') %}<audio class="sound" src="{{ url }}" controls preload="metadata"></audio>
-{% else %}<a class="paper" href="{{ url }}">{{ f.name }}</a>{% endif %}{% endfor %}{% endmacro %}
+{% else %}<a class="paper" href="{{ url }}">{{ file_icon(f.mime) }} {{ f.name }}</a>{% endif %}{% endfor %}{% endmacro %}

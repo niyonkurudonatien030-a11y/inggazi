@@ -1,7 +1,8 @@
 """Organisations and opportunities. An opportunity must say the pay, the steps and the day of the answer."""
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from .. import feed, match, payments, places_filter
+from .. import access, billing, feed, match, places_filter
+from ..access import sellable
 from ..db import get_db
 from ..helpers import FormError, choice, day, event, file_of, later, log, months_after, months_ago, notify, now, row_id, save_file, staff, text, today, web_link, whole
 from ..people import USER, door_open, ids, linked, reachable
@@ -73,14 +74,14 @@ def managed(uid):
 
 
 def upgrade_way():
-    """Where a member asks for an upgrade: Mobile Money when it is on, otherwise the team."""
-    return a("Upgrade my account", "extras.premium") if payments.on() else a("Ask the team for an upgrade", "home.help_page")
+    """Where a member asks for an upgrade: the packages when paid services are on, otherwise the team."""
+    return a("See the packages", "money.packages") if access.live() and billing.plans(True) else a("Ask the team for an upgrade", "home.help_page")
 
 
 def why_no_page(me):
     """'' when this person may open a Page: an account of six months or an upgraded one, and three managed Pages at most. The team is no exception."""
     n = LIMITS["page_months"]
-    if me["joined_at"][:10] > months_ago(n) and me["premium_until"] < today():
+    if me["joined_at"][:10] > months_ago(n) and not access.may(me, "page_early"):
         return f"You can open a Page when your account is {n} months old: from {months_after(me['joined_at'][:10], n)}, or now with an upgraded account. You can already publish opportunities without a Page."
     if managed(me["id"]) >= LIMITS["pages"]:
         return f"{LIMITS['pages']} Pages is the most that one person can manage."
@@ -102,6 +103,7 @@ def my_pages():
 
 
 @bp.route("/organisations", methods=["GET", "POST"])
+@sellable("page", "Open a Page", "POST")
 def orgs():
     db, me = get_db(), g.user
     if request.method == "POST":
@@ -197,7 +199,7 @@ def org(org_id):
                    table("People who ask you to confirm their work here", ["Claim", ""], [[stack(join(c["names"]), f"{c['title']}, {c['starts'] or '?'} to {c['ends'] or 'now'}"), join(act("It is true", url, "green", do="yes", id=c["id"]), act("I cannot confirm", url, "ghost", do="no", id=c["id"]))] for c in claims]) if claims else None]
         if role == "admin":
             f = lambda nm, l, t="text", r=False: field(nm, l, t, r, o[nm])
-            blocks += [form("Ask for confirmation", url, [field("do", "", "hidden", value="proof"), field("proof", "How can we check that this organisation exists and that you work for it?", "textarea", help="Registration number, official website with your name, or a work email we can write to. Do not send identity cards."), field("file", "Document", "file", False)], "Send", tone="gold") if o["status"] != "confirmed" else None,
+            blocks += [form("Ask for confirmation", url, [field("do", "", "hidden", value="proof"), field("proof", "How can we check that this organisation exists and that you work for it?", "textarea", help="Registration number, official website with your name, or a work email we can write to. Do not send identity cards."), field("file", "Document", "file", False, accept="image/*,.pdf,.docx,.xlsx,.pptx,.txt")], "Send", tone="gold") if o["status"] != "confirmed" else None,
                        form("Change the page", url, [field("do", "", "hidden", value="edit"), f("about", "What it does", "textarea", True), f("site", "Website", "url"), f("place", "Place", r=True), f("size", "How many people"), field("file", "Logo", "file", False, accept="image/*")]),
                        table("People who manage this page", ["Person", ""], [[stack(t["names"], t["role"]), act("Remove", url, "ghost", do="unstaff", id=t["id"])] for t in team]), form("Add a person", url, [field("do", "", "hidden", value="staff"), field("username", "Username of a connection"), field("role", "Role", "select", options=[("recruiter", "Publishes and reads applications"), ("admin", "Manages the page")])], "Add")]
     return page(o["name"], dict(block="org", o=o, face=org_face(o), status=confirmed(o["status"]), kind=ORGS[o["kind"]], rate=rate, n=n, follow=act("Stop following" if mine else "Follow", url_for("people.follow"), "ghost" if mine else "", kind="org", id=org_id) if me else "", report=a("Report", "trust.report", kind="org", target=org_id) if me else ""), *blocks,
@@ -254,6 +256,7 @@ def alert():
 
 
 @bp.route("/opportunities/write", methods=["GET", "POST"])
+@sellable("opportunity", "Publish an opportunity", "POST")
 @need()
 def write():
     db, me = get_db(), g.user
@@ -367,7 +370,7 @@ def show(job_id):
                 note(outside("Official page of this opportunity", j["link"]), "blue") if j["link"] else None,
                 note("This is an investment, and you can lose all the money. Ingazi does not recommend it and does not hold money.", "red") if j["kind"] == "invest" else None,
                 note(join("You applied on", mine_["at"][:10], pill(APPLY[mine_["status"]], "blue"), mine_["reason"], act("Withdraw", url, "ghost", confirm="Withdraw your application?", do="withdraw") if mine_["status"] not in ("withdrawn", "declined") else ""), "green") if mine_ else
-                form("Apply", url, [field("do", "", "hidden", value="apply"), field("letter", "Why you, in your own words", "textarea", help="Your profile is sent with it. Name one piece of work that shows you can do this."), field("file", "CV or document", "file", False, help="Optional. Your Ingazi profile also prints as a CV."), field("doc_id", "Or one of my documents", "select", False, options=[("", "None")] + [(d["id"], d["title"]) for d in db.all("SELECT id,title FROM docs WHERE user_id=? ORDER BY id DESC", me["id"])])], "Send", open=True, tone="green") if me and not over and not role else note(a("Sign in to apply", "auth.login"), "blue") if not me and not over else note("This opportunity is closed.", "gold") if over else None,
+                form("Apply", url, [field("do", "", "hidden", value="apply"), field("letter", "Why you, in your own words", "textarea", help="Your profile is sent with it. Name one piece of work that shows you can do this."), field("file", "CV or document", "file", False, accept="image/*,.pdf,.docx,.xlsx,.pptx,.txt", help="Optional. Your Ingazi profile also prints as a CV."), field("doc_id", "Or one of my documents", "select", False, options=[("", "None")] + [(d["id"], d["title"]) for d in db.all("SELECT id,title FROM docs WHERE user_id=? ORDER BY id DESC", me["id"])])], "Send", open=True, tone="green") if me and not over and not role else note(a("Sign in to apply", "auth.login"), "blue") if not me and not over else note("This opportunity is closed.", "gold") if over else None,
                 note(join(act("Remove from saved" if saved else "Save", url, "ghost", do="save"), a("Report this opportunity", "trust.report", kind="job", target=job_id) if j["status"] == "published" and not role else "", a("Applications", "jobs.applicants", job_id=job_id) if role else "", a("Change", "jobs.write", id=job_id) if role and j["status"] != "closed" else "", act("Close it", url, "ghost", do="close") if role and j["status"] == "published" else ""), "blue") if me else None)
 
 
@@ -426,6 +429,8 @@ def own_fit(j, me):
 
 
 @bp.route("/opportunities/<int:job_id>/candidates", methods=["GET", "POST"])
+@sellable("candidates", "See the best candidates", "GET")
+@sellable("invite", "Invite a candidate", "POST")
 @need()
 def best(job_id):
     db, me = get_db(), g.user
@@ -441,8 +446,8 @@ def best(job_id):
         uid = row_id("user_id", "person", "SELECT 1 AS x FROM users WHERE id=?")
         if uid not in {f["id"] for f in found}:
             raise FormError("This person is not in the list any more.")
-        if len(asked) >= 30:
-            raise FormError("30 invitations for one opportunity is the limit.")
+        if len(asked) >= access.amount(me, "invites"):
+            raise FormError(f"{access.amount(me, 'invites')} invitations for one opportunity is the limit.")
         if uid not in asked:
             db.add("invites", job_id=job_id, user_id=uid, by_id=me["id"], at=now())
             notify([uid], f"{j['org']} invites you to apply: {j['title']}", url_for("jobs.show", job_id=job_id), "green")

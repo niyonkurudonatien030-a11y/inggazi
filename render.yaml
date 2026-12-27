@@ -17,6 +17,8 @@ services:
         generateValue: true
       - key: FILE_KEY          # encrypts identity files. Coming from Hafi Connect: paste the old HAFI_FILE_KEY
         sync: false
+      - key: GEMINI_API_KEY    # optional: AI by Google Gemini. Type it here and nowhere else
+        sync: false
       - key: AI_API_KEY        # optional: AI writing of CVs and letters. Leave empty to do without
         sync: false
       - key: TURN_URL          # optional: helps calls between strict mobile networks, for example turn:HOST:3478

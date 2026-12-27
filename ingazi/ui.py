@@ -101,6 +101,7 @@ def raw(html):
 
 # ---------- pictures for buttons: drawn here on a grid of 24, so no other company is asked ----------
 ICONS = {
+    "image": "M4 5h16v14H4zM4 16l4.500-4.500L13 16M12 15l3-3 5 5M9 10a1 1 0 100-2 1 1 0 000 2z", "document": "M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7", "audio": "M9 18V6l10-2v12M9 18a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0zM19 16a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0z", "clip": "M20 11.500l-8 8a5 5 0 01-7-7l8.500-8.500a3.500 3.500 0 015 5L10 17.500a2 2 0 01-3-3l7.500-7.500",
     "get": "M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14", "home": "M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10", "people": "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.4-4 3-6 6.500-6s6.100 2 6.500 6M16 4.500a3.500 3.500 0 010 6.300M18 14.500c2 .9 3.200 2.800 3.500 5.500",
     "plus": "M12 5v14M5 12h14", "read": "M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14", "bell": "M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4",
     "search": "M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5", "opportunities": "M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z", "messages": "M4 5h16v11H10l-5 4v-4H4z", "menu": "M4 7h16M4 12h16M4 17h16", "close": "M6 6l12 12M18 6L6 18",
@@ -114,6 +115,11 @@ ICONS = {
 
 def icon(name):
     return Markup('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{}"/></svg>').format(ICONS[name])
+
+
+def file_icon(mime):
+    """The icon that fits a file: picture, video, sound or paper."""
+    return icon({"image": "image", "video": "video", "audio": "audio"}.get((mime or "").split("/")[0], "document"))
 
 
 def call_buttons(talk_id, words=False, off=False):

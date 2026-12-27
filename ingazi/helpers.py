@@ -142,24 +142,26 @@ MAGIC = {"pdf": b"%PDF", "jpg": b"\xff\xd8\xff", "jpeg": b"\xff\xd8\xff", "png":
          "docx": b"PK", "pptx": b"PK", "xlsx": b"PK", "txt": b""}
 
 
-def save_file(context, context_id, images_only=False, keep=False, name_of_field="file"):
+def save_file(context, context_id, images_only=False, keep=False, name_of_field="file", sound=False):
     upload = request.files.get(name_of_field)
     if not upload or not upload.filename:
         return None
     name = upload.filename.replace("\\", "/").split("/")[-1].replace("\r", "").replace("\n", "")[-120:]
     ext = name.rsplit(".", 1)[-1].lower()
     allowed = ("jpg", "jpeg", "png") if images_only else tuple(TYPES)
-    if ext not in allowed:
-        raise FormError("Allowed files: " + ", ".join(allowed) + ".")
+    from .media import MEDIA, _real
+    songs = {k: v for k, v in MEDIA.items() if v.startswith("audio/")} if sound else {}
+    if ext not in allowed and ext not in songs:
+        raise FormError("Allowed files: " + ", ".join((*allowed, *songs)) + ".")
     data = upload.read(5 * 1024 * 1024 + 1)
     if len(data) > 5 * 1024 * 1024:
         raise FormError("The file is larger than 5 MB.")
-    if not data or not data.startswith(MAGIC[ext]):
+    if not data or not _real(ext, data):
         raise FormError("This file is empty or is not a real ." + ext + " file.")
     db = get_db()
     if not keep:
         db.run("DELETE FROM files WHERE context=? AND context_id=?", context, context_id)
-    return db.insert("files", name=name, mime=TYPES[ext], size=len(data), data=data,
+    return db.insert("files", name=name, mime=songs.get(ext) or TYPES[ext], size=len(data), data=data,
                      owner_id=g.user["id"], context=context, context_id=context_id)
 
 

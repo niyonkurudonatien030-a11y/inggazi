@@ -1,75 +1,108 @@
-"""Paid featuring and premium through MTN Mobile Money. Off unless configured.
+"""The ways to pay. Each way does two things: start a payment, and ask the company whether it was really paid.
 
-Something is given only after OUR server has asked MTN and received SUCCESSFUL.
+Every way is closed until the administrator opens it, and it can open only when its connection is written and its keys are in Render.
+Keys never enter the database or a page. A new company needs one class here; billing.py, the packages and the dashboard stay the same.
 """
+import os
 import uuid
 
 import requests
 from flask import current_app
 
 from .db import get_db
-from .helpers import later, notify, now, today
-
-TABLES = {"product": "products", "service": "services", "job": "jobs", "org": "orgs"}
 
 
-def on():
-    return current_app.config["PAYMENTS"] in ("momo", "test")
+def key(name):
+    return current_app.config.get(name) or os.environ.get(name, "")
 
 
-def _call(method, path, token=None, headers=None, **kw):
-    c = current_app.config
-    h = {"Ocp-Apim-Subscription-Key": c["MOMO_SUBSCRIPTION_KEY"], **(headers or {})}
-    if token:
-        h.update({"Authorization": f"Bearer {token}", "X-Target-Environment": c["MOMO_ENVIRONMENT"]})
-    r = requests.request(method, c["MOMO_BASE_URL"] + path, headers=h, timeout=20, **kw)
-    r.raise_for_status()
-    return r
+class Way:
+    label, about, needs, asks, written, by_hand = "", "", (), "", False, False
+
+    def missing(self):
+        """What stops this way from opening. An empty list means that it is ready."""
+        return ([] if self.written else ["The connection to this company is not written yet. It needs a contract and the company's documents first"]) + [f"The key {n} is not in Render" for n in self.needs if not key(n)]
+
+    def accepts(self, currency, cents):
+        return True
+
+    def start(self, bill, phone=""):
+        raise NotImplementedError
+
+    def check(self, bill):
+        """('waiting' | 'paid' | 'failed', cents, currency), as the company says."""
+        raise NotImplementedError
 
 
-def _token():
-    c = current_app.config
-    return _call("POST", "/collection/token/", auth=(c["MOMO_API_USER"], c["MOMO_API_KEY"])).json()["access_token"]
+class Momo(Way):
+    label, about, written, asks = "MTN MoMo", "The member approves the payment on the phone.", True, "phone"
+    needs = ("MOMO_SUBSCRIPTION_KEY", "MOMO_API_USER", "MOMO_API_KEY")
+
+    def accepts(self, currency, cents):
+        return cents % 100 == 0 and currency == ("EUR" if key("MOMO_ENVIRONMENT") == "sandbox" else "RWF")  # MTN's test system accepts EUR only
+
+    def _call(self, method, path, token=None, headers=None, **kw):
+        h = {"Ocp-Apim-Subscription-Key": key("MOMO_SUBSCRIPTION_KEY"), **(headers or {})}
+        if token:
+            h.update({"Authorization": f"Bearer {token}", "X-Target-Environment": key("MOMO_ENVIRONMENT")})
+        r = requests.request(method, key("MOMO_BASE_URL") + path, headers=h, timeout=20, **kw)
+        r.raise_for_status()
+        return r
+
+    def _token(self):
+        return self._call("POST", "/collection/token/", auth=(key("MOMO_API_USER"), key("MOMO_API_KEY"))).json()["access_token"]
+
+    def start(self, bill, phone=""):
+        self._call("POST", "/collection/v1_0/requesttopay", self._token(), {"X-Reference-Id": bill["reference"]},
+                   json={"amount": str(bill["cents"] // 100), "currency": bill["currency"], "externalId": str(bill["id"]), "payer": {"partyIdType": "MSISDN", "partyId": phone.lstrip("+")}, "payerMessage": "Ingazi", "payeeNote": "Ingazi"})
+
+    def check(self, bill):
+        r = self._call("GET", f"/collection/v1_0/requesttopay/{bill['reference']}", self._token()).json()
+        state = {"SUCCESSFUL": "paid", "FAILED": "failed"}.get(r.get("status"), "waiting")
+        return state, round(float(r.get("amount") or 0) * 100), r.get("currency", "")
 
 
-def start(user_id, kind, target, days, phone):
-    c, db = current_app.config, get_db()
-    amount = c["PRICE_PREMIUM"] if kind == "premium" else c["PRICES"][days]
-    currency = "EUR" if c["PAYMENTS"] == "momo" and c["MOMO_ENVIRONMENT"] == "sandbox" else "RWF"  # MTN's sandbox accepts EUR only
-    ref = str(uuid.uuid4())
-    pid = db.insert("payments", user_id=user_id, reference=ref, kind=kind, target=target, days=days, amount=amount, currency=currency, phone=phone, at=now())
-    db.commit()  # written down first, so nothing is ever lost
-    if c["PAYMENTS"] == "momo":
-        try:
-            _call("POST", "/collection/v1_0/requesttopay", _token(), {"X-Reference-Id": ref},
-                  json={"amount": str(amount), "currency": currency, "externalId": str(pid), "payer": {"partyIdType": "MSISDN", "partyId": phone.lstrip("+")}, "payerMessage": "Ingazi", "payeeNote": "Ingazi"})
-        except Exception:  # it may still have reached MTN, so it stays pending and can be checked
-            current_app.logger.warning("MoMo request failed", exc_info=True)
-    return pid
+class Airtel(Way):
+    label, about, asks = "Airtel Money", "The member approves the payment on the phone.", "phone"
+    needs = ("AIRTEL_BASE_URL", "AIRTEL_CLIENT_ID", "AIRTEL_CLIENT_SECRET")
 
 
-def refresh(p):
-    if p["status"] != "pending":
-        return p["status"]
-    c, db = current_app.config, get_db()
-    if c["PAYMENTS"] == "test":
-        result = {"status": "SUCCESSFUL", "amount": p["amount"], "currency": p["currency"]}
-    elif c["PAYMENTS"] == "momo":
-        try:
-            result = _call("GET", f"/collection/v1_0/requesttopay/{p['reference']}", _token()).json()
-        except Exception:
-            current_app.logger.warning("MoMo status check failed", exc_info=True)
-            return "pending"
-    else:
-        return "pending"
-    if result.get("status") == "FAILED":
-        db.move("payments", p["id"], "pending", "failed")
-        return "failed"
-    if result.get("status") != "SUCCESSFUL" or result.get("currency") != p["currency"] or float(result.get("amount", 0)) != p["amount"]:
-        return "pending"
-    if db.move("payments", p["id"], "pending", "successful"):  # runs once
-        table, column, row = ("users", "premium_until", p["user_id"]) if p["kind"] == "premium" else (TABLES[p["kind"]], "featured_until", p["target"])
-        old = db.val(f"SELECT {column} FROM {table} WHERE id=?", row) or ""
-        db.update(table, row, **{column: later(p["days"], max(old, today()))})
-        notify([p["user_id"]], "Payment received. Thank you.", "/premium", "green")
-    return "successful"
+class Visa(Way):
+    label, about = "Visa", "The member pays on the page of a card company. Ingazi never sees the card number."
+    needs = ("CARD_GATEWAY_URL", "CARD_GATEWAY_KEY")
+
+
+class Mastercard(Visa):
+    label = "Mastercard"
+
+
+class Bank(Way):
+    label, about, written, by_hand = "Bank transfer", "The member sends money with the reference. An administrator confirms it after reading the bank account.", True, True
+
+    def missing(self):
+        return [] if row("bank")["words"] else ["Write the bank details that members will see"]
+
+    def start(self, bill, phone=""):
+        """Nothing to call: the page shows the bank details and the reference."""
+
+    def check(self, bill):
+        return "waiting", 0, ""
+
+
+WAYS = {"momo": Momo(), "airtel": Airtel(), "visa": Visa(), "mastercard": Mastercard(), "bank": Bank()}
+
+
+def row(name):
+    return get_db().one("SELECT * FROM pay_ways WHERE name=?", name) or {"name": name, "is_open": 0, "words": ""}
+
+
+def is_open(name):
+    return name in WAYS and bool(row(name)["is_open"]) and not WAYS[name].missing()
+
+
+def open_ways():
+    return [n for n in WAYS if is_open(n)]
+
+
+def new_reference():
+    return str(uuid.uuid4())

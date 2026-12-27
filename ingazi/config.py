@@ -33,24 +33,20 @@ class Config:
         self.AT_SENDER = os.environ.get("AT_SENDER", "")
         self.SMS_PROVIDER = os.environ.get("SMS_PROVIDER", "") or ("africastalking" if self.AT_API_KEY else "off")
         # AI writing of CVs and letters (optional, costs money for each draft)
+        self.GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
         self.AI_API_KEY = os.environ.get("AI_API_KEY", "")
-        self.AI_MODEL = os.environ.get("AI_MODEL", "claude-haiku-5-5")
+        self.AI_MODEL = os.environ.get("AI_MODEL", "").strip()  # empty: the usual model of the company, see ai.py
         # Calls. Without a TURN server, two phones on strict mobile networks may not reach each other.
         self.STUN_URL = os.environ.get("STUN_URL", "stun:stun.l.google.com:19302")
         self.TURN_URL = os.environ.get("TURN_URL", "")
         self.TURN_USER = os.environ.get("TURN_USER", "")
         self.TURN_PASSWORD = os.environ.get("TURN_PASSWORD", "")
-        # Payments: momo, test or off. Off unless MoMo keys are set.
+        # MTN MoMo. Keys alone open nothing: an administrator opens each way to pay in Monetization. Prices live there too, never here.
         self.MOMO_BASE_URL = os.environ.get("MOMO_BASE_URL", "https://sandbox.momodeveloper.mtn.com")
         self.MOMO_ENVIRONMENT = os.environ.get("MOMO_ENVIRONMENT", "sandbox")
         self.MOMO_SUBSCRIPTION_KEY = os.environ.get("MOMO_SUBSCRIPTION_KEY", "")
         self.MOMO_API_USER = os.environ.get("MOMO_API_USER", "")
         self.MOMO_API_KEY = os.environ.get("MOMO_API_KEY", "")
-        self.PAYMENTS = os.environ.get("PAYMENTS", "") or ("momo" if self.MOMO_API_KEY else "off")
-        self.PRICES = {7: int(os.environ.get("PRICE_7", "2000")), 30: int(os.environ.get("PRICE_30", "6000"))}
-        self.PRICE_PREMIUM = int(os.environ.get("PRICE_PREMIUM", "10000"))
-        if on_render and self.PAYMENTS == "test":
-            self.PAYMENTS = "off"  # test payments give things away, so never online
         for key, value in override.items():
             setattr(self, key, value)
         if on_render:

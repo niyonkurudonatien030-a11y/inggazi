@@ -115,7 +115,7 @@
 
   $("answer")?.addEventListener("click", async () => {
     $("answer").disabled = true;
-    try { await media(); await post("do", { do: "answer" }); status = "active"; $("answer").hidden = true; say("Connecting"); connect(); beat(); }
+    try { await media(); await post("do", { do: "answer" }); status = "active"; $("answer").hidden = true; $("hang").querySelector("span").textContent = "End"; say("Connecting"); connect(); beat(); }
     catch (e) { say(e.message === "not answered" ? "This call has ended." : e.message); $("answer").disabled = false; }
   });
   $("hang").addEventListener("click", async () => { let back; try { back = (await post("do", { do: "end" })).back; } catch { /* the server ends it later */ } leave("The call ended", back); });

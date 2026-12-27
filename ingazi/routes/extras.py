@@ -1,11 +1,13 @@
-"""From Hafi Connect: star ratings, saving, adverts, premium and featuring, and the administrator's backup."""
+"""From Hafi Connect: star ratings, saving, adverts, and the administrator's backup."""
 import time
 from datetime import date
 
-from flask import Blueprint, Response, abort, current_app, flash, g, redirect, request, url_for
+from flask import Blueprint, Response, abort, flash, g, redirect, request, url_for
 from werkzeug.security import check_password_hash
 
-from .. import backup, docmaker, payments, sms, suggest, twostep
+from .. import backup, docmaker, suggest, twostep
+from ..access import sellable
+from ..ai import company as ai_company
 from ..db import get_db
 from ..people import walled
 from ..helpers import FormError, choice, day, log, now, row_id, text, today, web_link, whole
@@ -45,6 +47,7 @@ def owns(kind, row):
 
 # ---------- for you ----------
 @bp.route("/for-you", methods=["GET", "POST"])
+@sellable("suggestions", "Suggestions for me", "GET")
 @need()
 def for_you():
     db, me = get_db(), g.user
@@ -67,10 +70,11 @@ def for_you():
 
 # ---------- the assistant ----------
 @bp.route("/assistant", methods=["GET", "POST"])
+@sellable("assistant", "Ask the AI Assistant", "POST")
 @need()
 def assistant():
     me, said, asked = g.user, "", ""
-    on = bool(current_app.config["AI_API_KEY"])
+    on = ai_company()
     if request.method == "POST":
         if not on:
             abort(404)
@@ -80,7 +84,7 @@ def assistant():
         record_attempt(key, "")
         said = docmaker.answer(asked)
     return page("AI Assistant", dict(block="text", title=asked, body=said) if said else None,
-                form("Ask about work, study or writing", url_for("extras.assistant"), [field("question", "Your question", "textarea", maxlength=2000)], "Ask", open=True, tone="green", note="Your question goes to Anthropic, a company outside Rwanda. Do not write private facts. An AI can be wrong: check what matters.") if on else None,
+                form("Ask about work, study or writing", url_for("extras.assistant"), [field("question", "Your question", "textarea", maxlength=2000)], "Ask", open=True, tone="green", note=f"Your question goes to {on}, a company outside Rwanda, which may read and keep it. Do not write private facts. An AI can be wrong: check what matters.") if on else None,
                 dict(block="writing"),
                 cards("Make", [card("CV or letter", url_for("documents.make"), "Fill a form, then download PDF or Word."), card("Suggestions for me", url_for("extras.for_you"), "Opportunities, courses, events and people that match your profile. Each one says why.")]),
                 None if on else note("Questions to an AI are off on this network. The administrator can turn them on with a key.", "blue"))
@@ -150,44 +154,10 @@ def adverts():
                 form("New advert", url, [field("title", "Title", maxlength=80), field("body", "Text", maxlength=200), field("link", "Link", "url"), field("ends_on", "Last day", "date")], "Add", open=True))
 
 
-# ---------- premium and featuring ----------
-@bp.route("/premium", methods=["GET", "POST"])
-@need()
+# ---------- the old address of paid services ----------
+@bp.get("/premium")
 def premium():
-    if not payments.on():
-        abort(404)
-    db, me = get_db(), g.user
-    url = url_for("extras.premium")
-    mine = []
-    for kind in THINGS:
-        t = THINGS[kind]
-        where = "id IN (SELECT org_id FROM org_staff WHERE user_id=? AND role='admin')" if kind == "org" else f"{t[1]}=?"
-        mine += [(f"{kind}:{r['id']}", f"{kind.title()}: {r['title']}") for r in db.all(f"SELECT id,{t[2]} AS title FROM {t[0]} WHERE {where} AND {t[5]} LIMIT 30", me["id"])]
-    if request.method == "POST":
-        if request.form.get("do") == "check":
-            p = db.one("SELECT * FROM payments WHERE id=?", row_id("id", "payment", "SELECT 1 AS x FROM payments WHERE id=? AND user_id=?", me["id"]))
-            flash(f"Payment: {payments.refresh(p)}.", "blue")
-            return redirect(url)
-        slow_down(f"pay{me['id']}", 5)
-        number = sms.clean_phone(text("phone", "Mobile Money number", limit=30))
-        if not number:
-            raise FormError("Write a Rwandan mobile number.")
-        what = choice("what", ["premium"] + [k for k, _ in mine], "what to pay for")
-        if what == "premium":
-            payments.start(me["id"], "premium", me["id"], 30, number)
-        else:
-            kind, target = what.split(":")
-            payments.start(me["id"], kind, int(target), int(choice("days", ("7", "30"), "days")), number)
-        flash("Approve the payment on your phone, then press Check.", "blue")
-        return redirect(url)
-    c = current_app.config
-    rows = db.all("SELECT * FROM payments WHERE user_id=? ORDER BY id DESC LIMIT 20", me["id"])
-    active = me["premium_until"] >= today()
-    return page("Premium and featured", note(f"Featured: your listing comes first, marked 'Featured (paid)'. 7 days RWF {c['PRICES'][7]:,}, 30 days RWF {c['PRICES'][30]:,}. Premium: RWF {c['PRICE_PREMIUM']:,} for 30 days, 20 market listings, a badge, and Pages (three at most) without waiting six months.", "gold"),
-                note("TEST MODE: no money moves.", "red") if c["PAYMENTS"] == "test" else None,
-                note(f"Premium until {me['premium_until']}.", "green") if active else None,
-                form("Pay with Mobile Money", url, [field("what", "For", "select", options=[("premium", "Premium, 30 days")] + mine), field("days", "Days (featured)", "select", options=[("7", "7"), ("30", "30")]), field("phone", "Mobile Money number", value=me["phone"])], "Pay", open=True),
-                table("My payments", ["For", "Amount", "Status"], [[f"{r['kind']} · {r['at'][:10]}", f"{r['currency']} {r['amount']:,}", join(pill(r["status"]), act("Check", url, "ghost", do="check", id=r["id"]) if r["status"] == "pending" else "")] for r in rows]) if rows else None)
+    return redirect(url_for("money.packages"))
 
 
 # ---------- backup ----------

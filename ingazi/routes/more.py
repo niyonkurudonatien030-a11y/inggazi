@@ -3,7 +3,7 @@ from flask import Blueprint, current_app, flash, g, redirect, request, session, 
 from werkzeug.security import check_password_hash
 
 from ..db import get_db
-from ..helpers import FormError, check_log, clean_link, choice, event, later, log, notify, now, row_id, setting, staff, text, today
+from ..helpers import FormError, check_log, clean_link, choice, day, event, log, notify, now, row_id, setting, staff, text, today
 from ..security import need, record_attempt, slow_down, too_many_attempts
 from ..ui import a, act, card, cards, field, form, join, note, page, stack, table
 from ..words import DOORS, STAFF, STAFF_WORK, WHO
@@ -140,7 +140,9 @@ def team():
         if not u:
             raise FormError("No active member has this username.")
         if do == "upgrade":
-            until = later(int(choice("days", ("30", "90", "365"), "days")), max(today(), u["premium_until"]))
+            until = day("until", "Last day")
+            if until < today():
+                raise FormError("The last day is in the past.")
             db.update("users", u["id"], premium_until=until)
             log(f"Account of @{u['username']} upgraded", f"until {until}. {text('why', 'Reason', limit=200)}")
             notify([u["id"]], f"Your account is upgraded until {until}. You can open a Page", url_for("jobs.my_pages"), "green")
@@ -160,7 +162,7 @@ def team():
                 form(f"Change the roles of {who['names']}", url_for("more.team"), [field("do", "", "hidden", value="change"), field("id", "", "hidden", value=who["id"]), field("username", "", "hidden", value=who["username"]), field("roles", "Roles", "checks", True, who["staff"].split(), work), secret], "Save these roles", open=True, note="A role without a mark is taken away.") if who else None,
                 form("Add a staff member", url_for("more.team"), [field("do", "", "hidden", value="add"), field("username", "Username", help="The person must have an Ingazi account first."), field("roles", "Roles", "checks", True, options=work), secret], "Add to the staff", tone="green", note="Give only the roles the person needs. Somebody already on the staff keeps the roles they have."),
                 table("Staff members", ["Person", "Roles", ""], [[stack(a(u["names"], "people.profile", username=u["username"]), "@" + u["username"]), ", ".join(STAFF[r] for r in u["staff"].split() if r in STAFF), join(a("Change roles", "more.team", who=u["username"]), act("Remove from staff", url_for("more.team"), "ghost", f"Remove {u['names']} from the staff? The account stays.", do="remove", username=u["username"]))] for u in rows]),
-                form("Upgrade a member", url_for("more.team"), [field("do", "", "hidden", value="upgrade"), field("username", "Username"), field("days", "For how long", "select", options=[("30", "30 days"), ("90", "90 days"), ("365", "One year")]), field("why", "Reason", help="Example: paid RWF 10,000 by hand, receipt 12. It is written in the activity log.")], "Upgrade", tone="green", note="An upgraded member can open a Page before six months, and have 20 market listings."),
+                form("Upgrade a member", url_for("more.team"), [field("do", "", "hidden", value="upgrade"), field("username", "Username"), field("until", "Last day", "date", min=today()), field("why", "Reason", help="It is written in the activity log.")], "Upgrade", tone="green", note="An upgraded member can open a Page before six months, and have 20 market listings. For your own packages, use Monetization."),
                 form("Contact on the public pages", url_for("more.team"), [field("do", "", "hidden", value="contact"), *[field(k, k.capitalize(), required=False, value=setting(k)) for k in ("email", "phone", "place")], field("apps", "Our apps, one on each line: Name | address", "textarea", False, value=setting("apps"))], "Save"),
                 form("Erase the demo", url_for("more.team"), [field("do", "", "hidden", value="erase"), field("word", "Write ERASE")], "Erase", tone="red", note=f"It removes {demo} invented people, every other account except yours, and everything written during the demo. It cannot be undone.") if demo else None, space)
 
@@ -200,7 +202,7 @@ def staff_change(db, me, u, do):
 
 def erase_demo(db):
     from ..schema_tables import TABLES
-    keep = ("settings", "users", "sessions", "audit")
+    keep = ("settings", "users", "sessions", "audit", "features", "plans", "plan_features", "plan_prices", "discounts", "pay_ways", "asks")  # what the administrator decided stays
     for t in reversed(TABLES):
         if t not in keep:
             db.run(f"DELETE FROM {t}")

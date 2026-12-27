@@ -7,7 +7,7 @@ from flask import Blueprint, Response, abort, flash, g, redirect, render_templat
 
 from markupsafe import Markup
 
-from .. import bonds, feed
+from .. import access, bonds, feed
 from ..db import get_db
 from ..media import save_media
 from ..helpers import FormError, choice, day, later, log, notify, now, row_id, text, today, web_link
@@ -15,7 +15,7 @@ from ..people import USER, linked, me_id, walled
 from ..rules import signs, topics
 from ..security import may_reach, need, same_day_count
 from ..ui import card, cards, field, form, page, posts, tabs
-from ..words import DISCLOSE, DOORS, LIKES, LIMITS, POSTS, REACTS
+from ..words import DISCLOSE, DOORS, LIKES, POSTS, REACTS
 
 bp = Blueprint("posts", __name__)
 
@@ -59,8 +59,8 @@ def shorts():
 def write():
     may_reach()
     db, me = get_db(), g.user
-    if same_day_count("posts", "by_id", me["id"]) >= LIMITS["posts_day"]:
-        raise FormError(f"{LIMITS['posts_day']} posts in one day is the limit. Keep this one for tomorrow.")
+    if same_day_count("posts", "by_id", me["id"]) >= access.amount(me, "posts_day"):
+        raise FormError(f"{access.amount(me, 'posts_day')} posts in one day is the limit. Keep this one for tomorrow.")
     kind, disclose = choice("kind", POSTS, "type"), choice("disclose", DISCLOSE, "your interest in this post")
     org = row_id("org_id", "organisation", "SELECT 1 AS x FROM org_staff WHERE org_id=? AND user_id=?", me["id"]) if request.form.get("org_id") else None
     circle = row_id("circle_id", "group", "SELECT 1 AS x FROM circle_people WHERE circle_id=? AND user_id=? AND role IN ('member','moderator')", me["id"]) if request.form.get("circle_id") else None
@@ -240,8 +240,8 @@ def keep():
         shelf = None
         if name:
             old = next((s for s in feed.shelves() if s["name"].lower() == name.lower()), None)
-            if not old and len(feed.shelves()) >= LIMITS["shelves"]:
-                raise FormError(f"{LIMITS['shelves']} collections are enough.")
+            if not old and len(feed.shelves()) >= access.amount(me, "shelves"):
+                raise FormError(f"{access.amount(me, 'shelves')} collections are enough.")
             shelf = old["id"] if old else db.insert("shelves", user_id=me["id"], name=name, at=now())
         elif request.form.get("shelf"):
             shelf = row_id("shelf", "collection", "SELECT 1 AS x FROM shelves WHERE id=? AND user_id=?", me["id"])
@@ -255,8 +255,8 @@ def keep():
 def shelves():
     db, me, do = get_db(), g.user, choice("do", ("new", "name", "drop"))
     if do == "new":
-        if len(feed.shelves()) >= LIMITS["shelves"]:
-            raise FormError(f"{LIMITS['shelves']} collections are enough.")
+        if len(feed.shelves()) >= access.amount(me, "shelves"):
+            raise FormError(f"{access.amount(me, 'shelves')} collections are enough.")
         return redirect(url_for("posts.saved", shelf=db.insert("shelves", user_id=me["id"], name=text("name", "Name", limit=60), at=now())))
     sid = row_id("id", "collection", "SELECT 1 AS x FROM shelves WHERE id=? AND user_id=?", me["id"])
     if do == "name":

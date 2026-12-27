@@ -22,8 +22,8 @@ STATES = {"normal": "Normal", "protected": "Protected after an attack", "paused"
 OUTCOMES = {"upheld": "The decision stays", "modified": "The measure was too strong, so it is reduced", "reversed": "The decision was wrong and is cancelled"}
 STAFF = {"support": "Recovery helper", "moderator": "Moderator", "senior": "Appeals reviewer", "checker": "Organisation and opportunity checker", "identity": "Identity checker", "admin": "Administrator"}
 STAFF_WORK = {"support": "helps people who lost their account", "moderator": "reads reports and decides", "senior": "reviews appeals, signs the closing of accounts, reads the activity log",
-              "checker": "approves Pages, opportunities, listings and deliverers", "identity": "opens identity cards and face photos", "admin": "manages the staff, settings, backups and identity checks"}
-CAN = {"recover": ["support"], "cases": ["moderator"], "close": ["moderator", "senior"], "appeals": ["senior"], "check": ["checker"], "identity": ["identity", "admin"], "staff": ["admin"], "settings": ["admin"], "log": ["admin", "senior"]}
+              "checker": "approves Pages, opportunities, listings and deliverers", "identity": "opens identity cards and face photos", "admin": "manages the staff, settings, monetization, backups and identity checks"}
+CAN = {"recover": ["support"], "cases": ["moderator"], "close": ["moderator", "senior"], "appeals": ["senior"], "check": ["checker"], "identity": ["identity", "admin"], "staff": ["admin"], "money": ["admin"], "settings": ["admin"], "log": ["admin", "senior"]}
 LIMITS = {"invites_week": 25, "talks_day": 10, "posts_day": 10, "reports_day": 20, "new_days": 7, "pages": 3, "page_months": 6, "shelves": 30, "links": 10}
 # what makes a connection real. Change a number here and every page follows.
 REAL = {"minutes": 2, "week_days": 7, "days": 3, "times": 3, "gap_minutes": 30, "words": 500, "words_each": 100,

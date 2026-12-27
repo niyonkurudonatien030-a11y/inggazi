@@ -59,7 +59,7 @@ def index():
     else:
         if state == "refused":
             blocks.append(note("Not accepted: " + check["note"], "red"))
-        blocks.append(form("Send your documents", url_for("verify.index"), [*[field(k, label, "file", accept="image/*") for k, label in PHOTOS.items()], field("cv", "CV (PDF)", "file", False, accept="application/pdf"), field("agree", "I agree that Ingazi keeps these files, encrypted, to check who I am", "checkbox")], "Send", open=True, note="Until a person approves you, you can read, but not publish, apply, ask for a service or write to people."))
+        blocks.append(form("Send your documents", url_for("verify.index"), [*[field(k, label, "file", accept="image/*") for k, label in PHOTOS.items()], field("cv", "CV (PDF)", "file", False, accept=".pdf"), field("agree", "I agree that Ingazi keeps these files, encrypted, to check who I am", "checkbox")], "Send", open=True, note="Until a person approves you, you can read, but not publish, apply, ask for a service or write to people."))
     if sms.enabled():
         blocks.append(note("Your phone number is confirmed.", "green") if phone and phone["verified"] else note(join("Your phone number is not confirmed yet.", a("Confirm it", "verify.phone")), "gold"))
     return page("Verify my identity", *blocks)

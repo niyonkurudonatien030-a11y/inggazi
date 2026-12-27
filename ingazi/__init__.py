@@ -22,14 +22,15 @@ def create_app(**override):
     init_security(app)
 
     from .routes import auth, calls, files, home, jobs, more, meet, people, places, posts, recover, safety, talks, trust
-    from .routes import documents, extras, market, share, verify
-    from . import payments
-    for module in (home, auth, safety, recover, people, posts, jobs, talks, places, trust, files, more, market, verify, documents, share, extras, meet, calls):
+    from .routes import documents, extras, market, money, share, verify
+    from . import access
+    for module in (home, auth, safety, recover, people, posts, jobs, talks, places, trust, files, more, market, verify, documents, share, extras, meet, calls, money):
         app.register_blueprint(module.bp)
+    access.register(app)
     app.jinja_env.filters["rich"] = rich.rich
     from . import push
     app.jinja_env.globals["push_key"] = lambda: push.public_key_text()
-    app.jinja_env.globals.update(paid=payments.on, advert=extras.advert, csrf_token=csrf_token, demo_open=auth.demo_open, can=can, setting=setting, today=today, menu_for=menu_for, pill=ui.pill, face=ui.face, act=ui.act, icon=ui.icon, shelves=feed.shelves, LIKES=LIKES, REACTS=REACTS, STATES=STATES)
+    app.jinja_env.globals.update(advert=extras.advert, csrf_token=csrf_token, demo_open=auth.demo_open, can=can, setting=setting, today=today, menu_for=menu_for, pill=ui.pill, face=ui.face, act=ui.act, icon=ui.icon, file_icon=ui.file_icon, shelves=feed.shelves, LIKES=LIKES, REACTS=REACTS, STATES=STATES)
 
     @app.context_processor
     def numbers():

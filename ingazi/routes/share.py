@@ -3,11 +3,10 @@ import secrets
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from .. import feed
+from .. import access, feed
 from ..db import get_db
 from ..helpers import FormError, notify, now
 from ..security import may_reach, need, same_day_count
-from ..words import LIMITS
 
 bp = Blueprint("share", __name__)
 
@@ -34,7 +33,7 @@ def repost(post_id):
         db.update("posts", mine["id"], hidden=1)
         flash("Repost removed.", "green")
     else:
-        if same_day_count("posts", "by_id", me["id"]) >= LIMITS["posts_day"]:
+        if same_day_count("posts", "by_id", me["id"]) >= access.amount(me, "posts_day"):
             raise FormError("That is the limit of posts for today.")
         new = db.insert("posts", by_id=me["id"], again_id=post_id, kind="update", body="", door=p["door"], at=now())  # never wider than the first post
         notify([p["by_id"]], f"{me['names']} reposted your post", url_for("posts.show", post_id=new), "green")

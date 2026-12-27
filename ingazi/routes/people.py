@@ -1,7 +1,7 @@
 """Profiles with evidence, and a network where every connection says why."""
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from .. import bonds, feed
+from .. import access, bonds, feed
 from ..db import get_db
 from ..helpers import FormError, choice, day, event, file_of, later, notify, now, row_id, save_file, text, today, web_link
 from ..people import USER, door_open, ids, linked, me_id, person, reachable, rung, snapshot, walled
@@ -143,8 +143,8 @@ def weblinks():
     if request.form.get("drop"):
         db.run("DELETE FROM user_links WHERE id=? AND user_id=?", row_id("drop", "link", "SELECT 1 AS x FROM user_links WHERE id=? AND user_id=?", me["id"]), me["id"])
     else:
-        if db.val("SELECT COUNT(*) FROM user_links WHERE user_id=?", me["id"]) >= LIMITS["links"]:
-            raise FormError(f"{LIMITS['links']} links are enough. Remove one first.")
+        if db.val("SELECT COUNT(*) FROM user_links WHERE user_id=?", me["id"]) >= access.amount(me, "links"):
+            raise FormError(f"{access.amount(me, 'links')} links are enough. Remove one first.")
         url = web_link("url", "Link", True)
         db.insert("user_links", user_id=me["id"], label=text("label", "Name of the link", limit=60), url=url)
     return redirect(url_for("people.mine") + "#links")
@@ -222,7 +222,7 @@ def add_item():
     orgs = db.all("SELECT id,name FROM orgs WHERE hidden=0 AND status='confirmed' ORDER BY name")
     f = lambda n, l, t="text", r=False, **k: field(n, l, t, r, v.get(n, ""), **k)
     return page("Change" if old else "Add to my profile", form("What you did", url_for("people.add_item"), [*([field("id", "", "hidden", value=old["id"])] if old else []), f("kind", "Type", "select", True, options=list(ITEMS.items())), f("title", "Title or role", r=True, maxlength=160, help="Example: Solar irrigation prototype; Intern technician; Bachelor of Electronics"), f("place", "Organisation or place"), f("org_id", "Its page on Ingazi", "select", options=[("", "No page")] + [(o["id"], o["name"]) for o in orgs]),
-                f("starts", "Start", "date"), f("ends", "End", "date", help="Empty: still going on."), f("body", "What you did and what came out of it", "textarea", help="Numbers and results say more than adjectives."), f("link", "Link to see it", "url"), field("file", "Photo or document", "file", False), field("ask", "Ask the organisation to confirm this", "checkbox", False)], "Save", open=True),
+                f("starts", "Start", "date"), f("ends", "End", "date", help="Empty: still going on."), f("body", "What you did and what came out of it", "textarea", help="Numbers and results say more than adjectives."), f("link", "Link to see it", "url"), field("file", "Photo or document", "file", False, accept="image/*,.pdf,.docx,.xlsx,.pptx,.txt"), field("ask", "Ask the organisation to confirm this", "checkbox", False)], "Save", open=True),
                 form("Remove it", url_for("people.add_item"), [field("id", "", "hidden", value=old["id"]), field("do", "", "hidden", value="delete")], "Remove", tone="red") if old else None)
 
 

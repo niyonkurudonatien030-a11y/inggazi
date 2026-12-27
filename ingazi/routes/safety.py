@@ -133,7 +133,7 @@ def attack():
 
 
 # ---------- my data ----------
-MINE = {"items": "user_id", "skills": "user_id", "letters": "by_id", "posts": "by_id", "comments": "by_id", "reacts": "user_id", "saves": "user_id", "follows": "user_id", "applies": "user_id", "job_alerts": "user_id", "services": "user_id", "orders": "client_id", "goers": "user_id", "passed": "user_id", "certificates": "user_id", "snapshots": "user_id", "security_events": "user_id", "sessions": "user_id", "reports": "by_id", "visits": "user_id", "shelves": "user_id", "user_links": "user_id", "problems": "user_id", "wants": "user_id", "invites": "user_id", "carriers": "user_id", "buys": "buyer_id", "wishes": "user_id", "answers": "user_id"}
+MINE = {"items": "user_id", "skills": "user_id", "letters": "by_id", "posts": "by_id", "comments": "by_id", "reacts": "user_id", "saves": "user_id", "follows": "user_id", "applies": "user_id", "job_alerts": "user_id", "services": "user_id", "orders": "client_id", "goers": "user_id", "passed": "user_id", "certificates": "user_id", "snapshots": "user_id", "security_events": "user_id", "sessions": "user_id", "reports": "by_id", "visits": "user_id", "shelves": "user_id", "user_links": "user_id", "problems": "user_id", "wants": "user_id", "invites": "user_id", "carriers": "user_id", "buys": "buyer_id", "wishes": "user_id", "answers": "user_id", "subs": "user_id", "bills": "user_id", "boosts": "user_id"}
 
 
 def my_data(uid):
@@ -191,6 +191,8 @@ def erase(uid):
     db.run("DELETE FROM shares WHERE post_id IN (SELECT id FROM posts WHERE by_id=?)", uid)
     db.run("DELETE FROM docs WHERE user_id=?", uid)
     db.run("DELETE FROM ratings WHERE user_id=?", uid)
+    db.run("UPDATE subs SET status='ended', why='' WHERE user_id=?", uid)  # bills stay without a name: the law asks for money records
+    db.run("DELETE FROM boosts WHERE user_id=?", uid)
     db.run("UPDATE payments SET phone='' WHERE user_id=?", uid)  # money records are kept without the number
     db.run("DELETE FROM files WHERE owner_id=? AND context<>'logo'", uid)
     db.update("users", uid, username=f"closed-{uid}", names="Closed account", email="", phone="", headline="", about="", place="", open_to="", topics="", photo_id=None, cover_id=None, active=0, staff="", totp="", totp_spare="", key_hash="", password_hash=secrets.token_hex(20), searchable=0)

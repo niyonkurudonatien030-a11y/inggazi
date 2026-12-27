@@ -3,6 +3,7 @@ import secrets
 
 from flask import Blueprint, Response, abort, flash, g, redirect, render_template, request, url_for
 
+from ..access import sellable
 from .. import feed
 from ..db import get_db
 from ..helpers import FormError, choice, file_of, log, moment, notify, now, row_id, save_file, text, today, web_link, whole
@@ -19,6 +20,7 @@ bp = Blueprint("places", __name__)
 
 # ---------- groups ----------
 @bp.route("/groups", methods=["GET", "POST"])
+@sellable("group", "Open a group", "POST")
 @need()
 def circles():
     db, me = get_db(), g.user
@@ -72,7 +74,7 @@ def circle(row):
     shown = feed.load("p.circle_id=?", row, limit=40) if inside else []
     return page(c["name"], dict(block="text", title="", body=c["about"] + ("\n\nRules: " + c["rules"] if c["rules"] else "")), note("A moderator will answer you.", "gold") if role == "asked" else None if inside else note(act("Enter this group" if c["door"] == "open" else "Ask to enter", url, "green", do="enter"), "green"),
                 table("They ask to enter", ["", ""], [[join(who(p)), join(act("Accept", url, "green", do="in", id=p["id"]), act("No", url, "ghost", do="out", id=p["id"]))] for p in waiting]) if role == "moderator" and waiting else None,
-                form("Write in this group", url_for("posts.write"), [field("circle_id", "", "hidden", value=row), field("kind", "Type", "select", options=[(k, v) for k, v in POSTS.items() if k != "poll"]), field("title", "Title", required=False), field("body", "Your words", "textarea"), field("link", "Link", "url", False), field("file", "Photo or document", "file", False), field("disclose", "Your interest", "select", options=[(k, v) for k, v in DISCLOSE.items() if k != "paid"])], "Publish") if inside else None,
+                form("Write in this group", url_for("posts.write"), [field("circle_id", "", "hidden", value=row), field("kind", "Type", "select", options=[(k, v) for k, v in POSTS.items() if k != "poll"]), field("title", "Title", required=False), field("body", "Your words", "textarea"), field("link", "Link", "url", False), field("file", "Photos, video, audio or document", "file", False, multiple="multiple", accept="image/*,video/*,audio/*,.pdf,.docx,.xlsx,.pptx,.txt"), field("disclose", "Your interest", "select", options=[(k, v) for k, v in DISCLOSE.items() if k != "paid"])], "Publish") if inside else None,
                 posts(shown, "No post yet.") if inside else None,
                 form("Remove a post", url, [field("do", "", "hidden", value="hide"), field("id", "Post", "select", options=[(p["id"], f"{p['names']}: {(p['title'] or p['body'])[:50]}") for p in shown]), field("reason", "Reason, sent to the writer")], "Remove", tone="red") if role == "moderator" and shown else None,
                 table("People", ["", ""], [[join(who(p), pill("Moderator", "green") if p["role"] == "moderator" else ""), join(act("Make moderator", url, "ghost", do="moderator", id=p["id"]), act("Remove", url, "ghost", do="out", id=p["id"])) if role == "moderator" and p["role"] == "member" else ""] for p in people if p["role"] != "asked"]) if inside else None,
@@ -81,6 +83,7 @@ def circle(row):
 
 # ---------- events ----------
 @bp.route("/events", methods=["GET", "POST"])
+@sellable("event", "Plan an event", "POST")
 def events():
     db, me = get_db(), g.user
     if request.method == "POST":
@@ -146,6 +149,7 @@ def event_file(row):
 
 # ---------- courses ----------
 @bp.route("/courses", methods=["GET", "POST"])
+@sellable("course", "Teach a course", "POST")
 def courses():
     db, me = get_db(), g.user
     if request.method == "POST":
@@ -228,6 +232,7 @@ def certificate(code):
 
 # ---------- services ----------
 @bp.route("/services", methods=["GET", "POST"])
+@sellable("service", "Offer a service", "POST")
 def services():
     db, me = get_db(), g.user
     if request.method == "POST":

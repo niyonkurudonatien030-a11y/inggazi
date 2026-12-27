@@ -297,9 +297,9 @@ class RealTest(base.IngaziTest):
     def test_upgrade_opens_pages_and_three_is_the_most(self):
         p, admin = self.join("up1"), self.who("admin")
         self.assertIn("6 months", p.refused("/organisations", name="Early", kind="trader", about="x", place="Huye"))
-        p.post("/team", do="upgrade", username="up1", days="30", why="me")
+        p.post("/team", do="upgrade", username="up1", until=base_day(30), why="me")
         self.assertEqual(self.val("SELECT premium_until FROM users WHERE username='up1'"), "", "nobody upgrades himself")
-        admin.ok("/team", do="upgrade", username="up1", days="30", why="paid by hand")
+        admin.ok("/team", do="upgrade", username="up1", until=base_day(30), why="paid by hand")
         ids = [self.open_page(p, f"Upgraded {n}") for n in range(3)]
         self.assertIn("3 Pages", p.refused("/organisations", name="Fourth", kind="trader", about="x", place="Huye"))
         # the limit counts managed Pages, so a friend cannot make you manage a fourth
@@ -510,6 +510,19 @@ class RealTest(base.IngaziTest):
         self.assertIn('href="https://github.com/ln1"', p.get("/p/ln1"))
         self.assertIn("not complete", p.refused("/me/links", label="Bad", url="github"))
         self.assertNotIn('type="url"', p.get("/events") + p.get("/write"))
+
+    def test_sound_in_a_conversation(self):
+        import io
+        a, b, x = self.join("so1"), self.join("so2"), self.join("so3")
+        self.befriend("so1", "so2")
+        url = a.ok("/messages/to/so2", body="Listen to this").location
+        a.ok(url, body="", file=(io.BytesIO(b"ID3" + b"\x00" * 900), "song.mp3"))
+        self.assertIn("<audio", b.get(url))
+        fid = self.val("SELECT MAX(id) FROM files WHERE context='message'")
+        self.assertEqual(b.c.get(f"/files/{fid}").mimetype, "audio/mpeg")
+        x.get(f"/files/{fid}", 404)
+        a.refused(url, body="", file=(io.BytesIO(b"MZ not a song"), "song.mp3"))
+        a.refused("/me/add", kind="project", title="Song", file=(io.BytesIO(b"ID3" + b"\x00" * 900), "song.mp3"))
 
     def test_shorts(self):
         a, k = self.who("aline"), self.who("kevin")

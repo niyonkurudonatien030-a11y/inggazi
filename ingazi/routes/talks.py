@@ -70,8 +70,8 @@ def send(talk_id, to_id):
     real = human.count(body)  # a long message sent again is counted once; a short greeting may come back every day
     again = real >= 10 and db.one("SELECT 1 AS x FROM messages WHERE talk_id=? AND by_id=? AND body=?", talk_id, me, body)
     mid = db.insert("messages", talk_id=talk_id, by_id=me, body=body, at=now(), flags="; ".join(bad), words=0 if made or again else real, ai="; ".join(made))
-    if has_file:  # a photo or a document: it opens only for the two people of this conversation, and its words are not counted
-        db.update("messages", mid, file_id=save_file("message", mid))
+    if has_file:  # a photo, a sound or a document: it opens only for the two people of this conversation, and its words are not counted
+        db.update("messages", mid, file_id=save_file("message", mid, sound=True))
     bonds.touch(me, to_id, human=not made)
     if made:
         flash("Sent, but its words are not counted, because it looks written by an AI: " + "; ".join(made) + ". Write in your own words.", "gold")
@@ -149,6 +149,6 @@ def show(talk_id):
     lines = sorted(rows + [dict(c, call=True) for c in calls], key=lambda r: r["at"])
     return page(u["names"], proof(t, u, link) if t["status"] == "open" and here else None, note("Careful: in this conversation the other person " + "; ".join(sorted(flags)) + ". Never send money, a PIN, a password or an identity document here.", "red") if flags else None, dict(block="talk", rows=lines),
                 note(join("This person is not your connection.", act("Accept", url, "green", do="accept")), "gold") if here and asked and not mine else None,
-                shut if not here else note(f"Waiting for an answer. You can write more and call when {u['names']} accepts.", "gold") if asked and mine else form("Write", url, [field("body", "Message", "textarea", False, maxlength=4000, **{"data-write": "chat"}), field("file", "Photo or document", "file", False, accept=".jpg,.jpeg,.png,.pdf,.docx,.xlsx,.pptx,.txt", help="Up to 5 MB. Only the two of you can open it.")], "Send", open=True) if not asked else None,
+                shut if not here else note(f"Waiting for an answer. You can write more and call when {u['names']} accepts.", "gold") if asked and mine else form("Write", url, [field("body", "Message", "textarea", False, maxlength=4000, **{"data-write": "chat"}), field("file", "Photo, audio or document", "file", False, accept="image/*,audio/*,.pdf,.docx,.xlsx,.pptx,.txt", help="Up to 5 MB. Only the two of you can open it.")], "Send", open=True) if not asked else None,
                 note(join(a("Profile", "people.profile", username=u["username"]) if u["active"] else "", a("Report", "trust.report", kind="talk", target=talk_id), act("Block this person", wall, "ghost", f"Block {u['names']}? You will not see each other, write or call, and your connection ends.", do="block", id=u["id"]) if here else ""), "blue"),
                 sub=WAYS.get(link["way"], "Connected") if link and link["status"] == "linked" else "", tools=call_buttons(talk_id, True, off=t["status"] != "open") if here else "")

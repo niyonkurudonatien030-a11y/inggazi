@@ -160,11 +160,53 @@ const recorder = () => new Promise((done) => { // the camera inside Ingazi, one 
   ready();
 });
 
+// ---------- see a file large before it is sent. The file stays on the phone while it is looked at ----------
+const iconFor = (name) => document.getElementById("fileicons")?.content.querySelector(`[data-i="${name}"] svg`)?.cloneNode(true) || "";
+const kindOf = (f) => ({ image: "image", video: "video", audio: "audio" })[f.type.split("/")[0]] || "document";
+const badge = (f) => { const b = document.createElement("b"); b.append(iconFor(kindOf(f)), (f.name.split(".").pop() || "file").toUpperCase().slice(0, 5)); return b; };
+const PICTURE = /^image\/(jpeg|png|webp|gif)$/;
+const sizeOf = (f) => (f.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.size / 1024))} KB` : `${(f.size / 1024 / 1024).toFixed(1)} MB`);
+const look = (files, start, { save, remove, again } = {}) => new Promise((done) => {
+  const el = (tag, more = {}, ...inside) => { const e = Object.assign(document.createElement(tag), more); e.append(...inside); return e; };
+  const from = document.activeElement, box = el("div", { className: "viewer" }), title = el("p"), room = el("div", { className: "viewroom" }), keys = el("div", { className: "viewkeys" });
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "See the file before sending"); title.setAttribute("role", "status");
+  box.append(title, room, keys); document.body.append(box); document.body.classList.add("held");
+  box.addEventListener("click", (e) => e.stopPropagation()); // a small menu behind it must stay open
+  let n = start, url = "";
+  const close = (yes) => { room.replaceChildren(); if (url) URL.revokeObjectURL(url); box.remove(); document.body.classList.remove("held"); from?.focus?.({ preventScroll: true }); done(yes); };
+  const key = (label, press, tone = "ghost") => { const b = el("button", { type: "button", className: `btn ${tone}`, textContent: label }); b.addEventListener("click", press); return b; };
+  const step = (d) => { n = (n + d + files.length) % files.length; show(); };
+  const show = () => {
+    if (!files.length) return close(false);
+    n = Math.min(n, files.length - 1); if (url) URL.revokeObjectURL(url);
+    const f = files[n], kind = f.type.split("/")[0]; url = URL.createObjectURL(f);
+    title.textContent = `${files.length > 1 ? `${n + 1} / ${files.length} · ` : ""}${f.name} · ${sizeOf(f)}`;
+    const card = (...more) => el("div", { className: "viewfile" }, badge(f), el("span", { className: "pre", textContent: f.name }), ...more);
+    if (PICTURE.test(f.type)) {
+      const pic = el("img", { src: url, alt: `Chosen picture: ${f.name}` }); pic.addEventListener("click", () => pic.classList.toggle("near")); room.replaceChildren(pic);
+    } else if (kind === "video") room.replaceChildren(el("video", { src: url, controls: true, playsInline: true, preload: "metadata" }));
+    else if (kind === "audio") room.replaceChildren(card(el("audio", { src: url, controls: true })));
+    else if (f.type === "text/plain" || /\.txt$/i.test(f.name)) { const t = el("pre", { textContent: "" }); room.replaceChildren(t); f.slice(0, 20000).text().then((x) => (t.textContent = x + (f.size > 20000 ? "\n…" : ""))); }
+    else if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) room.replaceChildren(card(el("a", { className: "btn ghost", href: url, target: "_blank", textContent: "Open the PDF" })));
+    else room.replaceChildren(card(el("small", { textContent: "This kind of file has no picture here. Check the name and size." })));
+    room.scrollTo(0, 0);
+    keys.replaceChildren(...(files.length > 1 ? [key("‹", () => step(-1)), key("›", () => step(1))] : []), ...(remove && !save ? [key("Remove", () => { files = remove(n); show(); })] : []), ...(again ? [key("Choose again", () => { close(false); again(); })] : []), ...(save ? [key("Cancel", () => close(false))] : []), key(save || "Done", () => close(true), "gold"));
+    keys.querySelectorAll("button").forEach((b) => { if (b.textContent === "‹") b.setAttribute("aria-label", "Previous file"); if (b.textContent === "›") b.setAttribute("aria-label", "Next file"); });
+    keys.lastElementChild.focus({ preventScroll: true });
+  };
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close(false); else if (files.length > 1 && e.key === "ArrowLeft") step(-1); else if (files.length > 1 && e.key === "ArrowRight") step(1);
+    else if (e.key === "Tab") { const all = [...box.querySelectorAll("button,a,video,audio")], first = all[0], last = all.at(-1); if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+  });
+  show();
+});
+
 // Every place that takes pictures or videos offers both: the camera, or something that is already on the phone.
 document.querySelectorAll('input[type="file"]').forEach((box) => {
   const form = box.form, button = form?.querySelector("button:not([type=button])"), words = button?.textContent;
-  const takes = /image|jpe?g|png/.test(box.accept), only = /^image\/\*$/.test(box.accept), films = /video/.test(box.accept), auto = form && "auto" in form.dataset;
-  let shown;
+  const takes = /image|jpe?g|png/.test(box.accept), films = /video/.test(box.accept), auto = form && "auto" in form.dataset;
+  let last = () => box.click(); // the button that was used, for "Choose again"
+  const shown = Object.assign(document.createElement("span"), { className: "chosen" }); shown.setAttribute("aria-live", "polite");
   const use = async (files) => {
     if (!files.length) return;
     if (button) { button.disabled = true; button.textContent = "Preparing"; } // sending waits until everything is small
@@ -172,7 +214,7 @@ document.querySelectorAll('input[type="file"]').forEach((box) => {
     for (const f of files) {
       if (f.type.startsWith("video/")) {
         try {
-          const g = f.size > MOST ? await lighter(f, (t) => shown && (shown.textContent = t)) : f;
+          const g = f.size > MOST ? await lighter(f, (t) => (shown.textContent = t)) : f;
           const long = g.long || f.long || (await secondsOf(g));
           if (g.size > MOST) throw new Error("This video is still larger than 20 MB. Choose a shorter one.");
           if (long && long <= SHORT + 1) short = "1";
@@ -180,36 +222,48 @@ document.querySelectorAll('input[type="file"]').forEach((box) => {
         } catch (e) { wrong = e.message; }
       } else bag.items.add(await smaller(f));
     }
-    box.files = bag.files;
-    if (films && form) { let mark = form.querySelector('input[name="short"]'); if (!mark) { mark = Object.assign(document.createElement("input"), { type: "hidden", name: "short" }); form.append(mark); } mark.value = short; }
+    put([...bag.files], wrong); mark(short);
     if (button) { button.disabled = false; button.textContent = words; }
-    if (shown) {
-      shown.querySelectorAll("img,video").forEach((i) => URL.revokeObjectURL(i.src));
-      shown.replaceChildren(...[...box.files].map((f) => /^image\/(jpeg|png|webp|gif)$/.test(f.type) ? Object.assign(document.createElement("img"), { src: URL.createObjectURL(f), alt: "Chosen picture" })
-        : f.type.startsWith("video/") ? Object.assign(document.createElement("video"), { src: URL.createObjectURL(f), controls: true, playsInline: true, preload: "metadata" })
-        : Object.assign(document.createElement("span"), { className: "pre", textContent: f.name })), ...(wrong ? [Object.assign(document.createElement("span"), { className: "note red", textContent: wrong })] : []));
-    }
-    if (auto && box.files.length) { form.requestSubmit(); if (button) { button.disabled = true; button.textContent = "Saving"; } } // one photo, nothing else to fill: it saves itself
+    if (!box.files.length) return;
+    // see it large before it is sent. A single photo that saves itself waits for this answer
+    look(box.files, 0, { save: auto && "Save", remove: (n) => { put([...box.files].filter((_, i) => i !== n)); return box.files; }, again: () => last() }).then((yes) => {
+      if (!auto) return;
+      if (yes && box.files.length) { form.requestSubmit(); if (button) { button.disabled = true; button.textContent = "Saving"; } } else put([]);
+    });
+  };
+  const mark = (short) => { if (!films || !form) return; let m = form.querySelector('input[name="short"]'); if (!m) { m = Object.assign(document.createElement("input"), { type: "hidden", name: "short" }); form.append(m); } m.value = short; };
+  const put = (files, wrong = "") => { // the chosen files, each with a small picture that opens large
+    const bag = new DataTransfer(); files.forEach((f) => bag.items.add(f)); box.files = bag.files;
+    if (!files.some((f) => f.type.startsWith("video/"))) mark("");
+    shown.querySelectorAll("img,video").forEach((i) => URL.revokeObjectURL(i.src));
+    shown.replaceChildren(...[...box.files].map((f, n) => {
+      const b = Object.assign(document.createElement("button"), { type: "button", className: "seefile" }); b.setAttribute("aria-label", `See ${f.name}`);
+      const kind = f.type.split("/")[0], url = () => URL.createObjectURL(f);
+      b.append(PICTURE.test(f.type) ? Object.assign(document.createElement("img"), { src: url(), alt: "" }) : kind === "video" ? Object.assign(document.createElement("video"), { src: url() + "#t=0.1", muted: true, playsInline: true, preload: "metadata" }) : badge(f),
+        Object.assign(document.createElement("small"), { textContent: `${f.name.length > 22 ? f.name.slice(0, 14) + "…" + f.name.slice(-7) : f.name}, ${sizeOf(f)}` }));
+      b.addEventListener("click", (e) => { e.preventDefault(); look(box.files, n, { remove: (i) => { put([...box.files].filter((_, k) => k !== i)); return box.files; } }); });
+      return b;
+    }), ...(wrong ? [Object.assign(document.createElement("span"), { className: "note red", textContent: wrong })] : []));
   };
   box.addEventListener("change", () => use([...box.files]));
-  if (!takes) return;
   const row = Object.assign(document.createElement("span"), { className: "picker" }), touch = matchMedia("(any-pointer: coarse)").matches;
-  shown = Object.assign(document.createElement("span"), { className: "chosen" });
-  shown.setAttribute("aria-live", "polite");
-  const key = (label, press) => { const b = Object.assign(document.createElement("button"), { type: "button", className: "btn small ghost", textContent: label }); b.addEventListener("click", (e) => { e.preventDefault(); press(); }); row.append(b); return b; };
-  const ask = (accept, camera, add) => { // opens the camera app or the gallery of the phone
+  const paper = box.accept.split(",").map((x) => x.trim()).filter((x) => /^\.(?!jpe?g|png)/.test(x)).join(","), sounds = /audio/.test(box.accept);
+  const key = (name, label, press) => { const b = Object.assign(document.createElement("button"), { type: "button", className: `pickkey ${name}` }), w = document.createElement("span"); w.textContent = label; b.append(iconFor(name), w); b.addEventListener("click", (e) => { e.preventDefault(); last = press; press(); }); row.append(b); return b; };
+  const ask = (accept, camera, add) => { // opens the camera app, the gallery or the files of the phone
     const eye = Object.assign(document.createElement("input"), { type: "file", accept, hidden: true, multiple: !camera && box.multiple });
     if (camera) eye.setAttribute("capture", camera);
     eye.addEventListener("change", () => { use([...(add && box.multiple ? [...box.files].filter((f) => f.type.startsWith("image/")) : []), ...eye.files]); eye.remove(); });
     document.body.append(eye); eye.click();
   };
-  if (touch) key("Take a photo", () => ask("image/*", box.dataset.face ? "user" : "environment", true)); // a computer has no camera app to open
+  if (takes && touch) key("camera", "Camera", () => ask("image/*", box.dataset.face ? "user" : "environment", true)); // a computer has no camera app to open
   if (films && (touch || navigator.mediaDevices)) {
-    const film = key("Record a video", async () => { if (!navigator.mediaDevices?.getUserMedia || !filmType()) return ask("video/*", "environment"); const f = await recorder(); if (f) use([f]); });
-    if (location.hash === "#video") { film.classList.replace("ghost", "gold"); film.scrollIntoView({ block: "center" }); }
+    const film = key("video", "Video", async () => { if (!navigator.mediaDevices?.getUserMedia || !filmType()) return ask("video/*", "environment"); const f = await recorder(); if (f) use([f]); });
+    if (location.hash === "#video") { film.classList.add("now"); film.scrollIntoView({ block: "center" }); }
   }
-  if (films) key("Choose from gallery", () => ask("image/*,video/*"));
-  key(only ? "Choose from gallery" : films ? "Other file" : "Choose a file", () => box.click());
+  if (takes) key("image", "Gallery", () => ask(films ? "image/*,video/*" : "image/*"));
+  if (paper) key("document", "Document", () => ask(paper));
+  if (sounds) key("audio", "Audio", () => ask("audio/*"));
+  if (!row.children.length) return void box.after(shown);
   box.classList.add("tucked"); box.tabIndex = -1; box.after(row, shown);
   if (form) form.addEventListener("submit", () => { if (box.files.length && button && !auto) setTimeout(() => { button.disabled = true; button.textContent = "Sending"; }, 0); });
 });
@@ -398,7 +452,7 @@ document.querySelectorAll("[data-link]").forEach((box) => {
   if (sent && !wrong) store.set(sent, null); // it arrived, so the draft is not needed
   store.set("ingazi-sent", null);
   const make = (tag, more = {}, ...inside) => { const e = Object.assign(document.createElement(tag), more); e.append(...inside); return e; };
-  const PRIVATE = /^\/(verify|recover|premium|security|password|two|login|my-data)/;
+  const PRIVATE = /^\/(verify|recover|premium|packages|security|password|two|login|my-data)/;
 
   document.querySelectorAll("form").forEach((form) => {
     const box = form.querySelector(":scope > .fields, :scope > div > .fields");
@@ -467,6 +521,6 @@ document.querySelectorAll("[data-link]").forEach((box) => {
       form.addEventListener("submit", (e) => { if (!e.defaultPrevented) { store.set(id, read()); store.set("ingazi-sent", id); } });
     }
     show(0);
-    if (location.hash === "#video") { const n = steps.findIndex((s) => s.flat().some((e) => e.querySelector(".picker .gold"))); if (n > 0) show(n); }
+    if (location.hash === "#video") { const n = steps.findIndex((s) => s.flat().some((e) => e.querySelector(".picker .now"))); if (n > 0) show(n); }
   });
 })();

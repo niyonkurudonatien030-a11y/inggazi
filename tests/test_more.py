@@ -121,19 +121,9 @@ class MoreTest(base.HafiTest):
         for name in ("Electrician in Huye", "Huye Farm", "Fresh maize"):
             self.assertIn(name, saved)
 
-    def test_adverts_payments_backup(self):
-        self.assertEqual(self.jean.get("/premium").status_code, 404)
-        self.app.config["PAYMENTS"] = "test"
-        post(self.alice, "/premium", what="product:1", days="7", phone="0781000002")
-        self.assertEqual(self.val("SELECT featured_until FROM products"), "", "not before the check")
-        pid = str(self.val("SELECT id FROM payments"))
-        post(self.jean, "/premium", do="check", id=pid)
-        self.assertEqual(self.val("SELECT status FROM payments"), "pending")
-        post(self.alice, "/premium", do="check", id=pid)
-        post(self.alice, "/premium", do="check", id=pid)
-        first = self.val("SELECT featured_until FROM products")
-        self.assertTrue(first)
-        self.assertIn("Featured (paid)", self.anyone.get("/market").get_data(as_text=True))
+    def test_adverts_and_backup(self):
+        self.assertEqual(self.jean.get("/premium").status_code, 302)  # the old address leads to Packages
+        self.assertIn("Ingazi is free", self.jean.get("/packages").get_data(as_text=True))
         self.sql("UPDATE users SET must_change=0, totp=? WHERE username='admin'", twostep.new_key())
         admin = self.app.test_client()
         with admin.session_transaction() as s:

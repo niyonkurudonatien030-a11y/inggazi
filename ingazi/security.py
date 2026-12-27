@@ -17,7 +17,7 @@ ALWAYS = ("auth.", "trust.", "recover.", "safety.", "more.view", "more.problem",
 
 
 # what a person can still do before the identity check: build the profile and send the documents
-OPEN_UNCHECKED = ("verify.", "people.edit", "people.add", "people.skills", "more.settings", "documents.", "extras.save", "extras.for_you", "people.cover", "people.photo", "people.weblinks", "posts.keep", "posts.shelves", "extras.assistant")
+OPEN_UNCHECKED = ("verify.", "people.edit", "people.add", "people.skills", "more.settings", "documents.", "extras.save", "extras.for_you", "people.cover", "people.photo", "people.weblinks", "posts.keep", "posts.shelves", "extras.assistant", "money.packages")
 
 
 def unchecked(me):
@@ -82,6 +82,15 @@ def init_security(app):
                 if missing:
                     flash(missing[0], "red")
                     return redirect(url_for(missing[1]))
+        from . import access
+        key = access.closed(me, where, request.method)
+        if key:
+            rule = access.rules()[key]
+            if rule["rule"] == "off":
+                flash(f"{rule['name']}: switched off for now.", "red")
+                return redirect(url_for("home.dashboard" if me else "home.index"))
+            flash(f"{rule['name']}: this is part of a package.", "red")
+            return redirect(url_for("money.packages"))
         return None
 
     @app.after_request

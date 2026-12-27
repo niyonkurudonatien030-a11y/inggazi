@@ -6,7 +6,8 @@ import secrets
 
 from flask import Blueprint, abort, flash, g, redirect, request, url_for
 
-from .. import identity, places_filter
+from ..access import sellable
+from .. import access, identity, places_filter
 from ..db import get_db
 from ..helpers import FormError, choice, day, later, log, notify, now, row_id, staff, text, today, whole
 from ..people import USER, ids, linked, reachable, walled
@@ -17,7 +18,6 @@ from ..ui import a, act, card, cards, face, field, form, join, money, note, page
 from ..words import BUY, DISTRICTS, MARKET, PROVINCES, QUALITY, VEHICLES
 
 bp = Blueprint("market", __name__)
-MOST = 5  # listings one person can have waiting or on sale
 TOP = 1_000_000_000
 SELECT = "SELECT p.*,u.names,u.username,o.name AS org,(SELECT MIN(f.id) FROM files f WHERE f.context='product' AND f.context_id=p.id) AS photo FROM products p JOIN users u ON u.id=p.user_id LEFT JOIN orgs o ON o.id=p.org_id AND o.hidden=0"
 OPEN = ("asked", "agreed", "called", "taken", "carried")
@@ -25,7 +25,7 @@ TONE = {"asked": "gold", "agreed": "blue", "called": "gold", "taken": "blue", "c
 
 
 def _most(me):
-    return 20 if me["premium_until"] >= today() else MOST
+    return access.amount(me, "listings")
 
 
 def _room(me):
@@ -62,6 +62,7 @@ def form_more(place, q):
 
 # ---------- goods ----------
 @bp.route("/market", methods=["GET", "POST"])
+@sellable("sell", "Sell in the market", "POST")
 def index():
     db, me = get_db(), g.user
     if request.method == "POST":
@@ -176,11 +177,11 @@ def show(row):
             return redirect(url)
         db.update("products", row, **({"status": "sold"} if do == "sold" else {"hidden": 1}))
         return redirect(url_for("market.sell"))
-    premium = db.val("SELECT premium_until FROM users WHERE id=?", p["user_id"]) >= today()
+    premium = access.may(db.one("SELECT * FROM users WHERE id=?", p["user_id"]), "badge")
     photos = [url_for("files.show", file_id=f["id"]) for f in db.all("SELECT id FROM files WHERE context='product' AND context_id=? ORDER BY id", row)]
     done = db.val("SELECT COUNT(*) FROM buys b JOIN products x ON x.id=b.product_id WHERE x.user_id=? AND b.status='done'", p["user_id"])
     facts = [["Price", _price(p)], ["Quantity", _left(p) or "Ask the seller"], *([["Smallest order", f"{p['least']:,} {p['unit']}"]] if p["least"] > 1 else []), *([["Brand", p["brand"]]] if p["brand"] else []), *([["Quality", QUALITY[p["quality"]]]] if p["quality"] in QUALITY else []),
-             ["Where", _where(p)], ["Delivery", "Possible, with an approved deliverer" if p["delivers"] else "Pick it up"], ["Seller", join(a(p["org"], "jobs.org", org_id=p["org_id"]) if p["org"] else "", a(p["names"], "people.profile", username=p["username"]), pill("Premium seller", "gold") if premium else "")], ["Orders received by buyers", done]]
+             ["Where", _where(p)], ["Delivery", "Possible, with an approved deliverer" if p["delivers"] else "Pick it up"], ["Seller", join(a(p["org"], "jobs.org", org_id=p["org_id"]) if p["org"] else "", a(p["names"], "people.profile", username=p["username"]), pill("Seller with a package", "gold") if premium else "")], ["Orders received by buyers", done]]
     blocks = [dict(block="photos", rows=photos, title=p["title"]) if photos else None, table("", ["", ""], facts), dict(block="text", title="", body=p["about"])]
     if own:
         blocks += [note(join(pill(p["status"]), p["note"], a("Orders", "market.orders"), act("Mark as sold", url, "green", do="sold") if p["status"] == "approved" else "", act("Remove", url, "ghost", "Remove this listing?", do="remove")), "gold"),
@@ -334,6 +335,7 @@ def order(bid):
 
 # ---------- wanted ----------
 @bp.route("/market/wanted", methods=["GET", "POST"])
+@sellable("wanted", "Ask for goods under Wanted", "POST")
 def wanted():
     """People say what they want to buy, and traders answer."""
     db, me = get_db(), g.user

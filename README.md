@@ -52,10 +52,12 @@ The region in `render.yaml` (`frankfurt`) must be the region of your database.
 | `REQUIRE_ID` | `true`: people are checked before they publish, apply or write | You |
 | `AT_USERNAME`, `AT_API_KEY`, `AT_SENDER` | SMS codes (optional) | Africa's Talking |
 | `SIGHTENGINE_USER`, `SIGHTENGINE_SECRET` | AI-photo detection (optional) | Sightengine |
-| `AI_API_KEY` | AI writing of CVs and letters (optional, paid) | Anthropic Console |
+| `GEMINI_API_KEY` | AI Assistant, AI writing and AI feature requests with Google Gemini (optional) | Google AI Studio |
+| `AI_API_KEY` | The same with Anthropic (optional, paid). Gemini is used when both are there | Anthropic Console |
+| `AI_MODEL` | Another model name (optional). Empty: the usual one | |
 | `TURN_URL`, `TURN_USER`, `TURN_PASSWORD` | Carries calls when strict mobile networks block a direct call (optional) | A TURN provider, or your own coturn server |
 | `STUN_URL` | Helps two phones find each other. It sees their network address | Google's public server unless you change it |
-| `MOMO_API_KEY`, `MOMO_API_USER`, `MOMO_SUBSCRIPTION_KEY` | Paid featuring and premium (optional, off without them) | MTN MoMo developer portal |
+| `MOMO_API_KEY`, `MOMO_API_USER`, `MOMO_SUBSCRIPTION_KEY`, `MOMO_BASE_URL`, `MOMO_ENVIRONMENT` | MTN MoMo (optional). Keys alone open nothing: an administrator opens it under Monetization | MTN MoMo developer portal |
 | `VAPID_PRIVATE_KEY` | Signs alerts sent to phones (optional) | Leave empty: Ingazi makes one and keeps it in the database. Set it only to keep the same key in a new database |
 | `DEMO_DATA` | `true` adds invented people | You |
 | `DEMO_PASSWORD` | One password for all demo accounts | Render generates it, or you |
@@ -201,7 +203,7 @@ The pages added from Hafi are in English only; their Kinyarwanda words still nee
 ## 10. Documents, media, links, suggestions
 
 - **My documents:** upload PDF, DOCX or photos (5 MB, 20 files). Private unless you make a link or attach one to an application.
-- **CV and letter maker:** works free from your own words. With `AI_API_KEY`, the person can ask AI to write it. PDF uses Latin letters only.
+- **CV and letter maker:** works free from your own words. With an AI key, the person can ask AI to write it. PDF uses Latin letters only.
 - **Posts:** 4 photos, or 1 video (20 MB), audio (10 MB) or document (5 MB). Videos keep their hidden data (such as place), photos lose it.
 - **Space:** files live in the database. A 1 GB database holds only about 50 videos of 20 MB. Before real use, buy more space or move files to object storage.
 - **Outside links:** only the author can make one, and can stop it.
@@ -236,6 +238,25 @@ The pages added from Hafi are in English only; their Kinyarwanda words still nee
 
 **Download the app:** in a web browser every page shows a Download button. Chrome and Edge install with one press; iPhone and other browsers get the steps at `/app`. Inside the installed app the button disappears. This is a web app, not a file from Google Play or the App Store.
 
-**Pictures:** on a phone, every place that takes a picture offers "Take a photo" (opens the camera) and "Choose from gallery" or "Choose a file". The profile picture and the cover have a camera button and save as soon as a picture is chosen.
+**Pictures:** on a phone, every upload shows round buttons for what it accepts: Camera, Video, Gallery, Document and Audio. The profile picture and the cover have a camera button and save as soon as a picture is chosen.
 
 **Videos and Shorts:** "Record a video" opens a camera inside Ingazi, one minute at most. A chosen video larger than 20 MB (up to 3 minutes) is made smaller on the phone first; it takes as long as the video. Every video of one minute or less also appears in Shorts (`/shorts`, a tab in Read posts). Videos are kept in the database, so watch its size: one minute is about 10 MB.
+
+## Monetization
+
+Menu > Team work > Monetization (administrators only). Nothing is preset: no price, currency, period, package or date. While the switch on the first page is off, nobody is stopped or asked to pay.
+
+1. **Features:** choose a part of the app from the list, name it, and choose its rule: free for everyone, only with a package, or switched off for everyone. Limits, such as listings at one time, also have a free number.
+2. **Packages:** make a package, choose its features, add prices (any currency, any number of days, weeks, months or years, or once), then put it on sale.
+3. **Discounts:** a percent or an amount, with or without a code, days and a limit.
+4. **Members:** give a package by hand, end one early, see bills, confirm a bank transfer.
+5. **Payments:** every way to pay is closed. MTN MoMo and bank transfer are written. Airtel Money, Visa and Mastercard have a prepared place, and need a contract and the company's documents before their connection is written.
+6. **Overview:** switch paid services on, now or from a day. The app refuses when a paid feature is in no package on sale.
+
+The files: `ingazi/access.py` (who may use what, asked before every page), `ingazi/billing.py` (packages, prices, bills), `ingazi/payments.py` (one class for each payment company), `ingazi/routes/money.py` (the pages).
+
+**A new payment company:** write one class in `ingazi/payments.py` with `start()` and `check()`, set `written = True`, and add its keys in Render. Billing, packages and the dashboard stay the same.
+
+**A new feature:** write `@sellable("key", "Name", "POST")` above its page function. It then appears under Features by itself.
+
+**Features written by an AI:** Monetization > New features. Save the request, let an AI write the code, put it on a branch, and ask GitHub for the test result. A review and an approval follow before a person merges it. Ingazi never runs AI code by itself. First add `github-tests.yml` to GitHub as `.github/workflows/tests.yml` through the website, because a normal Termux token may not push that folder. In GitHub, also protect the branch main, so that nobody can merge without the tests.

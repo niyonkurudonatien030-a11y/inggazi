@@ -1,8 +1,10 @@
 {% extends "base.html" %}{% block main %}<section class="callbox {{ c.kind }}" id="call" data-id="{{ c.id }}" data-kind="{{ c.kind }}" data-caller="{{ '1' if caller }}" data-csrf="{{ csrf_token() }}" data-ice='{{ ice|tojson }}' data-status="{{ c.status }}">
 <video id="theirs" autoplay playsinline></video><video id="ours" autoplay playsinline muted></video>
-<div class="callwho">{{ face(other,'big') }}<h1>{{ other.names }}</h1><p id="callsay" role="status">{{ 'Calling' if caller else ('Video call' if c.kind=='video' else 'Audio call') }}</p>
-<p class="calltime" id="calltime" hidden>0:00</p><p class="voices" id="voices" hidden>Your voice <meter id="level" min="0" max="1" value="0"></meter></p></div>
-<div class="callkeys">{% if not caller and c.status=='ringing' %}<button class="btn" id="answer">{{ icon('call') }}Answer</button>{% endif %}<button class="btn ghost" id="mute" hidden aria-pressed="false">{{ icon('mic') }}<span>Mute</span></button>{% if c.kind=='video' %}<button class="btn ghost" id="camera" hidden aria-pressed="false">{{ icon('camera') }}<span>Camera off</span></button>{% endif %}<button class="btn red" id="hang">{{ icon('hang') }}{{ 'Decline' if not caller and c.status=='ringing' else 'End' }}</button></div>
-<p class="soft callnote">Nothing is recorded. Ingazi keeps only the time, and how long each voice was heard.</p>
+<div class="callwho"><h1 class="pre">{{ other.names }}</h1><p id="callsay" role="status">{{ 'Calling' if caller else ('Video call' if c.kind=='video' else 'Audio call') }}</p>
+<p class="calltime" id="calltime" hidden>0:00</p></div>
+<div class="callface">{{ face(other,'big') }}</div>
+<div class="callfoot"><p class="voices" id="voices" hidden>Your voice <meter id="level" min="0" max="1" value="0"></meter></p>
+<div class="callkeys">{% if not caller and c.status=='ringing' %}<button class="callkey yes" id="answer">{{ icon('video' if c.kind=='video' else 'call') }}<span>Answer</span></button>{% endif %}<button class="callkey" id="mute" hidden aria-pressed="false">{{ icon('mic') }}<span>Mute</span></button>{% if c.kind=='video' %}<button class="callkey" id="camera" hidden aria-pressed="false">{{ icon('camera') }}<span>Camera off</span></button>{% endif %}<button class="callkey no" id="hang">{{ icon('hang') }}<span>{{ 'Decline' if not caller and c.status=='ringing' else 'End' }}</span></button></div>
+<p class="callnote">Nothing is recorded. Ingazi keeps only the time, and how long each voice was heard.</p></div>
 <noscript><p class="note red">Calls need JavaScript.</p></noscript></section>
 <script src="{{ url_for('static',filename='js/call.js') }}" defer></script>{% endblock %}
