@@ -260,3 +260,10 @@ The files: `ingazi/access.py` (who may use what, asked before every page), `inga
 **A new feature:** write `@sellable("key", "Name", "POST")` above its page function. It then appears under Features by itself.
 
 **Features written by an AI:** Monetization > New features. Save the request, let an AI write the code, put it on a branch, and ask GitHub for the test result. A review and an approval follow before a person merges it. Ingazi never runs AI code by itself. First add `github-tests.yml` to GitHub as `.github/workflows/tests.yml` through the website, because a normal Termux token may not push that folder. In GitHub, also protect the branch main, so that nobody can merge without the tests.
+
+## Help and Kinyarwanda
+
+- Every page has a **Help** button. It answers from `ingazi/static/help-data.json`, also while Bwiyando AI sleeps. Harder questions go to Bwiyando AI at the address in the key `HELP_AI_URL` (leave it out for https://bwiyandai.onrender.com; an empty value switches it off).
+  Only the question is sent: no name, no account. "Contact the help desk" opens the page where a person answers.
+- Red messages, error pages and the sign-in page have their own help buttons.
+- `ingazi/kinyarwanda.csv` now holds the pages, alerts and messages. A `#` in a line stands for any number and a `*` for any words. The pages of Monetization and the names people write stay as they are. It is a draft: a fluent speaker should read it, and a lawyer the terms.

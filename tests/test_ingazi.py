@@ -557,7 +557,7 @@ class IngaziTest(unittest.TestCase):
             self.assertEqual(p.c.get(url).status_code, 200)
         for _ in range(7):
             page = p.post("/login", username="nobody", password="x").get_data(as_text=True)
-        self.assertIn("Too many attempts", page)
+        self.assertIn("Wagerageje kenshi", page)
         self.assertNotIn("evil", p.c.get("/login").headers.get("Location", ""))
 
     def test_log_team_backup_and_erasing_the_demo(self):

@@ -171,3 +171,5 @@ main.page:has(.shorts){padding:10px 8px 10px}main.page:has(.shorts) .head{flex-w
 .picker{gap:6px 4px}.pickkey{display:grid;justify-items:center;gap:5px;width:74px;padding:7px 2px;border:0;border-radius:12px;background:none;color:var(--ink);font:600 .82rem Text,sans-serif;cursor:pointer}.pickkey:hover{background:var(--ground)}.pickkey .ic{width:50px;height:50px;padding:13px;border-radius:50%;color:#fff;background:var(--c,var(--navy))}.pickkey.camera{--c:#B5531A}.pickkey.video{--c:var(--red)}.pickkey.image{--c:var(--green)}.pickkey.document{--c:var(--blue)}.pickkey.audio{--c:#80570F}.pickkey.now{background:var(--gold-s)}
 .seefile b .ic{width:34px;height:34px}.seefile b{align-content:center;gap:2px;font-size:.78rem}.viewfile>b .ic{width:44px;height:44px}.viewfile>b{align-content:center;gap:6px;font-size:1rem}.paper .ic{width:20px;height:20px;vertical-align:-4px}.bubble audio,.talk audio{width:min(100%,260px);display:block;margin-top:6px}
 @media(max-width:560px){.picker{gap:4px 1px}.pickkey{width:64px;font-size:.78rem}}@media(max-height:420px){.voices{display:none}.callkeys{padding:10px}}
+
+html[lang=rw] .pill{white-space:normal}

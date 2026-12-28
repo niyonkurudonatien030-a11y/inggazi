@@ -7,6 +7,7 @@
 <link rel="icon" href="{{ url_for('static',filename='img/logo.svg') }}"><link rel="apple-touch-icon" href="{{ url_for('static',filename='img/icon-192.png') }}"><link rel="manifest" href="{{ url_for('static',filename='manifest.json') }}">
 <link rel="preload" href="{{ url_for('static',filename='fonts/Text.woff') }}" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"><script src="{{ url_for('static',filename='js/app.js') }}" defer></script>
+<script src="{{ url_for('static',filename='js/help.js') }}" data-app="ingazi" data-know="{{ url_for('static',filename='help-data.json') }}" data-ai="{{ config.HELP_AI_URL }}" data-contact="{{ url_for('more.problem') if g.user else url_for('home.help_page') }}" data-tool data-lift="{{ 66 if g.user else 0 }}" defer></script>
 </head>
 <body class="{{ 'in' if g.user else 'out' }}">
 <a class="skip" href="#main">Skip to content</a>

@@ -70,7 +70,7 @@ Useful,Ni ingirakamaro
 I learned,Nize
 Well done,Wakoze neza
 I see it differently,Mbibona ukundi
-"This is the end. Go and build something.","Ni aho birangiriye. Genda wubake ikintu."
+This is the end. Go and build something.,Ni aho birangiriye. Genda wubake ikintu.
 Your next steps,Intambwe zikurikira
 "Share work, a question or a lesson","Sangiza umurimo, ikibazo cyangwa isomo"
 Your words,Amagambo yawe
@@ -129,7 +129,7 @@ Members,Abanyamuryango
 Download the app,Manura porogaramu
 Download,Manura
 Get the app,Bona porogaramu
-Install the app,Shyira porogaramu muri telefone
+Install the app,Shyira porogaramu muri telefoni
 Block this person,Funga uyu muntu
 Next,Komeza
 Back,Subira inyuma
@@ -152,3 +152,1854 @@ Packages,Amapaki
 My packages,Amapaki yanjye
 Choose a package,Hitamo ipaki
 Ingazi is free. Nothing needs a package now.,Ingazi ni ubuntu. Nta kintu gisaba ipaki ubu.
+Skip to content,Jya ku bikubiyemo
+Ingazi app,Porogaramu ya Ingazi
+Demo with invented people. Anyone can read what you write here.,Igerageza ririmo abantu bahimbwe. Umuntu wese ashobora gusoma ibyo wandika hano.
+Posts in 7 days,Inyandiko zo mu minsi 7
+Open opportunities,Amahirwe afunguye
+Public posts,Inyandiko zigenewe bose
+Research note,Inyandiko y'ubushakashatsi
+"Ingazi, home","Ingazi, ahabanza"
+Website,Urubuga
+Other apps,Izindi porogaramu
+What I learned,Icyo nize
+Article,Inkuru
+A failure and its lesson,Ikitaragenze neza n'isomo ryacyo
+Terms,Amabwiriza
+Every type,Ubwoko bwose
+Grant,Inkunga
+Call for researchers,Hashakishwa abashakashatsi
+Volunteer work,Umurimo w'ubukorerabushake
+Team for a project,Itsinda ry'umushinga
+Delivery work,Akazi ko gutwara ibintu
+Co-founder or partner,Uwo mufatanya gushinga
+Investment (disclosed risk),Ishoramari (ingorane zivuzwe)
+You never pay to apply. Report any opportunity that asks for money.,Nta na rimwe wishyura kugira ngo usabe. Tanga ikirego ku mahirwe yose asaba amafaranga.
+"Title, skill, place or organisation","Umutwe, ubumenyi, ahantu cyangwa ikigo"
+Type,Ubwoko
+Confirmed,Byemejwe
+Every district,Uturere twose
+Everything,Byose
+Farm produce,Umusaruro w'ubuhinzi
+Goods,Ibicuruzwa
+Local service,Serivisi zo hafi
+Choose,Hitamo
+Search goods,Shakisha ibicuruzwa
+"Search by province, sector or cell","Shakisha ukoresheje intara, umurenge cyangwa akagari"
+Every province,Intara zose
+Kigali City,Umujyi wa Kigali
+Northern Province,Intara y'Amajyaruguru
+Southern Province,Intara y'Amajyepfo
+Eastern Province,Intara y'Iburasirazuba
+Western Province,Intara y'Iburengerazuba
+Not here?,Ntibiri hano?
+Say what you want to buy,Vuga icyo ushaka kugura
+Province,Intara
+District,Akarere
+Sector,Umurenge
+Cell,Akagari
+No account yet?,Nta konti ufite?
+"It is free. Before you can post, apply or write to people, a person checks your identity from your photos and identity card.","Ni ubuntu. Mbere y'uko utangaza, usaba cyangwa wandikira abandi, umuntu agenzura umwirondoro wawe akoresheje amafoto yawe n'indangamuntu."
+"Small letters and numbers, for example keza.teta","Inyuguti nto n'imibare, urugero keza.teta"
+At least 10 characters.,Nibura inyuguti 10.
+Email or phone,Imeyili cyangwa telefoni
+(optional),(si ngombwa)
+It helps a person recognise you if you lose the account. Nobody sees it.,Bifasha umuntu kukumenya niba wabuze konti. Nta wundi ubibona.
+I am here as,Ndi hano nka
+Student,Umunyeshuri
+Researcher,Umushakashatsi
+Professional,Umunyamwuga
+Employer or institution,Umukoresha cyangwa ikigo
+Investor,Umushoramari
+Client looking for services,Umukiriya ushaka serivisi
+Maker or entrepreneur,Umunyabukorikori cyangwa rwiyemezamirimo
+I am 18 or older,Mfite imyaka 18 cyangwa irenga
+I accept the,Nemeye
+rules,amategeko
+and the,n'
+privacy page,urupapuro rw'ibanga
+Already a member?,Usanzwe uri umunyamuryango?
+"Ingazi goes on your home screen, opens on the full screen and can send alerts.","Ingazi ijya ku ruhande rw'ibanze rwa telefoni yawe, igafunguka kuri ecran yose kandi ishobora kohereza amatangazo."
+"After the download, open the file. Android asks you to allow installs from this browser. Allow it only for files that you trust.","Nyuma yo kumanura, fungura dosiye. Android iragusaba kwemera gushyiramo porogaramu zivuye muri iyi mucukumbuzi. Byemere gusa kuri dosiye wizeye."
+Install from the browser,Shyiramo uhereye kuri mucukumbuzi
+Ingazi is already installed here. Open it from your home screen.,Ingazi isanzwe iri kuri iki gikoresho. Yifungurire ku ruhande rw'ibanze.
+"The browser has not offered to install yet. Stay on this page for half a minute. If no Install button comes, use the steps.","Mucukumbuzi ntiratanga uburyo bwo kuyishyiramo. Guma kuri uru rupapuro igice cy'umunota. Niba akabuto ko kuyishyiramo kataje, kurikiza intambwe."
+This browser has no Install button. Use the steps for your device.,Iyi mucukumbuzi nta kabuto ko gushyiramo ifite. Kurikiza intambwe z'igikoresho cyawe.
+Android phone,Telefoni ya Android
+Open this page in Chrome.,Fungura uru rupapuro muri Chrome.
+Press the three dots at the top right.,Kanda utudomo dutatu hejuru iburyo.
+Press “Add to Home screen” or “Install app”.,Kanda “Add to Home screen” cyangwa “Install app”.
+Press “Install”.,Kanda “Install”.
+iPhone or iPad,iPhone cyangwa iPad
+Open this page in Safari.,Fungura uru rupapuro muri Safari.
+Press the Share button.,Kanda akabuto ko gusangiza.
+Press “Add to Home Screen”.,Kanda “Add to Home Screen”.
+Press “Add”.,Kanda “Add”.
+"You opened a link inside WhatsApp, Facebook or Instagram","Wafunguye umurongo uri muri WhatsApp, Facebook cyangwa Instagram"
+Press the three dots at the top.,Kanda utudomo dutatu hejuru.
+Press “Open in browser” or “Open in Chrome”.,Kanda “Open in browser” cyangwa “Open in Chrome”.
+Then follow the steps for your phone.,Hanyuma ukurikize intambwe za telefoni yawe.
+Computer,Mudasobwa
+Open this page in Chrome or Edge.,Fungura uru rupapuro muri Chrome cyangwa Edge.
+Press the install picture at the right side of the address.,Kanda agashushanyo ko gushyiramo kari iburyo bw'aderesi.
+connections,abo tuziranye
+followers,abagukurikira
+post,inyandiko
+Sign in to connect,Injira kugira ngo mumenyane
+Here as,Ari hano nka
+Member since,Umunyamuryango kuva
+CV details,Ibisobanuro bya CV
+Publication,Icyatangajwe
+Edit personal details,Hindura umwirondoro
+Edit CV details,Hindura ibisobanuro bya CV
+Skills and their evidence,Ubumenyi n'ibimenyetso byabwo
+"A skill climbs with evidence, not with money or popularity.","Ubumenyi buzamurwa n'ibimenyetso, ntibuzamurwa n'amafaranga cyangwa no gukundwa."
+Confirmed by a person who worked with them,Byemejwe n'uwakoranye na we
+Manages the page of,Acunga paji ya
+Latest posts,Inyandiko ziheruka
+No comment yet.,Nta gitekerezo kirahaba.
+Sign in to comment,Injira kugira ngo utange igitekerezo
+People,Abantu
+Work shown,Umurimo weretswe abandi
+"Name, skill, place or word","Izina, ubumenyi, ahantu cyangwa ijambo"
+Licence or certificate,Uruhushya cyangwa impamyabumenyi
+Confirmed by an organisation,Byemejwe n'ikigo
+Said by the member,Byavuzwe n'umunyamuryango
+No evidence yet.,Nta kimenyetso kirahaba.
+follower,umukurikira
+Edit projects,Hindura imishinga
+Organisation,Ikigo
+People needed,Abantu bakenewe
+You receive an answer before,Uzabona igisubizo mbere ya
+How often they answer in time,Inshuro basubiriza igihe
+No history yet,Nta mateka arahaba
+What you will do,Ibyo uzakora
+Steps of the selection,Intambwe zo gutoranya
+Sign in to apply,Injira kugira ngo usabe
+Skills:,Ubumenyi:
+When,Ryari
+Cost,Ikiguzi
+Free,Ubuntu
+By,Bya
+Sign in to come,Injira kugira ngo uze
+User agreement and terms of use,Amasezerano y'ukoresha n'amabwiriza
+A lawyer in Rwanda must read this page before real people join.,Umunyamategeko wo mu Rwanda agomba gusoma uru rupapuro mbere y'uko abantu nyakuri binjira.
+This page says in plain words what you and Ingazi agree on when you use an account.,Uru rupapuro ruvuga mu magambo yoroshye ibyo wowe na Ingazi mwumvikanaho iyo ukoresha konti.
+Your account,Konti yawe
+"You are 18 or older, and you are the person you say you are.","Ufite imyaka 18 cyangwa irenga, kandi uri uwo uvuga ko uri we."
+One person has one account. Keep your password and your 12 words secret.,Umuntu umwe agira konti imwe. Bika ibanga ijambo ry'ibanga ryawe n'amagambo yawe 12.
+"You can download your data or erase the account at any time, in My data.","Ushobora kumanura amakuru yawe cyangwa gusiba konti igihe cyose, muri ""Amakuru yanjye""."
+What you write,Ibyo wandika
+What you write stays yours. You allow Ingazi to store it and show it to the people you chose.,Ibyo wandika biguma ari ibyawe. Wemerera Ingazi kubibika no kubyereka abo wahisemo.
+"You answer for what you publish, offer or sell.","Ni wowe ubazwa ibyo utangaza, utanga cyangwa ugurisha."
+The,Amategeko
+code of conduct,y'imyitwarire
+says what is not allowed and what happens then.,avuga ibitemewe n'ibikurikiraho.
+"A connection needs a meeting, or a week of real talk. Do not use a program to write or speak for you there.","Kumenyana bisaba guhura, cyangwa icyumweru cy'ibiganiro nyakuri. Ntugakoreshe porogaramu ngo ikwandikire cyangwa ikuvugire aho."
+The search for AI text and AI voices looks for signs and can be wrong. A sign only stops the counting; it is never a punishment.,Gushakisha inyandiko n'amajwi byakozwe na AI bishakisha ibimenyetso kandi bishobora kwibeshya. Ikimenyetso gihagarika kubara gusa; ntikiba igihano.
+Agreements between members,Amasezerano hagati y'abanyamuryango
+"Ingazi does not hold money, and is not a party to jobs, services or sales between members.","Ingazi ntibika amafaranga, kandi ntiri mu masezerano y'akazi, serivisi cyangwa ubucuruzi hagati y'abanyamuryango."
+Check a person or an offer before you pay.,Genzura umuntu cyangwa icyo aguha mbere yo kwishyura.
+What we cannot promise,Ibyo tudashobora gusezeranya
+The app can stop or lose something. Keep your own copy of what matters.,Porogaramu ishobora guhagarara cyangwa igatakaza ikintu. Bika kopi yawe y'iby'ingenzi.
+"Calls depend on both networks. For an emergency call 112, not Ingazi.","Guhamagara biterwa n'imiyoboro yombi. Mu gihe cy'akaga hamagara 112, ntuhamagare Ingazi."
+Changes and law,Impinduka n'amategeko
+"If these terms change, the app says so before they start. The law of Rwanda applies.","Aya mabwiriza nahinduka, porogaramu izabivuga mbere y'uko atangira. Hakurikizwa amategeko y'u Rwanda."
+What we ask,Icyo dusaba
+Be the person you say you are. Show work and say who helped.,Ba uwo uvuga ko uri we. Erekana umurimo uvuge n'uwagufashije.
+Say when you gain money from a post.,Vuga niba hari amafaranga winjiza ku nyandiko.
+"Never ask a person for money to apply, to be trained or to be hired.","Ntugasabe umuntu amafaranga ngo asabe akazi, ahugurwe cyangwa ahabwe akazi."
+Never promise sure profit.,Ntugasezeranye inyungu idashidikanywaho.
+"Connect only with people you really know. Write and speak for yourself: do not let a program do it. Criticise ideas, not people.","Menyana gusa n'abantu uzi koko. Iyandikire kandi wivugire: ntukareke porogaramu ibikora. Nenga ibitekerezo, ntunenge abantu."
+Do not share private facts about others.,Ntugasangize amakuru bwite y'abandi.
+What a report can be about,Ibyo ikirego gishobora kuvugaho
+Fraud or fake opportunity,Uburiganya cyangwa amahirwe y'impimbano
+Asks applicants for money,Asaba abasaba akazi amafaranga
+Pretends to be someone else,Yiyita undi muntu
+"Harassment, hate or threat","Gutoteza, urwango cyangwa iterabwoba"
+Spam,Ubutumwa budakenewe
+False qualification or claim,Impamyabumenyi cyangwa amagambo atari ukuri
+Hidden advertisement,Kwamamaza byihishe
+Shares private information,Asangiza amakuru bwite
+Danger to a child,Akaga ku mwana
+Another problem,Ikindi kibazo
+The ladder of measures,Urwego rw'ingamba
+We choose the smallest step that stops the harm.,Duhitamo intambwe nto ihagije guhagarika ikibi.
+Nothing changes. The report did not show a broken rule.,Nta gihinduka. Ikirego nticyerekanye itegeko ryishwe.
+You keep every function. We remind you of the rule.,Ukomeza kugira byose. Turakwibutsa itegeko.
+Only this content is hidden. You keep every function.,Iki ni cyo cyonyine gihishwe. Ukomeza kugira byose.
+"You cannot write to new people, invite or publish until the date below. You can read, apply for jobs and answer your existing conversations.","Ntushobora kwandikira abantu bashya, gutumira cyangwa gutangaza kugeza ku itariki iri hepfo. Ushobora gusoma, gusaba akazi no gusubiza mu biganiro bisanzwe."
+"You can read and use the Trust centre, but not write, until the date below.","Ushobora gusoma no gukoresha Ikigo cy'icyizere, ariko ntushobora kwandika, kugeza ku itariki iri hepfo."
+"The account is closed. You can still read this decision, appeal, download your data and erase the account.","Konti irafunze. Uracyashobora gusoma iki cyemezo, kujurira, kumanura amakuru yawe no gusiba konti."
+What we promise when we decide,Ibyo dusezeranya iyo dufata icyemezo
+A person decides. A machine may only show a warning.,Umuntu ni we ufata icyemezo. Imashini ishobora gutanga umuburo gusa.
+Many reports do not make somebody guilty. Evidence does.,Ibirego byinshi ntibituma umuntu aba umunyacyaha. Ibimenyetso ni byo bibikora.
+"Using a VPN, travelling or having a new phone is never a reason for a measure.","Gukoresha VPN, gutembera cyangwa kugira telefoni nshya ntibiba impamvu y'ingamba."
+What an attacker did with your account is not your fault.,Ibyo uwakugabyeho igitero yakoresheje konti yawe si amakosa yawe.
+Closing an account needs two people.,Gufunga konti bisaba abantu babiri.
+"Your appeal is read by somebody who did not take part, and you receive an answer within 5 days.","Ubujurire bwawe busomwa n'utabigizemo uruhare, kandi ubona igisubizo mu minsi 5."
+"You can always take your data and close your account, also when you cannot sign in.","Igihe cyose ushobora gutwara amakuru yawe no gufunga konti, n'iyo udashobora kwinjira."
+The ladder of evidence,Urwego rw'ibimenyetso
+Shown with work,Byerekanywe n'umurimo
+A confirmed claim means that somebody checked this fact. It does not promise that a person or a company is good.,Ibyemejwe bivuga ko hari uwagenzuye iki kintu. Ntibisezeranya ko umuntu cyangwa ikigo ari cyiza.
+This page says what the software does. A lawyer in Rwanda must read it before real people join.,Uru rupapuro ruvuga ibyo porogaramu ikora. Umunyamategeko wo mu Rwanda agomba kurusoma mbere y'uko abantu nyakuri binjira.
+What we keep,Ibyo tubika
+"What you write: profile, posts, messages, applications.","Ibyo wandika: umwirondoro, inyandiko, ubutumwa, ubusabe."
+"Your devices: type, time and the first half of the network address, so that you can see a stranger.","Ibikoresho byawe: ubwoko, igihe n'igice cya mbere cya aderesi y'umuyoboro, kugira ngo ubone utazi."
+"Earlier versions of your profile, so that an attack can be undone.","Umwirondoro wawe wa mbere, kugira ngo igitero gishobore gusubizwa inyuma."
+"To check who you are: two photos of your face, a photo of your identity card and, if you add it, your CV. They are stored encrypted. Only identity checkers and administrators can open them, and each opening is written in the activity log. They stay until you erase your account.","Kugira ngo tumenye uwo uri we: amafoto abiri y'isura yawe, ifoto y'indangamuntu yawe na CV yawe niba uyongeyeho. Bibikwa mu ibanga (bihishwe). Abagenzuzi b'umwirondoro n'abayobozi ni bo bonyine bashobora kubifungura, kandi buri gihe bifunguwe byandikwa. Bigumaho kugeza usibye konti yawe."
+"Your phone number, if you confirm it by SMS.","Nimero ya telefoni yawe, niba uyemeje kuri SMS."
+"Calls: who, when, how many minutes, and for how many seconds each voice was heard. The sound and picture go from phone to phone and are never recorded. The other phone, and the server that helps two phones find each other, can see your network address.","Guhamagara: nde, ryari, iminota ingahe, n'amasegonda buri jwi ryumvikanye. Ijwi n'ishusho biva kuri telefoni bijya ku yindi kandi ntibifatwa. Indi telefoni, na seriveri ifasha telefoni ebyiri guhura, bishobora kubona aderesi y'umuyoboro wawe."
+"In the market: your orders, the place where you want the goods, and, for a deliverer, the vehicle and plate number. The buyer, the seller and the chosen deliverer see the order. Only a checker sees the plate number.","Mu isoko: ibyo watumije, aho ushaka ibicuruzwa, kandi ku utwara ibintu, ikinyabiziga na nimero ya purake. Umuguzi, umugurisha n'utwara watoranyijwe babona itumiza. Umugenzuzi wenyine ni we ubona nimero ya purake."
+"For a connection: on how many days you talked, how many words you wrote, and if a message looked written by an AI. This is counted on this server and never sent to another company.","Ku kumenyana: iminsi mwavuganye, amagambo wanditse, no niba ubutumwa bwasaga n'ubwanditswe na AI. Ibyo bibarirwa kuri iyi seriveri kandi ntibyoherezwa ku kindi kigo."
+When you press “Look around”: a print of your network. People on the same network who also pressed it see your name for two minutes.,Iyo ukanze “Reba hafi yawe”: ikimenyetso cy'umuyoboro wawe. Abari ku muyoboro umwe na bo bakanze babona izina ryawe iminota ibiri.
+What we do not keep,Ibyo tutabika
+"Your recovery words. Only their print is kept, and nobody can read it back.","Amagambo yawe yo kugarura konti. Habikwa ikimenyetso cyayo gusa, kandi ntawe ushobora kuyasoma."
+Documents an organisation sends as proof: they are erased after the check.,Ibyangombwa ikigo cyohereza nk'ibimenyetso: bisibwa nyuma yo kugenzurwa.
+"Documents, links and suggestions","Ibyangombwa, imiyoboro n'ibitekerezo duha"
+"Documents you upload are seen only by you, unless you attach one to an application or make a link. Anyone with a link can open what it points to until you stop it. Suggestions are made on this server from your profile and activity; you can turn them off. If you choose AI writing for a CV or letter, or ask the AI Assistant, what you typed there goes to the AI company named beside the button (Google or Anthropic), outside Rwanda. That company may read and keep it.","Ibyangombwa wohereza ni wowe wenyine ubibona, keretse ubishyize ku busabe cyangwa ukabikorera umuyoboro. Uwufite umuyoboro ashobora gufungura icyo werekana kugeza uwuhagaritse. Ibitekerezo tuguha bikorerwa kuri iyi seriveri bihereye ku mwirondoro wawe n'ibyo ukora; ushobora kubihagarika. Iyo uhisemo ko AI yandika CV cyangwa ibaruwa, cyangwa ukabaza AI, ibyo wanditse bijya ku kigo cya AI cyanditse iruhande rw'akabuto (Google cyangwa Anthropic), hanze y'u Rwanda. Icyo kigo gishobora kubisoma no kubibika."
+Candidates for an opportunity,Abakandida b'amahirwe
+"When a Page publishes an opportunity, this server compares it with the profiles of members: skills, experience, place, and the job preferences they wrote. The Page sees the members who fit best, with the reasons. Name, photo, age and gender give no points. Your messages, likes, saved items and other applications are never used. You are not in the list if your profile or search is closed, or if you turn off “Pages can find me as a candidate” in","Iyo Paji itangaje amahirwe, iyi seriveri iyagereranya n'imyirondoro y'abanyamuryango: ubumenyi, uburambe, ahantu, n'akazi banditse ko bifuza. Paji ibona abanyamuryango bahuye na yo cyane, n'impamvu. Izina, ifoto, imyaka n'igitsina ntibitanga amanota. Ubutumwa bwawe, ibyo wakunze, ibyo wabitse n'ubundi busabe ntibikoreshwa. Ntuba ku rutonde niba umwirondoro wawe cyangwa ishakisha bifunze, cyangwa niba warahagaritse “Paji zishobora kumbona nk'umukandida” muri"
+job preferences,akazi nifuza
+". A person decides, not the list.",". Umuntu ni we ufata icyemezo, si urutonde."
+"If you choose a package, Ingazi keeps which one, its days and its bill. It never sees a card number. Bills are kept after an account closes, without your name on them.","Iyo uhisemo ipaki, Ingazi ibika iyo ari yo, iminsi yayo na fagitire. Ntibona nimero y'ikarita. Fagitire zibikwa nyuma yo gufunga konti, zitariho izina ryawe."
+Who sees it,Abayibona
+"You choose in Menu, Privacy. Messages are read by the two people in the conversation. If one of them reports it, the last 20 messages go to a moderator. We never sell your data.","Uhitamo mu Bikubiyemo, Ibanga. Ubutumwa busomwa n'abantu babiri bari mu kiganiro. Iyo umwe abutanzeho ikirego, ubutumwa 20 bwa nyuma bujya ku mugenzuzi. Ntitugurisha na rimwe amakuru yawe."
+Your rights,Uburenganzira bwawe
+"Download everything or erase your account in My data. If you cannot sign in, open a recovery case and choose “Give me my data” or “Close and erase”. Rwanda's Law No. 058/2021 protects personal data, and the National Cyber Security Authority watches over it.","Manura byose cyangwa usibe konti yawe muri ""Amakuru yanjye"". Niba udashobora kwinjira, fungura ikibazo cyo kugarura uhitemo “Mpa amakuru yanjye” cyangwa “Funga usibe”. Itegeko ry'u Rwanda No 058/2021 rirengera amakuru bwite, kandi Ikigo cy'Igihugu gishinzwe umutekano wo mu ikoranabuhanga kirarikurikirana."
+Where,Hehe
+"The database runs on Render, outside Rwanda.","Ububiko bw'amakuru buri kuri Render, hanze y'u Rwanda."
+Somebody else is using my account,Hari undi muntu ukoresha konti yanjye
+"If you can still sign in, open My safety and press “Protect my account now”. If not, open the recovery page.","Niba ugishobora kwinjira, fungura Umutekano wanjye ukande “Rinda konti yanjye ubu”. Bitabaye ibyo, fungura urupapuro rwo kugarura konti."
+Open,Fungura
+I do not want my profile on the internet,Sinshaka ko umwirondoro wanjye uba kuri interineti
+"In Menu, Privacy, choose “Members of Ingazi” or “Only my connections”.","Mu Bikubiyemo, Ibanga, hitamo “Abanyamuryango ba Ingazi” cyangwa “Abo tuziranye gusa”."
+How do I connect with a person?,Menyana nte n'umuntu?
+"When you are together, one of you shows a code and the other scans it within two minutes. When you are far, talk on three different days in the first week: 500 words together, or three calls with 15 minutes.","Iyo muri kumwe, umwe yerekana kode undi akayisikana mu minota ibiri. Iyo muri kure, muvugane iminsi itatu itandukanye mu cyumweru cya mbere: amagambo 500 mwese hamwe, cyangwa guhamagarana gatatu kumara iminota 15."
+A call does not connect,Guhamagara ntibicamo
+"Both phones need the page open, a microphone and internet. Some mobile networks block direct calls: try Wi-Fi.","Telefoni zombi zigomba kuba zifunguye urupapuro, zifite mikoro na interineti. Imiyoboro imwe ya telefoni ibuza guhamagarana mu buryo butaziguye: gerageza Wi-Fi."
+How does a skill climb?,Ubumenyi buzamuka bute?
+"Connect it to a project, ask a colleague to confirm it with one sentence, or ask an organisation to confirm your work there.","Buhuze n'umushinga, usabe uwo mukorana kubwemeza mu nteruro imwe, cyangwa usabe ikigo kwemeza umurimo wahakoze."
+How do I confirm my company or school?,Nemeza nte ikigo cyangwa ishuri ryanjye?
+"Open its page, press “Ask for confirmation” and say how we can check it.","Fungura paji yacyo, kanda “Saba kwemezwa” uvuge uko twabigenzura."
+How do I open a Page?,Mfungura nte Paji?
+"Your account is six months old, or it is upgraded. One person manages three Pages at most. Without a Page you can still offer a service, sell, and publish an opportunity that a checker reads.","Konti yawe imaze amezi atandatu, cyangwa yarazamuwe. Umuntu umwe acunga Paji zitarenze eshatu. Udafite Paji uracyashobora gutanga serivisi, kugurisha no gutangaza amahirwe asomwa n'umugenzuzi."
+How does an order work?,Gutumiza bikora bite?
+"The seller accepts, then you pick it up or an approved deliverer brings it. Give your code of four numbers only when the goods are in your hands. Ingazi holds no money: pay the seller directly.","Umugurisha aremera, hanyuma ukabifata ubwawe cyangwa bikazanwa n'utwara wemejwe. Tanga kode yawe y'imibare ine ari uko ibicuruzwa biri mu ntoki zawe. Ingazi ntibika amafaranga: ishyura umugurisha ubwe."
+How do I become a deliverer?,Naba nte utwara ibintu?
+"Verify your identity, then open Market, Deliverers. A checker approves you before you receive work.","Banza wemeze umwirondoro wawe, hanyuma ufungure Isoko, Abatwara ibintu. Umugenzuzi arakwemeza mbere y'uko uhabwa akazi."
+An opportunity asks me for money,Hari amahirwe ansaba amafaranga
+Do not pay. Open it and press Report.,Ntukishyure. Yafungure ukande Tanga ikirego.
+I think a decision about me is wrong,Ntekereza ko icyemezo cyamfatiwe atari cyo
+"Open the Trust centre. You see the reason and the evidence, and you can appeal.","Fungura Ikigo cy'icyizere. Ubona impamvu n'ibimenyetso, kandi ushobora kujurira."
+How do I close my account?,Mfunga nte konti yanjye?
+My data and closing. It happens at once.,Amakuru yanjye no gufunga. Bihita bikorwa.
+In danger now? Call 112. Child Help Line 116. Isange One Stop Centre 3029.,Uri mu kaga ubu? Hamagara 112. Umurongo ufasha abana 116. Isange One Stop Centre 3029.
+Sign in to ask,Injira kugira ngo ubaze
+Approved,Byemejwe
+Write,Andika
+Sign in to work as a deliverer,Injira kugira ngo ukore nk'utwara ibintu
+Quality,Ubwiza
+Delivery,Kugeza ku muguzi
+Pick it up,Bifate ubwawe
+Seller,Umugurisha
+Orders received by buyers,Ibyatumijwe byakiriwe n'abaguzi
+Sign in to buy,Injira kugira ngo ugure
+Write to the seller,Andikira umugurisha
+Never pay before you have seen the goods.,Ntukishyure na rimwe utarabona ibicuruzwa.
+"Used, works well","Byakoreshejwe, bikora neza"
+"Possible, with an approved deliverer","Birashoboka, n'utwara wemejwe"
+Ask the seller,Baza umugurisha
+"You can do this without signing in. If one way fails, choose another one. No way closes your account, and a person reads every case.","Ibi ushobora kubikora utinjiye. Niba uburyo bumwe bwanze, hitamo ubundi. Nta buryo bufunga konti yawe, kandi umuntu asoma buri kibazo."
+1. I have my 12 words,1. Mfite amagambo yanjye 12
+When did the attack start?,Igitero cyatangiye ryari?
+"Your profile returns to what it was before, and what was posted after is hidden.","Umwirondoro wawe usubira uko wari umeze mbere, kandi ibyatangajwe nyuma birahishwa."
+New password,Ijambo ry'ibanga rishya
+Open my account,Fungura konti yanjye
+2. People I trust can confirm me,2. Abantu nizeye bashobora kunyemeza
+"Two of the people you chose on the Safety page speak with you, then answer. The account opens after 24 hours, so you or a signed-in device can stop a thief.","Babiri mu bo wahisemo ku rupapuro rw'Umutekano baravugana nawe, hanyuma bagasubiza. Konti ifunguka nyuma y'amasaha 24, kugira ngo wowe cyangwa igikoresho cyinjiye muhagarike umujura."
+Username or address of the profile,Izina ukoresha cyangwa aderesi y'umwirondoro
+I want to,Ndashaka
+Open my account again,Ongera mfungurirwe konti
+Give me my data,Mpa amakuru yanjye
+Close and erase my account,Funga kandi usibe konti yanjye
+When did it start?,Byatangiye ryari?
+Open a case,Fungura ikibazo
+3. I have nothing left: a person must help,3. Nta kintu nsigaranye: umuntu agomba kumfasha
+A recovery helper answers within 48 hours. No identity card is needed to start.,Ushinzwe gufasha asubiza mu masaha 48. Nta ndangamuntu ikenewe kugira ngo utangire.
+I already have a case code,Nsanzwe mfite kode y'ikibazo
+Open my case,Fungura ikibazo cyanjye
+Case code,Kode y'ikibazo
+Research centre,Ikigo cy'ubushakashatsi
+No application history yet,Nta mateka y'ubusabe arahaba
+A rating is an opinion of one member. Reviews from finished work are shown apart.,Amanota ni igitekerezo cy'umunyamuryango umwe. Isuzuma ry'imirimo yarangiye ryerekanwa ukwaryo.
+No post yet.,Nta nyandiko irahaba.
+School or university,Ishuri cyangwa kaminuza
+People confirmed here,Abantu bemejwe hano
+Company,Isosiyete
+posts,inyandiko
+Soldering,Gusudira ibyuma by'ikoranabuhanga
+All,Byose
+Public institution,Ikigo cya Leta
+Association or NGO,Ishyirahamwe cyangwa ONG
+Start-up,Ikigo gitangira
+Cooperative,Koperative
+Service provider,Utanga serivisi
+Shop or trader,Iduka cyangwa umucuruzi
+Not confirmed yet,Ntibiremezwa
+Sign in to open a page for your organisation,Injira kugira ngo ufungurire ikigo cyawe paji
+Highest price,Igiciro cyo hejuru
+Until,Kugeza
+Asked by,Byasabwe na
+Sign in to answer,Injira kugira ngo usubize
+AI Assistant,Umufasha wa AI
+More tools,Ibindi bikoresho
+For you,Ibikugenewe
+My documents,Ibyangombwa byanjye
+Verify my identity,Emeza umwirondoro wanjye
+Our apps,Porogaramu zacu
+Open the call,Fungura guhamagara
+Work to show,Umurimo wo kwerekana
+Quick actions,Ibikorwa byihuse
+Close the menu,Funga ibikubiyemo
+Which posts,Inyandiko izihe
+Only members can open this link.,Abanyamuryango gusa ni bo bashobora gufungura uyu muyoboro.
+Download post,Manura inyandiko
+Poll,Itora
+New collection,Icyegeranyo gishya
+Question,Ikibazo
+· in,· muri
+for,kuri
+Update,Ivugurura
+It is about my own business or employer,Bivuga ku bucuruzi bwanjye cyangwa umukoresha wanjye
+This post stays inside its circle,Iyi nyandiko iguma mu itsinda ryayo
+"The end. Newest first, nothing is ranked.","Birangiriye aha. Ibishya biza mbere, nta kirutishwa ikindi."
+Main,Iby'ibanze
+Search shows results by name or date. Nobody can pay to appear first.,Ishakisha ryerekana ibisubizo hakurikijwe izina cyangwa itariki. Nta wishobora kwishyura ngo aze imbere.
+My preferences,Ibyo nifuza
+Tell me when a new one matches,Mbwira igihe haje igihuye
+"Word in the title, skills or place","Ijambo riri mu mutwe, mu bumenyi cyangwa mu hantu"
+Make an alert,Shyiraho impuruza
+My alerts,Impuruza zanjye
+Word,Ijambo
+Stop,Hagarika
+Chats,Ibiganiro
+Calls,Guhamagara
+No call yet. Open a conversation and press the call button.,Nta guhamagara kurahaba. Fungura ikiganiro ukande akabuto ko guhamagara.
+All pages,Paji zose
+"A Page shows your services, your posts and your work together, and it can publish work to hire a team.","Paji yerekana serivisi zawe, inyandiko zawe n'umurimo wawe hamwe, kandi ishobora gutangaza akazi kugira ngo ubone itsinda."
+My Pages,Paji zanjye
+Offer a service,Tanga serivisi
+Title,Umutwe
+Example: I repair inverters and solar systems,Urugero: Nkora inverter n'ibikoresho by'imirasire y'izuba
+An amount or a clear way to count it.,Amafaranga cyangwa uburyo busobanutse bwo kuyabara.
+"Example: Monday to Saturday, 8:00 to 17:00","Urugero: Kuwa mbere kugeza kuwa gatandatu, 8:00 kugeza 17:00"
+Photo of your work,Ifoto y'umurimo wawe
+Who offers it,Uyitanga ni nde
+Myself,Njyewe
+Plan an event,Tegura igikorwa
+Start,Intangiriro
+End,Iherezo
+Link of the online meeting,Umuyoboro w'inama yo kuri interineti
+Make an online room for me (Jitsi),Nkorera icyumba cyo kuri interineti (Jitsi)
+Empty when it is free.,Reka ubusa niba ari ubuntu.
+Who can see it,Abashobora kubibona
+Check my writing,Genzura inyandiko yanjye
+It counts words and marks common mistakes in English. The text stays on your phone.,Ibara amagambo ikanerekana amakosa akunze kuba mu Cyongereza. Inyandiko iguma kuri telefoni yawe.
+Make,Kora
+CV or letter,CV cyangwa ibaruwa
+Suggestions for me,Ibitekerezo bingenewe
+Questions to an AI are off on this network. The administrator can turn them on with a key.,Kubaza AI birafunze kuri uru rubuga. Umuyobozi ashobora kubifungura akoresheje urufunguzo.
+Only you see this.,Ni wowe wenyine ubibona.
+Nothing is saved here yet.,Nta kintu kirabikwa hano.
+Name,Izina
+"Example: Solar projects, My library, To read","Urugero: Imishinga y'izuba, Isomero ryanjye, Ibyo gusoma"
+Make it,Bikore
+"People you know, proved by meeting or by talking.","Abantu uzi, byemejwe no guhura cyangwa kuvugana."
+Find people,Shaka abantu
+They want to connect,Barashaka kumenyana
+Prove it first,Banza ubigaragaze
+Your week of talking,Icyumweru cyanyu cy'ibiganiro
+Open the conversation,Fungura ikiganiro
+I want to learn from your work,Ndashaka kwigira ku murimo wawe
+We studied together,Twiganye
+Teacher and student,Umwarimu n'umunyeshuri
+See the profile,Reba umwirondoro
+Courses are free. A certificate puts evidence under the skill on your profile.,Amasomo ni ubuntu. Impamyabumenyi ishyira ikimenyetso ku bumenyi buri ku mwirondoro wawe.
+Teach a course,Igisha isomo
+Skill it shows,Ubumenyi ryerekana
+Hours of work,Amasaha y'umurimo
+My posts,Inyandiko zanjye
+All Pages,Paji zose
+Pages I manage,Paji ncunga
+You manage no Page.,Nta Paji ucunga.
+Open a Page,Fungura Paji
+How many people,Abantu bangahe
+Open the Page,Fungura iyi Paji
+Pages I follow,Paji nkurikira
+Follow me,Abankurikira
+I follow,Abo nkurikira
+Nobody follows you yet.,Nta muntu ugukurikira urahaba.
+"Made from your profile and what you did here, by matching words. Each one says why. Your feed stays newest first.","Byavuye ku mwirondoro wawe no ku byo wakoreye hano, hahuzwa amagambo. Buri kimwe kivuga impamvu. Inyandiko zawe zikomeza guhera ku nshya."
+What to do next,Icyo wakora ubu
+Make your CV,Kora CV yawe
+People you could learn from,Abantu wakwigiraho
+Turn suggestions off,Hagarika ibitekerezo
+My groups,Amatsinda yanjye
+You are in,Uri muri
+Other groups,Andi matsinda
+Nothing here yet.,Nta kintu kirahaba.
+Open a group,Fungura itsinda
+Rules of this group,Amategeko y'iri tsinda
+Who may enter,Ushobora kwinjira
+Every member may enter,Buri munyamuryango ashobora kwinjira
+A moderator accepts,Umugenzuzi arabyemera
+You did not apply yet.,Nturagira icyo usaba.
+Make a CV or letter from a form,Kora CV cyangwa ibaruwa ukoresheje urupapuro
+Upload a document,Ohereza icyangombwa
+CV / resume,CV
+Academic transcript,Indangamanota
+Degree or diploma,Impamyabumenyi
+Letter or recommendation,Ibaruwa cyangwa icyifuzo cy'ushyigikira
+Research or publication,Ubushakashatsi cyangwa icyatangajwe
+Other,Ikindi
+"File (PDF, DOCX, JPG, PNG)","Dosiye (PDF, DOCX, JPG, PNG)"
+Upload,Ohereza
+No document yet.,Nta cyangombwa kirahaba.
+Send your documents,Ohereza ibyangombwa byawe
+Photo of your face,Ifoto y'isura yawe
+"A second, different photo of your face",Indi foto itandukanye y'isura yawe
+Photo of your identity card,Ifoto y'indangamuntu yawe
+CV (PDF),CV (PDF)
+"I agree that Ingazi keeps these files, encrypted, to check who I am","Nemeye ko Ingazi ibika izi dosiye, zihishwe, kugira ngo igenzure uwo ndi we"
+Your account is in good order.,Konti yawe imeze neza.
+My reports,Ibirego natanze
+You reported nothing.,Nta kirego watanze.
+Download my data or close my account,Manura amakuru yanjye cyangwa ufunge konti yanjye
+"These numbers count themselves from the cases. No person can write them by hand, and they contain no names.","Iyi mibare yibara ubwayo ihereye ku bibazo. Nta muntu ushobora kuyandika, kandi nta mazina arimo."
+Reports,Ibirego
+Cases decided,Ibibazo byafatiwe icyemezo
+Middle time to a decision,Igihe cyo hagati kugira ngo icyemezo gifatwe
+Late cases now,Ibibazo byatinze ubu
+Measures,Ingamba
+Cases,Ibibazo
+Appeals answered,Ubujurire bwasubijwe
+Decisions we changed,Ibyemezo twahinduye
+Middle time to an answer,Igihe cyo hagati kugira ngo hasubizwe
+Recovery cases,Ibibazo byo kugarura konti
+Accounts opened again,Konti zongeye gufungurwa
+Stopped by the owner,Byahagaritswe na nyirabyo
+Waiting,Bitegereje
+Organisations confirmed,Ibigo byemejwe
+Opportunities sent back or removed,Amahirwe yasubijwe cyangwa yakuweho
+the rules,amategeko
+Sound for new alerts: off,Ijwi ry'amatangazo mashya: rirafunze
+Alerts on this phone: off,Amatangazo kuri iyi telefoni: arafunze
+The app and the sound belong to this phone.,Porogaramu n'ijwi ni iby'iyi telefoni.
+Only Ingazi for now.,Ubu ni Ingazi gusa.
+Language,Ururimi
+Colours,Amabara
+"Who sees me, email and phone","Ushobora kumbona, imeyili na telefoni"
+Suggestions,Ibitekerezo duha
+Who sees me,Ushobora kumbona
+Who can see my profile,Ushobora kubona umwirondoro wanjye
+Everyone on the internet,Buri wese kuri interineti
+Members of Ingazi,Abanyamuryango ba Ingazi
+Only my connections,Abo tuziranye gusa
+People can find me with search,Abantu bashobora kumbona bashakishije
+Pages can find me as a candidate for an opportunity,Paji zishobora kumbona nk'umukandida w'amahirwe
+"Show my name when I open a profile, and show me who opened mine","Erekana izina ryanjye iyo mfunguye umwirondoro, kandi unyereke abafunguye uwanjye"
+Email,Imeyili
+Phone,Telefoni
+Who can see my email and phone,Ushobora kubona imeyili na telefoni byanjye
+Nobody,Nta n'umwe
+My connections,Abo tuziranye
+All members,Abanyamuryango bose
+What Ingazi keeps about you,Ibyo Ingazi ibika kuri wowe
+Muted and blocked people,Abo wacecekesheje n'abo wafunze
+My data,Amakuru yanjye
+Something here was not you?,Hari ikiri hano atari wowe wagikoze?
+How safe is this account?,Iyi konti ifite umutekano ungana ute?
+Recovery key saved,Urufunguzo rwo kugarura rwabitswe
+Done,Byakozwe
+Two or more trusted people,Abantu babiri cyangwa benshi wizeye
+Sign-in code from your phone,Kode yo kwinjira iva kuri telefoni yawe
+Not yet,Ntibirakorwa
+Where you are signed in,Aho winjiye
+Device,Igikoresho
+Last used,Byaherutse gukoreshwa
+This device,Iki gikoresho
+Make a new recovery key,Kora urufunguzo rushya rwo kugarura
+Present password,Ijambo ry'ibanga risanzwe
+Show me 12 words,Nyereka amagambo 12
+Trusted people,Abantu wizeye
+Choose 2 to 5 connections who know your voice,Hitamo 2 kugeza kuri 5 mu bo muziranye bazi ijwi ryawe
+Change password,Hindura ijambo ry'ibanga
+My data and closing,Amakuru yanjye no gufunga
+Safety history,Amateka y'umutekano
+What happened,Icyabaye
+What does not work?,Ni iki kidakora?
+On which page?,Ku ruhe rupapuro?
+"To report a person or a post, press Report on that person or post.","Kugira ngo utange ikirego ku muntu cyangwa ku nyandiko, kanda Tanga ikirego kuri uwo muntu cyangwa kuri iyo nyandiko."
+Download (JSON),Manura (JSON)
+Erase my account. I know that it cannot come back.,Siba konti yanjye. Nzi ko idashobora kugaruka.
+Close and erase,Funga usibe
+Add topics: energy water design,Ongeraho ingingo: ingufu amazi igishushanyo
+Topics,Ingingo
+I have money in what I describe,Mfite amafaranga mu byo mvuga
+Cover photo,Ifoto yo hejuru
+Profile picture,Ifoto y'umwirondoro
+Change the cover photo,Hindura ifoto yo hejuru
+Change the profile picture,Hindura ifoto y'umwirondoro
+Open to,Niteguye
+Names,Amazina
+Headline,Interuro ikuranga
+I am open to,Niteguye
+Who can see what I am open to,Ushobora kubona ibyo niteguye
+"Email, phone and privacy","Imeyili, telefoni n'ibanga"
+"Your website, portfolio or GitHub.","Urubuga rwawe, ibyo wakoze cyangwa GitHub."
+Address,Aderesi
+Add,Ongeraho
+Edit links,Hindura imiyoboro
+Title or role,Umutwe cyangwa uruhare
+Organisation or place,Ikigo cyangwa ahantu
+Empty: still going on.,Ubusa: biracyakomeza.
+More choices,Andi mahitamo
+Award,Igihembo
+Print as a CV,Sohora nka CV
+Who opened my profile in 30 days,Abafunguye umwirondoro wanjye mu minsi 30
+"Nobody who shows their name. This list is free, and it works both ways: they see you too.","Nta werekana izina rye. Uru rutonde ni ubuntu, kandi rukora impande zombi: na bo barakubona."
+Repost with my words,Ongera usangize n'amagambo yanjye
+Change the words,Hindura amagambo
+Remove this post?,Ukureho iyi nyandiko?
+People can read the earlier words.,Abantu bashobora gusoma amagambo ya mbere.
+Link for people outside Ingazi,Umuyoboro w'abantu batari muri Ingazi
+"Anyone who has the link can read this post and see its files, without an account.","Ufite uyu muyoboro wese ashobora gusoma iyi nyandiko no kubona dosiye zayo, adafite konti."
+Make the link,Kora umuyoboro
+Write @username to tell a member.,Andika @izina kugira ngo umenyeshe umunyamuryango.
+Connected,Muraziranye
+More,Ibindi
+Mute,Cecekesha
+Block,Funga
+Remove the connection,Kuraho kumenyana
+I saw this skill at work,Nabonye ubu bumenyi mu kazi
+Confirm with my name,Emeza n'izina ryanjye
+Block this person? You will not see each other.,Ufunge uyu muntu? Nta n'umwe uzongera kubona undi.
+Remove this connection?,Ukureho uku kumenyana?
+One sentence about the work you saw,Interuro imwe ku murimo wabonye
+You report this,Utanze ikirego kuri iki
+What is wrong?,Ikibazo ni ikihe?
+Reason,Impamvu
+Someone may be in danger,Hari ushobora kuba ari mu kaga
+Approval waits,Kwemezwa birategerejwe
+Offers:,Atanga:
+Write in this group,Andika muri iri tsinda
+Link,Umuyoboro
+"Photos, video, audio or document","Amafoto, videwo, ijwi cyangwa icyangombwa"
+Your interest,Inyungu yawe
+I gain nothing from this post,Nta cyo nunguka kuri iyi nyandiko
+I earn money when people use the link,Ninjiza amafaranga iyo abantu bakoresheje umuyoboro
+Moderator,Umugenzuzi
+Leave,Sohokamo
+Report this group,Tanga ikirego kuri iri tsinda
+connection,abo muziranye
+You both know,Mwembi muzi
+Rate,Ha amanota
+Stars,Inyenyeri
+Save or unsave,Bika cyangwa ureke kubika
+Name people with @username. Say who helped you.,Vuga abantu ukoresheje @izina. Vuga uwagufashije.
+"4 photos, 1 video, 1 audio (10 MB) or 1 document (5 MB). A video of one minute or less also appears in Shorts.","Amafoto 4, videwo 1, ijwi 1 (10 MB) cyangwa icyangombwa 1 (5 MB). Videwo y'umunota umwe cyangwa munsi yawo igaragara no muri Videwo ngufi."
+Who can read it,Ushobora kubisoma
+(needed for an article or research note),(bikenewe ku nkuru cyangwa ubushakashatsi)
+What do you gain from it?,Ubyungukamo iki?
+Somebody paid me for this post,Hari uwanyishyuye ngo nandike iyi nyandiko
+Who paid you?,Ni nde wakwishyuye?
+energy farming,ingufu ubuhinzi
+Shorts,Videwo ngufi
+Type of post,Ubwoko bw'inyandiko
+My job preferences,Akazi nifuza
+What do you look for?,Ushaka iki?
+Types,Amoko
+Anywhere,Aho ari ho hose
+At the workplace,Ku kazi
+Partly from home,Igice kimwe mu rugo
+From anywhere,Aho uri hose
+Places,Ahantu
+"Example: Kigali, Huye, Musanze","Urugero: Kigali, Huye, Musanze"
+Pages can find me as a candidate,Paji zishobora kumbona nk'umukandida
+"A Page sees what members can already read on your profile, and these preferences when they fit. It never sees what you saved, liked or applied for elsewhere.","Paji ibona ibyo abanyamuryango basanzwe basoma ku mwirondoro wawe, n'ibi wifuza iyo bihuye. Ntibona na rimwe ibyo wabitse, wakunze cyangwa wasabye ahandi."
+Find a name,Shaka izina
+Publish an opportunity,Tangaza amahirwe
+The opportunity,Amahirwe
+Who publishes,Uyatangaza
+"Myself, without a Page","Njyewe, nta Paji"
+"Without a Page, a checker reads the opportunity before it is shown.","Iyo nta Paji, umugenzuzi asoma amahirwe mbere y'uko yerekanwa."
+Employer,Umukoresha
+"Needed without a Page: a company, a family, a project or your own name.","Bikenewe iyo nta Paji: isosiyete, umuryango, umushinga cyangwa izina ryawe."
+How many people do you need?,Ukeneye abantu bangahe?
+Where the work is done,Aho akazi gakorerwa
+Pay or value,Umushahara cyangwa agaciro
+"Example: RWF 250,000 to 300,000 each month. Or: No pay, transport is given.","Urugero: RWF 250,000 kugeza 300,000 buri kwezi. Cyangwa: Nta mushahara, urugendo rurishyurwa."
+Separate with commas. Ingazi uses them to find the best candidates for your Page.,Tandukanya n'utwatuzo. Ingazi ibukoresha ishakira Paji yawe abakandida babereye umwanya.
+"Example: 1. We read the letter. 2. A talk of 30 minutes. 3. A small practical test, paid.","Urugero: 1. Dusoma ibaruwa. 2. Ikiganiro cy'iminota 30. 3. Igerageza rito ry'umurimo, ryishyurwa."
+Every person receives an answer within how many days after the last day?,Buri muntu abona igisubizo mu minsi ingahe nyuma y'umunsi wa nyuma?
+Any cost for the person,Ikiguzi cyose ku muntu
+Example: the person brings a laptop. Empty when there is none.,Urugero: umuntu azana mudasobwa. Ubusa iyo ntacyo.
+Paid placement or outside recruiter,Umwanya wishyuwe cyangwa ushakira abandi abakozi
+"Say who pays for this announcement, if somebody does.","Vuga uwishyura iri tangazo, niba ahari."
+Official page,Urupapuro rwemewe
+"Nobody pays to apply, to be trained or to be hired","Nta wishyura ngo asabe, ahugurwe cyangwa ahabwe akazi"
+Improve my profile,Noza umwirondoro wanjye
+Your profile is sent with it. Name one piece of work that shows you can do this.,Umwirondoro wawe woherezanywa na bwo. Vuga umurimo umwe werekana ko ibi ubishoboye.
+CV or document,CV cyangwa icyangombwa
+Optional. Your Ingazi profile also prints as a CV.,Si ngombwa. Umwirondoro wawe wa Ingazi na wo usohoka nka CV.
+Or one of my documents,Cyangwa kimwe mu byangombwa byanjye
+None,Nta na kimwe
+Report this opportunity,Tanga ikirego kuri aya mahirwe
+Green ones are on your profile.,Ibiri mu cyatsi biri ku mwirondoro wawe.
+Seen,Byabonywe
+"Photo, audio or document","Ifoto, ijwi cyangwa icyangombwa"
+Up to 5 MB. Only the two of you can open it.,Kugeza kuri 5 MB. Mwembi gusa ni mwe mushobora kubifungura.
+Profile,Umwirondoro
+Different days on which you both talked,Iminsi itandukanye mwembi mwavuganyeho
+Different times,Ibihe bitandukanye
+And one of these:,Na kimwe muri ibi:
+Words written together,Amagambo mwanditse mwese hamwe
+Minutes of talk,Iminota mwavuganye
+Together now?,Muri kumwe ubu?
+Scan a code instead,Ahubwo sikana kode
+Ask,Baza
+Ask for this service,Saba iyi serivisi
+Reviews from finished work,Isuzuma ry'imirimo yarangiye
+No finished work yet. A review needs real work that both people confirmed.,Nta murimo urarangira. Isuzuma risaba umurimo nyakuri abantu bombi bemeje.
+Report this service,Tanga ikirego kuri iyi serivisi
+Client,Umukiriya
+Review,Isuzuma
+Would ask again,Yakongera kubisaba
+What do you want?,Ushaka iki?
+"Size, brand, quality, and what it is for.","Ingano, ikirango, ubwiza, n'icyo bigenewe."
+Highest price (RWF),Igiciro cyo hejuru (RWF)
+"To work as a deliverer, verify your identity first.","Kugira ngo ukore nk'utwara ibintu, banza wemeze umwirondoro wawe."
+Do you need a deliverer every week?,Ukeneye utwara ibintu buri cyumweru?
+Publish delivery work,Tangaza akazi ko gutwara ibintu
+I buy,Ndagura
+Order,Itumiza
+Now,Ubu
+Waiting for the trader,Bitegereje umucuruzi
+My listings,Ibyo ngurisha
+Sell something,Gurisha ikintu
+Name of the product,Izina ry'igicuruzwa
+"Used, needs repair","Byakoreshejwe, bikeneye gusanwa"
+"Farm produce, first grade","Umusaruro w'ubuhinzi, urwego rwa mbere"
+"Farm produce, second grade","Umusaruro w'ubuhinzi, urwego rwa kabiri"
+"Say size, age, what is included and what is not perfect.","Vuga ingano, imyaka, ibirimo n'ibitameze neza."
+Photos,Amafoto
+Up to 4 real photos.,Amafoto nyakuri kugeza kuri 4.
+Price (RWF),Igiciro (RWF)
+Price for one,Igiciro cya kimwe
+"Example: kg, piece, litre, bag","Urugero: kg, igice, litiro, umufuka"
+Quantity you have,Ingano ufite
+It goes down by itself when you accept an order. Empty: buyers ask you.,Igabanuka ubwayo iyo wemeye itumiza. Ubusa: abaguzi barakubaza.
+Smallest order,Itumiza rito rishoboka
+It can be delivered to the buyer,Bishobora kugezwa ku muguzi
+Send for approval,Ohereza byemezwe
+A checker reads each listing before it is shown. A listing with clear photos and an exact quantity is approved faster.,Umugenzuzi asoma buri tangazo mbere y'uko ryerekanwa. Itangazo rifite amafoto agaragara n'ingano nyayo ryemezwa vuba.
+Orders,Ibyatumijwe
+Mark as sold,Shyiraho ko byagurishijwe
+Change the quantity,Hindura ingano
+Remove this listing?,Ukureho iri tangazo?
+Quantity you have now,Ingano ufite ubu
+Change this listing,Hindura iri tangazo
+How do you get it?,Ubibona ute?
+I pick it up,Ndabyifatira
+Bring it to me,Binzanire
+Where to bring or meet,Aho bizanwa cyangwa muhurira
+Sector and a place that is easy to find.,Umurenge n'ahantu horoshye kubona.
+Words to the seller,Amagambo ku mugurisha
+Send the order,Ohereza itumiza
+I cannot come,Sinshobora kuza
+Add to my calendar,Ongeraho kuri kalendari yanjye
+People you know who come,Abo uzi bazaza
+Make a CV or letter,Kora CV cyangwa ibaruwa
+"Filled from your profile. Change anything, then make the draft. You can edit the draft before downloading.","Byujujwe bivuye ku mwirondoro wawe. Hindura icyo ushaka, hanyuma ukore umushinga w'inyandiko. Ushobora kuwuhindura mbere yo kumanura."
+Your information,Amakuru yawe
+Document,Icyangombwa
+Cover letter,Ibaruwa iherekeza ubusabe
+Motivation letter,Ibaruwa igaragaza ubushake
+Statement of purpose,Inyandiko isobanura intego
+Internship request letter,Ibaruwa isaba imenyerezamwuga
+Request for a recommendation,Gusaba ibaruwa igushyigikira
+Full names,Amazina yose
+"Phone, email, place","Telefoni, imeyili, ahantu"
+"Position, programme or person you write to","Umwanya, porogaramu cyangwa umuntu wandikira"
+Organisation or school,Ikigo cyangwa ishuri
+About you,Ibikuvugaho
+Education (one on each line),Amashuri (rimwe kuri buri murongo)
+Experience (one on each line),Uburambe (bumwe kuri buri murongo)
+Projects and publications,Imishinga n'ibyatangajwe
+Languages,Indimi
+Certificates and awards,Impamyabumenyi n'ibihembo
+Referees,Abaguhamya
+Why you want this (for letters),Impamvu ubishaka (ku mabaruwa)
+Make the draft,Kora umushinga w'inyandiko
+A connection here is a person you really know.,Kumenyana hano bivuga umuntu uzi koko.
+You are together now,Muri kumwe ubu
+Scan a code,Sikana kode
+Stop the camera,Hagarika kamera
+"To scan, open the camera of your phone and point it at the other screen. Or type the code:","Kugira ngo usikane, fungura kamera ya telefoni yawe uyerekeze kuri ecran y'undi. Cyangwa wandike kode:"
+Continue,Komeza
+You share one Wi-Fi or hotspot,Musangiye Wi-Fi cyangwa hotspot imwe
+Both open this page and press the button. For two minutes you see each other here.,Mwembi mufungure uru rupapuro mukande akabuto. Mu minota ibiri murabonana hano.
+Look around,Reba hafi yawe
+You are far from each other,Muri kure y'undi
+500 words,amagambo 500
+Then the Connect button opens in your conversation.,Hanyuma akabuto Tumenyane gafunguka mu kiganiro cyanyu.
+Find the person,Shaka umuntu
+Code of 8 letters,Kode y'inyuguti 8
+Choose the way that is true for you two.,Hitamo uburyo buhuye n'ukuri kwanyu mwembi.
+We are together now,Turi kumwe ubu
+Use a code,Koresha kode
+We are far from each other,Turi kure y'undi
+Write the first message,Andika ubutumwa bwa mbere
+Slept,Birasinziriye
+Write to wake the connection,Andika kugira ngo ubyutse ukumenyana
+Lesson,Isomo
+Report this course,Tanga ikirego kuri iri somo
+Only you see this page.,Ni wowe wenyine ubona uru rupapuro.
+People who opened my profile in 30 days,Abantu bafunguye umwirondoro wanjye mu minsi 30
+Likes,Abakunze
+Reposts,Abongeye gusangiza
+Saved by others,Byabitswe n'abandi
+Ingazi team,Itsinda rya Ingazi
+They ask to enter,Barasaba kwinjira
+No,Oya
+Make moderator,Mugire umugenzuzi
+New password again,Ongera wandike ijambo ry'ibanga rishya
+About me,Ibinyerekeye
+Photo,Ifoto
+JPG or PNG. Large photos are made small on your phone first.,JPG cyangwa PNG. Amafoto manini abanza kugabanywa kuri telefoni yawe.
+"What you do, in your own words. Example: Student who builds low-cost sensors for farms.","Ibyo ukora, mu magambo yawe. Urugero: Umunyeshuri wubaka ibyuma bipima bihendutse by'ubuhinzi."
+District or city is enough.,Akarere cyangwa umujyi birahagije.
+Example: internship in telecommunications from June 2027,Urugero: imenyerezamwuga mu itumanaho guhera muri Kamena 2027
+Your own employer is a member too. Choose with care.,Umukoresha wawe na we ni umunyamuryango. Hitamo witonze.
+Earlier versions,Uko byari bimeze mbere
+What somebody else did with your account is an attack against you. It never counts as your fault.,Ibyo undi yakoresheje konti yawe ni igitero wagabweho. Ntibibarwa na rimwe nk'amakosa yawe.
+Protect my account,Rinda konti yanjye
+"Everything posted, sent or changed after this moment is undone. Empty: only close the doors.","Ibyatangajwe, ibyoherejwe cyangwa ibyahinduwe byose nyuma y'iki gihe birasubizwa inyuma. Ubusa: funga imiryango gusa."
+"Put back my names, photo, email and phone as they were before","Subizaho amazina, ifoto, imeyili na telefoni byanjye uko byari bimeze"
+Protect now,Rinda ubu
+Earlier versions of my profile,Umwirondoro wanjye uko wari umeze mbere
+Your profile never changed.,Umwirondoro wawe ntiwigeze uhinduka.
+Sign-in code,Kode yo kwinjira
+"With a code from your phone, a stolen password is not enough to open your account. Use a free authenticator app, for example Google Authenticator. It works without internet.","Iyo ufite kode iva kuri telefoni yawe, ijambo ry'ibanga ryibwe ntirihagije gufungura konti yawe. Koresha porogaramu y'ubuntu itanga kode, urugero Google Authenticator. Ikora nta interineti."
+Open it in the app on this phone,Bifungure muri porogaramu iri kuri iyi telefoni
+Turn it on,Bifungure
+The 6 numbers that the app shows now,Imibare 6 porogaramu yerekana ubu
+Turn on,Fungura
+My skills,Ubumenyi bwanjye
+Add a skill,Ongeraho ubumenyi
+Skill,Ubumenyi
+"Example: Soldering, PCB design, Kinyarwanda writing, Python","Urugero: Gusudira, gushushanya PCB, kwandika Ikinyarwanda, Python"
+Where each skill stands,Aho buri bumenyi bugeze
+Evidence,Ibimenyetso
+Show a skill with your work,Erekana ubumenyi n'umurimo wawe
+Work that shows it,Umurimo ubwerekana
+Connect them,Bihuze
+"A skill climbs when there is evidence. Nobody can buy a higher place, and nobody can press one button to confirm 20 skills.","Ubumenyi buzamuka iyo hari ibimenyetso. Nta wushobora kugura umwanya wo hejuru, kandi nta wushobora gukanda akabuto kamwe ngo yemeze ubumenyi 20."
+What you did,Ibyo wakoze
+Example: Solar irrigation prototype; Intern technician; Bachelor of Electronics,Urugero: Icyitegererezo cyo kuhira gikoresha izuba; Umutekinisiye mu imenyerezamwuga; Impamyabumenyi y'icyiciro cya mbere muri Elegitoroniki
+Its page on Ingazi,Paji yacyo kuri Ingazi
+No page,Nta paji
+What you did and what came out of it,Ibyo wakoze n'icyavuyemo
+Numbers and results say more than adjectives.,Imibare n'ibyavuyemo bivuga kurusha amagambo asingiza.
+Link to see it,Umuyoboro wo kubibona
+Photo or document,Ifoto cyangwa icyangombwa
+Ask the organisation to confirm this,Saba ikigo kubyemeza
+Remove it,Bikureho
+Add to my profile,Ongera ku mwirondoro wanjye
+Letters of recommendation,Amabaruwa ashyigikira
+Write only what you saw yourself.,Andika gusa ibyo wiboneye.
+Ask for a letter,Saba ibaruwa
+From,Kuva kuri
+What you did together,Ibyo mwakoranye
+Letters about me,Amabaruwa amvugaho
+Letter,Ibaruwa
+Hide,Hisha
+Delete,Siba
+Delete this letter?,Usibe iyi baruwa?
+Print or save as PDF,Sohora cyangwa ubike nka PDF
+Share with your own words,Sangiza n'amagambo yawe
+"You are not connected, so this is one request. The person reads it and chooses to answer or not.","Ntimuziranye, ni yo mpamvu ubu ari ubusabe bumwe. Umuntu arabusoma agahitamo gusubiza cyangwa kudasubiza."
+All posts,Inyandiko zose
+New short,Videwo ngufi nshya
+No short yet. Record the first one: a video of one minute or less.,Nta videwo ngufi irahaba. Fata iya mbere: y'umunota umwe cyangwa munsi yawo.
+Confirm a person,Emeza umuntu
+Call the person or meet them. Never confirm from a text message: the attacker may be writing it.,Hamagara umuntu cyangwa muhure. Ntukemeze na rimwe uhereye ku butumwa bwanditse: uwagabye igitero ashobora kuba ari we ubwandika.
+Is it really them?,Ni we koko?
+"Yes, it is them","Yego, ni we"
+"No, or I am not sure","Oya, cyangwa sinzi neza"
+I spoke with them by voice or face to face,Navuganye na we mu ijwi cyangwa duhanganye amaso
+Who trusts you,Abakwizera
+I have this,Iki ndagifite
+Your price (RWF),Igiciro cyawe (RWF)
+One of my listings,Kimwe mu byo ngurisha
+"Quantity, quality, and when it is ready.","Ingano, ubwiza, n'igihe bizaba biteguye."
+Send the offer,Ohereza icyo utanga
+Order sent,Itumiza ryoherejwe
+Accepted by the trader,Umucuruzi yemeye
+A deliverer accepted,Utwara ibintu yemeye
+On the way,Biri mu nzira
+Received by the buyer,Umuguzi yabyakiriye
+Product,Igicuruzwa
+Buyer,Umuguzi
+To,Kugera
+Words,Amagambo
+Give this code only when the goods are in your hands. It says that you received them.,Tanga iyi kode ari uko ibicuruzwa biri mu ntoki zawe. Ivuga ko wabyakiriye.
+Cancel this order,Uhagarike iri tumiza?
+Cancel the order,Hagarika itumiza
+Report a person,Tanga ikirego ku muntu
+"Ingazi holds no money. Pay when you see the goods, and keep the message of the payment.","Ingazi ntibika amafaranga. Ishyura ubonye ibicuruzwa, kandi ubike ubutumwa bw'ubwishyu."
+Continue to talk,Komeza kuvugana
+price,igiciro
+Decisions,Ibyemezo
+Nothing,Ntacyo
+You cannot report yourself.,Ntushobora kwitangaho ikirego.
+Show one project or piece of work,Erekana umushinga umwe cyangwa umurimo umwe
+Connect with three people you know,Menyana n'abantu batatu uzi
+Follow topics you care about,Kurikira ingingo ukunda
+No conversation yet. Open a person's profile and press Message.,Nta kiganiro kirahaba. Fungura umwirondoro w'umuntu ukande Ubutumwa.
+We work or worked together,Turakorana cyangwa twarakoranye
+Add your skills,Ongeraho ubumenyi bwawe
+Add your education,Ongeraho amashuri yawe
+Follow a topic above to fill this page.,Kurikira ingingo iri hejuru kugira ngo uru rupapuro rwuzure.
+Show one thing you made.,Erekana ikintu kimwe wakoze.
+"Experience, education, certificates, languages.","Uburambe, amashuri, impamyabumenyi, indimi."
+Our opportunities and best candidates,Amahirwe yacu n'abakandida babereye imyanya
+Sell a product,Gurisha igicuruzwa
+Change the page,Hindura paji
+Logo,Ikirangantego
+People who manage this page,Abacunga iyi paji
+Person,Umuntu
+admin,umuyobozi
+recruiter,ushaka abakozi
+Add a person,Ongeraho umuntu
+Username of a connection,Izina rikoreshwa n'uwo muziranye
+Role,Uruhare
+Publishes and reads applications,Atangaza kandi asoma ubusabe
+Manages the page,Acunga paji
+In the name of,Mu izina rya
+Nothing new.,Nta gishya.
+Your profile says nothing about this work yet.,Umwirondoro wawe nturavuga kuri uyu murimo.
+Status:,Uko bihagaze:
+Published,Byatangajwe
+See the best candidates,Reba abakandida babereye uyu mwanya
+Applications,Ubusabe
+Close it,Bifunge
+No open order.,Nta tumiza rifunguye.
+Who sells,Ugurisha
+I come,Ndaje
+You follow nobody yet.,Nta muntu urakurikira.
+Add your first skill.,Ongeraho ubumenyi bwawe bwa mbere.
+"Add a project first, then connect it to a skill.","Banza wongereho umushinga, hanyuma uwuhuze n'ubumenyi."
+Add a project,Ongeraho umushinga
+Ask to enter,Saba kwinjira
+Enter this group,Injira muri iri tsinda
+Our opportunities,Amahirwe yacu
+Status,Uko bihagaze
+Without an answer,Nta gisubizo
+Candidates,Abakandida
+Closed,Byafunzwe
+"Points: skills 50, experience 20, place 10, job preferences 20. A skill that somebody confirmed counts more. Name, photo, age and gender never count. The list helps you to look; you decide.","Amanota: ubumenyi 50, uburambe 20, ahantu 10, akazi wifuza 20. Ubumenyi hari uwemeje bubarwa kurushaho. Izina, ifoto, imyaka n'igitsina ntibibarwa. Urutonde rugufasha gushaka; ni wowe ufata icyemezo."
+Invite to apply,Mutumire gusaba
+No application yet.,Nta busabe burahaba.
+Not selected,Ntiyatoranyijwe
+Invite to talk,Mutumire mu kiganiro
+Offer,Icyo utanga
+Only mark as read,Shyiraho gusa ko byasomwe
+Words to the person,Amagambo ku muntu
+A refusal needs a true reason that helps the person next time.,Kwanga bisaba impamvu y'ukuri ifasha umuntu ubutaha.
+Send the answer,Ohereza igisubizo
+Sent,Byoherejwe
+Second signatures,Imikono ya kabiri
+Add a headline and a few words about you,Ongeraho interuro ikuranga n'amagambo make akuvugaho
+"Your network is quiet. Connect with people you know, or look at Everyone.","Abo muziranye baratuje. Menyana n'abantu uzi, cyangwa urebe Bose."
+No connection yet. Press Connect when you are with a person you know.,Nta wo muziranye urahaba. Kanda Tumenyane igihe uri kumwe n'umuntu uzi.
+"Add your school, work and skills, and people who share them appear here.","Ongeraho ishuri, akazi n'ubumenyi bwawe, ababihuriyeho nawe bagaragare hano."
+You have not written yet.,Nturagira icyo wandika.
+Share one piece of your work,Sangiza igice kimwe cy'umurimo wawe
+"Answer before the day shown. A report is an allegation. Say the rule, the evidence, and choose the smallest step.","Subiza mbere y'umunsi werekanywe. Ikirego ni ikivugwa, si icyahamye. Vuga itegeko, ibimenyetso, uhitemo intambwe nto ishoboka."
+Copy of what was reported,Kopi y'icyatanzweho ikirego
+The smallest measure that stops the harm,Ingamba nto ihagije guhagarika ikibi
+Last day of the pause or restriction,Umunsi wa nyuma w'ihagarikwa
+"What you saw yourself, not how many people reported.","Ibyo wiboneye, atari umubare w'abatanze ikirego."
+Decide,Fata icyemezo
+Nothing waits for a second signature.,Nta gitegereje umukono wa kabiri.
+Add a few words about you under Personal details.,Ongeraho amagambo make akuvugaho mu Mwirondoro.
+Write your first post.,Andika inyandiko yawe ya mbere.
+Appeals,Ubujurire
+Activity log,Igitabo cy'ibikorwa
+No appeal waits for you.,Nta bujurire bugutegereje.
+Recovery desk,Ibiro byo kugarura konti
+Ask the team for an upgrade,Saba itsinda kuzamurwa
+A failed check means that this proof was not enough. It is never proof of fraud.,Igenzura ryanze bivuga ko iki kimenyetso kitari gihagije. Si ikimenyetso cy'uburiganya na rimwe.
+Facts to compare,Ibyo kugereranya
+Asks for,Asaba
+Says the attack started,Avuga ko igitero cyatangiye
+Answer before,Subiza mbere ya
+Account,Konti
+Names over time,Amazina mu bihe bitandukanye
+Last sign-ins,Kwinjira guheruka
+none,nta na kimwe
+Decision,Icyemezo
+Ask for another proof,Saba ikindi kimenyetso
+It is the owner: open after 24 hours,Ni nyirayo: fungura nyuma y'amasaha 24
+Not enough proof now,Ibimenyetso ntibihagije ubu
+"Ask for facts that an attacker cannot read on the profile: the month of joining, old names, a first connection, what they applied for.","Baza ibintu uwagabye igitero atashobora gusoma ku mwirondoro: ukwezi yinjiyemo, amazina ya kera, uwo bamenyanye bwa mbere, ibyo yasabye."
+Listings to check,Amatangazo yo kugenzura
+To check,Ibyo kugenzura
+Listings and deliverers to check,Amatangazo n'abatwara ibintu bo kugenzura
+Deliverer:,Utwara ibintu:
+Proof,Ikimenyetso
+Good,Ni byiza
+Send back,Subiza inyuma
+Words to the organisation,Amagambo ku kigo
+Needed when you send it back.,Bikenewe iyo ubisubije inyuma.
+Opportunity,Amahirwe
+What,Iki
+No open opportunity now.,Nta mahirwe afunguye ubu.
+Ingazi Administrator,Umuyobozi wa Ingazi
+Adverts,Kwamamaza
+Backup,Kopi y'ingoboka
+Problems,Ibibazo
+App file,Dosiye ya porogaramu
+Identity checks,Kugenzura umwirondoro
+Staff members,Abakozi
+Monetization,Kwinjiza amafaranga
+Choose your own password,Hitamo ijambo ry'ibanga ryawe
+What we keep:,Ibyo tubika:
+Who sees it:,Abayibona:
+Points,Amanota
+Next:,Igikurikira:
+Purpose,Intego
+Owned by IMPANZI,Ni icya IMPANZI
+Lent by its owner,Cyatijwe na nyiracyo
+Records,Inyandiko
+Mathematics,Imibare
+Physics,Ubugenge
+Chemistry,Ubutabire
+Biology,Ibinyabuzima
+Geography,Ubumenyi bw'isi
+French,Igifaransa
+Computer Science,Ubumenyi bwa mudasobwa
+Handed in,Byatanzwe
+Teachers' staffroom,Icyumba cy'abarimu
+Comment #,Igitekerezo cya #
+Last day #,Umunsi wa nyuma #
+last day #,umunsi wa nyuma #
+"Android file, # MB","Dosiye ya Android, MB #"
+# kit left,hasigaye #
+# piece left,hasigaye #
+# litre left,hasigaye litiro #
+# kg left,hasigaye kg #
+RWF # per kit,RWF # kuri kimwe
+RWF # per piece,RWF # kuri kimwe
+RWF # per visit,RWF # ku ruzinduko
+RWF # each month,RWF # buri kwezi
+RWF # to # each month,RWF # kugeza kuri # buri kwezi
+"RWF # each day, # days","RWF # buri munsi, iminsi #"
+until #,kugeza #
+# people,abantu #
+1 person,umuntu 1
+Shown in,Byerekanwa muri
+Confirmed by the organisation,Byemejwe n'ikigo
+Confirmed by *,Byemejwe na *
+Post by *,Inyandiko ya *
+Message to *,Ubutumwa kuri *
+Connect with *,Menyana na *
+CV of *,CV ya *
+Useful to *,Bifitiye akamaro *
+Shared by *,Byasangijwe na *
+free,ubuntu
+"*, at the workplace","*, ku kazi"
+"*, partly from home","*, igice ukorera mu rugo"
+Answers #% of applications on time (# counted),Asubiza #% by'ubusabe ku gihe (habazwe #)
+No finished work yet,Nta kazi kararangira
+# lessons,amasomo #
+# lesson,isomo #
+# hours,amasaha #
+# hour,isaha #
+# days,iminsi #
+# to now,kuva # kugeza ubu
+# people want to connect with you,Abantu # barashaka kumenyana nawe
+1 person wants to connect with you,Umuntu 1 arashaka kumenyana nawe
+# people chose,abantu # barahisemo
+open until #,bifunguye kugeza #
+My connections (#),Abo tuziranye (#)
+Slept connections (#),Abo duheruka kuganira kera (#)
+Knows # person you know,Aziranye n'umuntu # muziranye
+Knows # people you know,Aziranye n'abantu # muziranye
+# of # clients would ask again,abakiriya # kuri # bakongera kumusaba
+"Unknown device, browser","Igikoresho kitazwi, mucukumbuzi"
+(all members see this),(abanyamuryango bose barabibona)
+* wants to connect,* arashaka kumenyana nawe
+"* may need you. Call them by voice, then answer.","* ashobora kuba agukeneye. Muhamagare wumve ijwi rye, hanyuma usubize."
+* asks to open their account,* arasaba gufungura konti ye
+"Partial match, # of #","Bihuye igice, # kuri #"
+"Good match, # of #","Bihuye neza, # kuri #"
+"Weak match, # of #","Bihuye gake, # kuri #"
+"Block *? You will not see each other, write or call, and your connection ends.","Ufunge *? Ntimuzongera kubonana, kwandikirana cyangwa guhamagarana, kandi kumenyana kwanyu kurarangira."
+"You #, * #. At least # each.","Wowe #, * #. Nibura # kuri buri wese."
+"Until # #. A call counts from one minute, when both voices are heard.","Kugeza # #. Guhamagarana kubarwa guhereye ku munota umwe, iyo amajwi yombi yumvikanye."
+How many (piece),Bingahe
+How many (visit),Inshuro zingahe
+How many (kit),Bingahe
+How many (litre),Litiro zingahe
+How many (kg),Ibiro bingahe
+"One shows a code, the other scans it, and both approve within # minutes.","Umwe yerekana kode, undi akayisikana, maze bombi bakemeza mu minota #."
+"Open the person’s profile and write. In your first # days, talk on # different days, and reach one of these together:","Fungura umwirondoro w'umuntu umwandikire. Mu minsi # ya mbere, muganire ku minsi # itandukanye, kandi mugere hamwe kuri kimwe muri ibi:"
+"written, at least # by each of you","yanditse, nibura # na buri wese"
+", # minutes in total",", iminota # yose hamwe"
+"In your first # days, talk on # different days. Reach # written words together, or # calls with # minutes in total. Then both approve.","Mu minsi # ya mbere, muganire ku minsi # itandukanye. Mugere hamwe ku magambo # yanditse, cyangwa muhamagarane inshuro # zigize iminota #. Hanyuma mwembi mwemeze."
+: confirmed by a person who worked with them,: byemejwe n'uwo bakoranye
+: shown with work,: byerekanywe n'umurimo
+: said by the member,: byavuzwe na nyirabyo
+: confirmed by an organisation,: byemejwe n'ikigo
+In the order they came. Nobody can pay to stand higher. The match only compares words of the profile with this opportunity: read each person before you decide.,Uko bagiye baza. Nta wishyura ngo aze imbere. Guhuza bigereranya gusa amagambo y'umwirondoro n'aya mahirwe: soma buri muntu mbere yo gufata icyemezo.
+#. No measure,#. Nta ngamba
+#. Reminder,#. Urwibutso
+#. Content hidden,#. Ibyanditswe byahishwe
+#. Pause,#. Guhagarikwa by'agateganyo
+#. Restriction,#. Kubuzwa bimwe
+#. Closed,#. Konti ifungwa
+# Knowing the Roots,# Kumenya Imizi
+", Knowing the Roots",", Kumenya inkomoko"
+", Learning Good Character",", Kwiga imico myiza"
+", The Youth Pledge",", Isezerano ry'urubyiruko"
+", Growing in Judgement",", Gukura mu gushyira mu gaciro"
+", Proving Through Action",", Kwigaragaza mu bikorwa"
+", The Mature Covenant",", Isezerano ry'abakuze"
+"Hand this to anyone who asks, ""So what would actually happen to me if I joined?""","Ha uru rupapuro uwo ari we wese ubaza ati: ""None ninjiye, mu by'ukuri byangendekera bite?"""
+"To be treated as a person of equal dignity from your first hour, whatever your wealth, education or connections. A route into a primary capability group and into others you are curious about. Free access to community equipment at the point of use, with training if you need it. A copy of the constitution, the accounts a member is entitled to see, and the rules that will be applied to you. A mentor, and the right to disagree with one. Room to fail, without your failure becoming your identity or a public lesson in humiliation. A learning record you own. The right to question a leader, propose a change, challenge a budget, and leave.","Gufatwa nk'umuntu ufite agaciro kangana n'ak'abandi kuva ku isaha ya mbere, uko ubutunzi, amashuri cyangwa abo uzi byaba bimeze kose. Inzira ikwinjiza mu itsinda ry'ubushobozi ry'ibanze no mu yandi agutera amatsiko. Gukoresha ku buntu ibikoresho by'umuryango, uhuguwe niba ubikeneye. Kopi y'itegeko shingiro, konti z'imari umunyamuryango yemerewe kubona, n'amategeko azagukurikizwaho. Umujyanama, n'uburenganzira bwo kutemeranya na we. Umwanya wo gutsindwa, bitabaye izina ryawe cyangwa isomo ryo kugusebya mu ruhame. Inyandiko y'ibyo wize ikaba iyawe. Uburenganzira bwo kubaza umuyobozi, gusaba impinduka, kunenga ingengo y'imari, no kuvamo."
+"Respect the dignity and rights of others. Protect community property and confidential information entrusted to you. Contribute according to your capacity — time, knowledge, labour, care, money, networks, repair, teaching, or any of the other currencies IMPANZI recognises. Act honestly and disclose conflicts of interest. Follow safety rules and lawful decisions. Preserve the inheritance, including the unflattering parts of the history, and help the generations after you.","Kubaha agaciro n'uburenganzira bw'abandi. Kurinda umutungo w'umuryango n'amabanga wabikijwe. Gutanga umusanzu ukurikije ubushobozi bwawe: igihe, ubumenyi, amaboko, kwita ku bandi, amafaranga, abo uzi, gusana, kwigisha, cyangwa ubundi buryo IMPANZI yemera. Kuba inyangamugayo no kuvuga aho inyungu zawe zigongana n'iz'umuryango. Gukurikiza amategeko y'umutekano n'ibyemezo byemewe n'amategeko. Kubungabunga umurage, n'ibice by'amateka bidashimishije, no gufasha ab'ibihe bizaza."
+"Your property, your income, your independent company, your inventions, your conscience, your religion or your non-religion, your family, your name on your own work, and your right to walk away.","Umutungo wawe, ibyo winjiza, isosiyete yawe yigenga, ibyo wahanze, umutimanama wawe, idini ryawe cyangwa kutarigira, umuryango wawe, izina ryawe ku byo wakoze, n'uburenganzira bwawe bwo kugenda."
+"A rank above another human being. Exemption from the rules because you are rich, old, learned, related to a leader, or the founder. A secret that prevents you from reporting abuse.","Urwego rukurutisha undi muntu. Gusonerwa amategeko kubera ko ukize, ukuze, wize, ufitanye isano n'umuyobozi, cyangwa uri uwashinze umuryango. Ibanga rikubuza kumenyesha ihohoterwa."
+"Leave the community more capable, truthful and humane than you found it.","Usige umuryango ushoboye, uvugisha ukuri kandi urangwa n'ubumuntu kurusha uko wawusanze."
+What is IMPANZI?,IMPANZI ni iki?
+How do I join?,Ninjira nte?
+Is IMPANZI a church or a political party?,IMPANZI ni itorero cyangwa ishyaka rya politiki?
+Is IMPANZI registered?,IMPANZI yanditswe mu mategeko?
+Who founded IMPANZI?,Ni nde washinze IMPANZI?
+What does IMPANZI mean?,IMPANZI bisobanura iki?
+How much does it cost?,Bisaba amafaranga angahe?
+Lesson # of *,Isomo rya # rya *
+Give my name (*). Leave it empty to stay without a name.,Tanga izina ryanjye (*). Bireke ubusa niba ushaka ko ritamenyekana.
+# of # rings have grown,Impeta # kuri # zarakuze
+Six rings like a growing tree. # completed.,Impeta esheshatu nk'igiti gikura. # zararangiye.
+People (#),Abantu (#)
+You come,Uzaza
+You do not come,Ntuzaza
+How do I start here?,Ntangira nte hano?
+What are the six rites?,Imihango itandatu ni iyihe?
+How do I vote?,Ntora nte?
+What is an Umuhigo?,Umuhigo ni iki?
+I cannot pay this semester,Sinshobora kwishyura iki gihembwe
+How do I borrow equipment?,Ntira nte igikoresho?
+Who owns my invention?,Igihangano cyanjye ni icya nde?
+Ask for Rite #: *,Saba umuhango wa #: *
+Find in *,Shaka muri *
+Training first,Banza uhugurwe
+Dormant member,Umunyamuryango uruhutse
+Name and identity,Izina n'umwirondoro
+Nature,Imiterere
+Founding source,Inkomoko
+Membership,Kuba umunyamuryango
+Rights of members,Uburenganzira bw'abanyamuryango
+Duties of members,Inshingano z'abanyamuryango
+Equality and freedom of conscience,Uburinganire n'ubwisanzure bw'umutimanama
+Collective inheritance,Umurage rusange
+Personal property and independence,Umutungo bwite no kwigenga
+Knowledge and intellectual property,Ubumenyi n'umutungo w'ubwenge
+Shared resources,Ibikoresho bisangiwe
+Deliberation and criticism,Kungurana ibitekerezo no kunenga
+Governance,Imiyoborere
+Leadership,Ubuyobozi
+Finance,Imari
+Conflicts of interest,Kugongana kw'inyungu
+Children and safeguarding,Abana no kubarinda
+Discipline and due process,Imyitwarire n'inzira iboneye
+Amendment,Guhindura itegeko
+Dissolution,Iseswa
+Interpretation,Isobanura
+Adoption,Kwemezwa
+Law of dignity,Itegeko ry'agaciro
+Law of truth,Itegeko ry'ukuri
+Law of criticism,Itegeko ryo kunenga
+Law of stewardship,Itegeko ryo gucunga neza
+Law of contribution,Itegeko ry'umusanzu
+Law of non-domination,Itegeko ryo kudategeka abandi
+Law of evidence,Itegeko ry'ibimenyetso
+Law of cultural discernment,Itegeko ryo gushishoza mu muco
+Law of care,Itegeko ryo kwita ku bandi
+Open books #,Ibitabo by'imari bifunguye #
+My contribution in # semester #,Umusanzu wanjye mu # igihembwe cya #
+Last: never,Iheruka: nta na rimwe
+The log is whole: # sealed entries agree.,Igitabo cy'ibikorwa kiruzuye: ibyanditswe # byafunzwe birahura.
+members,abanyamuryango
+open to everyone,bifunguriwe bose
+# kept on #,# yabitswe ku wa #
+How do I apply for a place?,Nigute nasaba umwanya?
+How do I contact the school?,Nabona nte ishuri?
+How do I sign in?,Ninjira nte?
+I forgot my password,Nibagiwe ijambo ry'ibanga
+Where can I read news and announcements?,Nasomera he amakuru n'amatangazo?
+Which books are in the library?,Ni ibihe bitabo biri mu isomero?
+How do I book the computer lab?,Nabika nte icyumba cya mudasobwa?
+I have two jobs in the school,Mfite imirimo ibiri ku ishuri
+How do I plan an online meeting?,Nategura nte inama yo kuri interineti?
+My job has no page,Akazi kanjye nta rupapuro gafite
+How do I get help?,Nabona nte ubufasha?
+How do I change my password?,Nahindura nte ijambo ry'ibanga?
+"* keeps student, family and staff records to teach, protect and serve its students.","* ribika inyandiko z'abanyeshuri, imiryango n'abakozi kugira ngo ryigishe, ririnde kandi rikorere abanyeshuri baryo."
+"you may ask to see, correct or remove information about you or your child. Contact the school, or use the Help desk after signing in.","ushobora gusaba kubona, gukosora cyangwa gusiba amakuru yawe cyangwa y'umwana wawe. Hamagara ishuri, cyangwa ukoreshe Ibiro by'ubufasha umaze kwinjira."
+S# combination *,Ishami rya S# *
+TVET trade *,Umwuga wa TVET *
+"Physics, Chemistry, Mathematics","Ubugenge, Ubutabire, Imibare"
+New in *,Bishya muri *
+Not published,Ntibyatangajwe
+Loan # days,Igitabo gitizwa iminsi #
+at most # books,ibitabo bitarenze #
+fine RWF # for each late day,amande RWF # ya buri munsi w'ubukererwe
+Books (#),Ibitabo (#)
+Room #,Icyumba cya #
+Late # days,Byatinze iminsi #
+Late # day,Byatinze umunsi #
+fine RWF #,amande RWF #
+absent # days in #; needs help in *,yasibye iminsi # muri #; akeneye ubufasha muri *
+absent # days in #,yasibye iminsi # muri #
+needs help in *,akeneye ubufasha muri *
+Students (#),Abanyeshuri (#)
+Valid until #,Rifite agaciro kugeza #
+Requested,Byasabwe
+Classrooms,Amashuri
+RWF # of RWF #,RWF # kuri RWF #
+"RWF # is approved but not paid yet. ""Received minus spent"" covers only what is recorded here, not other bank money.","RWF # yemejwe ariko ntarishyurwa. ""Ayakiriwe ukuyemo ayasohotse"" areba gusa ibyanditswe hano, si andi mafaranga yo muri banki."
+Pending,Bitegereje
+paid #,yishyuwe #
+Webhook address to write in the Paypack dashboard: *,Aderesi ya webhook yo kwandika muri Paypack: *
+Money report #,Raporo y'imari #
+Enough,Birahagije
+Cleaner,Ukora isuku
+Cook,Umutetsi
+Electrician,Umutekinisiye w'amashanyarazi
+Gardener,Ukora ubusitani
+Laundry worker,Umesa imyenda
+No record,Nta cyanditswe
+Remove this message?,Usibe ubu butumwa?
+Report this message?,Umenyeshe ubu butumwa?
+(staff),(umukozi)
+The door opens # minutes before the start (# #).,Umuryango ufunguka iminota # mbere y'uko bitangira (# #).
+Invited (# of # joined),Abatumiwe (# kuri # binjiye)
+Back to *,Subira kuri *
+Not handed in,Ntiwatanzwe
+Graded,Byakosowe
+Check this document: *,Suzuma iki cyangombwa: *
+"Payment record, not a receipt *","Inyandiko y'ubwishyu, si inyemezabwishyu *"
+Payment receipt *,Inyemezabwishyu *
+names are seen by the person who asks and the head teacher,amazina abonwa n'ubaza n'umuyobozi w'ishuri
+Answers (#),Ibisubizo (#)
+Mark / #,Inota / #
+Lesson attendance,Ubwitabire mu isomo
+school day: absent,umunsi w'ishuri: ntahari
+school day: present,umunsi w'ishuri: arahari
+school day: late,umunsi w'ishuri: yatinze
+out of #,kuri #
+closes # #,rifunga # #
+open,birafunguye
+Not done,Ntibyakozwe
+History,Amateka
+Every practical lesson in the laboratory,Buri somo rikorerwa muri laboratwari
+Every journey of a school vehicle,Buri rugendo rw'ikinyabiziga cy'ishuri
+Preparation of the choir,Imyiteguro ya korali
+# books,ibitabo #
+Ask for help,Saba ubufasha
+"*, answered by *","*, byasubijwe na *"
+Ask Bwiyando AI,Baza Bwiyando AI
+Contact the help desk,Vugana n'ibiro by'ubufasha
+Help with signing in,Ubufasha bwo kwinjira
+"Try again, or make the draft without it.","Ongera ugerageze, cyangwa ukore umushinga udakoresheje iyi."
+Try again later.,Ongera ugerageze nyuma.
+Strong match,Bihuye cyane
+Good match,Bihuye neza
+Partial match,Bihuye igice
+* is in the experience,* iri mu byo wakoze
+We research or write together,Dukorana ubushakashatsi cyangwa twandikana
+We built a project together,Twubatse umushinga hamwe
+Client and provider,Umukiriya n'utanga serivisi
+Investor and founder,Umushoramari n'uwashinze
+We met at an event,Twahuriye mu gikorwa
+Read by the employer,Byasomwe n'utanga akazi
+Invited to talk,Yatumiwe kuganira
+Withdrawn by you,Wabikuyeho
+Protected after an attack,Yarinzwe nyuma y'igitero
+The decision stays,Icyemezo kigumaho
+"The measure was too strong, so it is reduced","Ingamba yari ikomeye cyane, yagabanyijwe"
+The decision was wrong and is cancelled,"Icyemezo cyari kibi, cyavanyweho"
+Recovery helper,Ushinzwe kugarura konti
+Appeals reviewer,Usuzuma ubujurire
+Organisation and opportunity checker,Umugenzuzi w'ibigo n'amahirwe
+Identity checker,Umugenzuzi w'imyirondoro
+Met in person (code),Bahuye imbonankubone (kode)
+Met in person (same network),Bahuye imbonankubone (umuyoboro umwe)
+Proved by writing,Byemejwe no kwandikirana
+Proved by calls,Byemejwe no guhamagarana
+Waiting for the deliverer,Bitegereje utwara ibintu
+The deliverer accepted,Utwara yemeye
+Content hidden,Ibyanditswe byahishwe
+"This already exists, or another record still depends on it. Nothing was changed.","Ibi bisanzwe bihari, cyangwa hari ikindi kibishingiyeho. Nta cyahindutse."
+This page is for another role,Uru rupapuro ni urw'abandi
+The page belongs to the team or to the people who manage it.,Paji ni iy'itsinda cyangwa y'abayicunga.
+Page not found,Urupapuro ntirubonetse
+"It may have moved, or its owner does not share it with you.","Rushobora kuba rwimuwe, cyangwa nyirarwo ntarugusangije."
+File too large,Dosiye ni nini cyane
+The largest file allowed is 5 MB.,Dosiye nini yemewe ni 5 MB.
+The AI did not answer. * (*),AI ntiyasubije. * (*)
+The AI did not answer. *,AI ntiyasubije. *
+* is busy now. Try again in a few minutes.,* irahuze ubu. Ongera ugerageze mu minota mike.
+Internet address,Aderesi ya interineti
+Unknown device,Igikoresho kitazwi
+Fill in: *.,Uzuza: *.
+* is too long (maximum * characters).,* ni ndende cyane (ntarengwa ni inyuguti *).
+* must be a whole number from * to *.,* igomba kuba umubare wuzuye kuva kuri * kugeza kuri *.
+* must be between * and *.,* igomba kuba hagati ya * na *.
+* cannot be in the future.,* ntishobora kuba mu gihe kizaza.
+The file is larger than 5 MB.,Dosiye irengeje 5 MB.
+* must be a number.,* igomba kuba umubare.
+* is not a correct date.,* si itariki nyayo.
+* is not a correct date and time.,* si itariki n'isaha nyabyo.
+*: this link is not complete. Write it like example.com/page,*: uyu muyoboro ntiwuzuye. Wandike nka example.com/page
+Allowed files:,Dosiye zemewe:
+This file is empty or is not a real .,Iyi dosiye nta kirimo cyangwa si nyayo ya .
+Windows computer,Mudasobwa ya Windows
+Linux computer,Mudasobwa ya Linux
+Your week of talking is complete. You can connect now,Icyumweru cyanyu cy'ibiganiro kiruzuye. Mushobora kumenyana ubu
+Your connection is awake again,Kumenyana kwanyu kwongeye gukanguka
+Your connection with * sleeps after * quiet days. Write or call to wake it,Kumenyana kwawe na * gusinziye nyuma y'iminsi * mutavugana. Andika cyangwa uhamagare ukangure
+Your package * is open,Ipaki yawe * irafunguye
+This package is not on sale now.,Iyi paki ntigurishwa ubu.
+"This discount code does not exist, or it ended.","Iyi kode y'igabanywa ntibaho, cyangwa yararangiye."
+Payments are not open yet.,Kwishyura ntibirafungurwa.
+The payment company did not answer,Ikigo cyishyurwaho ntikirasubiza
+The member approves the payment on the phone.,Umunyamuryango yemeza ubwishyu kuri telefoni.
+The member pays on the page of a card company. Ingazi never sees the card number.,Umunyamuryango yishyurira kuri paji y'ikigo cy'amakarita. Ingazi ntibona na rimwe nimero y'ikarita.
+Bank transfer,Kohereza kuri banki
+Apply for * before *,Saba * mbere ya *
+You saved it.,Warabibitse.
+Suggestions get better with them.,Bituma ibyo tuguhitiramo birushaho kuba byiza.
+It fills your CV too.,Binuzuza CV yawe.
+You have no CV in My documents.,Nta CV ufite mu Byangombwa byanjye.
+You have not posted yet.,Nturandika na rimwe.
+Matches:,Ibihuye:
+Choose at most 4 photos.,Hitamo amafoto atarenze 4.
+Several files at once must all be photos.,Dosiye nyinshi icyarimwe zigomba kuba amafoto gusa.
+"Allowed: photos, video (mp4, mov, webm), audio (mp3, m4a, ogg, wav) and documents.","Byemewe: amafoto, videwo (mp4, mov, webm), amajwi (mp3, m4a, ogg, wav) n'inyandiko."
+* is larger than * MB.,* irengeje MB *.
+* is empty or is not a real .* file.,* nta kirimo cyangwa si dosiye nyayo ya .*.
+*: choose a JPG or PNG photo up to 5 MB.,*: hitamo ifoto ya JPG cyangwa PNG itarenze 5 MB.
+* looks AI-generated. Add a real photo taken with a camera.,* isa n'iyakozwe na AI. Shyiraho ifoto nyayo yafashwe na kamera.
+*: this is not a usable photo (at least 300 by 300).,*: iyi foto ntikoreshwa (nibura 300 kuri 300).
+This is not a usable photo.,Iyi foto ntikoreshwa.
+Your identity must be confirmed before you can do this.,Umwirondoro wawe ugomba kwemezwa mbere yo gukora ibi.
+Confirm your phone number first.,Banza wemeze nimero yawe ya telefoni.
+Your account is protected after an attack. Writing to new people and publishing open again at *. This is not a punishment.,Konti yawe irarinzwe nyuma y'igitero. Kwandikira abantu bashya no gutangaza bizafungurwa ku wa *. Ibi si igihano.
+"Publishing and writing to new people are paused. The Trust centre shows the reason, the last day and how to appeal.","Gutangaza no kwandikira abantu bashya byahagaritswe. Ikigo cy'icyizere cyerekana impamvu, umunsi wa nyuma n'uko ujurira."
+Too many tries from this network. Wait 15 minutes.,Wagerageje kenshi kuri uyu muyoboro. Tegereza iminota 15.
+The page was open too long. Please try again.,Urupapuro rwamaze igihe rufunguye. Ongera ugerageze.
+*: this is part of a package.,*: ibi biri mu ipaki.
+"Your account can only read now. The Trust centre shows the reason, the last day and how to appeal.","Konti yawe ishobora gusoma gusa ubu. Ikigo cy'icyizere cyerekana impamvu, umunsi wa nyuma n'uko ujurira."
+*: switched off for now.,*: byafunzwe muri iki gihe.
+Sell in the market,Gurisha mu isoko
+Ask for goods under Wanted,Saba ibicuruzwa mu Bishakwa
+Your order is sent.,Ibyo watumije byoherejwe.
+* listings at one time is the limit.,Amatangazo * icyarimwe ni yo ntarengwa.
+Sold out,Byashize
+A market listing waits,Itangazo ryo mu isoko ritegereje
+Saved. It appears after a checker approves it.,Byabitswe. Bigaragara umugenzuzi amaze kubyemeza.
+The quantity is smaller than the smallest order.,Ingano ni nto kurusha ingano ntoya yemewe.
+This is your own product.,Iki ni igicuruzwa cyawe.
+This product is not on sale.,Iki gicuruzwa ntikigurishwa.
+The seller has * now.,Ugurisha afite * ubu.
+You already have an open order for this product.,Usanzwe ufite ibyo watumije bifunguye kuri iki gicuruzwa.
+Somebody wants to buy: *,Hari ushaka kugura: *
+Published. Traders who sell something similar receive an alert.,Byatangajwe. Abacuruza ibisa na byo barabimenyeshwa.
+Nobody asks for anything now.,Nta wusaba ikintu ubu.
+* has an offer: *,* afite icyo atanga: *
+Your offer is sent. Only this person sees it.,Icyo utanze cyoherejwe. Uyu muntu wenyine ni we ukibona.
+A deliverer waits for approval,Utwara ibintu ategereje kwemezwa
+Sent. You receive work after a checker approves you.,Byoherejwe. Uhabwa akazi umugenzuzi amaze kukwemeza.
+No approved deliverer here yet.,Nta utwara ibintu wemejwe uri hano.
+Nothing matches yet.,Nta gihuye kirahaba.
+The quantity is changed.,Ingano yahinduwe.
+Saved. A checker reads the change before it is shown.,Byabitswe. Umugenzuzi asoma impinduka mbere y'uko yerekanwa.
+The fee is *.,Igihembo ni *.
+Check the goods with the seller before you take them.,Genzura ibicuruzwa uri kumwe n'ugurisha mbere yo kubifata.
+Give the goods,Tanga ibicuruzwa
+No code was asked?,Nta kode yasabwe?
+Five open requests is the limit. Close one first.,Ibisabwa bitanu bifunguye ni byo ntarengwa. Banza ufunge kimwe.
+Choose a day in the next 60 days.,Hitamo umunsi wo mu minsi 60 iri imbere.
+You cannot answer this request.,Ntushobora gusubiza ibi bisabwa.
+Your price,Igiciro cyawe
+Your offer,Icyo utanga
+No offer yet.,Nta cyatanzwe kirahaba.
+Deliverers carry the goods of other people. Verify your identity first.,Abatwara ibintu batwara iby'abandi. Banza wemeze umwirondoro wawe.
+Choose at least one district.,Hitamo nibura akarere kamwe.
+Change my details,Hindura amakuru yanjye
+Work as a deliverer,Kora umurimo wo gutwara ibintu
+This does not wait for a checker.,Ibi ntibitegereza umugenzuzi.
+This step is not possible now. Look at the order again.,Iyi ntambwe ntishoboka ubu. Ongera urebe ibyatumijwe.
+"You do not have this quantity any more. Change the quantity of the listing, or decline.","Ntukigira iyi ngano. Hindura ingano y'itangazo, cyangwa wange."
+Accept the order,Emera ibyatumijwe
+Choose a deliverer,Hitamo utwara
+Ask this deliverer,Saba uyu mutwara
+Accept this delivery,Emera gutwara ibi
+I have the goods,Mfite ibicuruzwa
+I have it,Narabibonye
+Did you receive everything?,Wakiriye byose?
+What do you want,Ushaka iki
+Close this request,Funga ibi bisabwa
+Plate number,Nimero ya purake
+How do you travel?,Ugenda ute?
+Where do you work?,Ukorera he?
+What people should know,Icyo abantu bagomba kumenya
+"After a change, a checker approves you again.","Nyuma y'impinduka, umugenzuzi yongera kukwemeza."
+You are approved as a deliverer,Wemejwe nk'utwara ibintu
+Your work as a deliverer is not approved. Read why,Umurimo wawe wo gutwara ntiwemejwe. Soma impamvu
+Seller with a package,Ugurisha ufite ipaki
+You pay nothing now. Pay the seller directly when you see the goods.,Nta cyo wishyura ubu. Ishyura ugurisha ubwe umaze kubona ibicuruzwa.
+"Sold out for now. Write to the seller, or say what you want under Wanted.","Byashize muri iki gihe. Andikira ugurisha, cyangwa uvuge icyo ushaka mu Bishakwa."
+Meeting place,Aho muhurira
+Write to the deliverer first and agree on the fee. Say who pays it.,Banza wandikire utwara mwumvikane igihembo. Muvuge n'uwishyura.
+No approved deliverer is free yet.,Nta utwara wemejwe uboneka ubu.
+Code of the buyer,Kode y'umuguzi
+Write to *,Andikira *
+This text has a warning sign: it,Iyi nyandiko ifite ikimenyetso cy'umuburo:
+"Needed for a motorcycle, car, pickup or truck. Only the checker sees it.","Bikenewe kuri moto, imodoka, pickup cyangwa ikamyo. Umugenzuzi wenyine ni we ubibona."
+"Example: RWF 1,000 in one sector, then 300 for each km","Urugero: RWF 1,000 mu murenge umwe, hanyuma 300 kuri buri km"
+Stop this work,Hagarika uyu murimo
+Nothing is waiting.,Nta gitegereje.
+The buyer reads it.,Umuguzi arabisoma.
+Fee you agree on (RWF),Igihembo mwumvikanyeho (RWF)
+The buyer picks this order up.,Umuguzi arabifatira.
+This deliverer is not available.,Uyu mutwara ntaboneka.
+Waiting for a checker,Bitegereje umugenzuzi
+See the product,Reba igicuruzwa
+"Too many wrong codes. Wait 15 minutes, or ask the buyer to press “I have it”.","Kode nyinshi zitari zo. Tegereza iminota 15, cyangwa usabe umuguzi gukanda “Narabibonye”."
+This is not the code of the buyer.,Iyi si kode y'umuguzi.
+Account opened again with a recovery,Konti yongeye gufungurwa hakoreshejwe kugarura
+A recovery case waits for a person (48 hours),Dosiye yo kugarura konti itegereje umuntu (amasaha 48)
+Too many tries with a key. This does not close your account. Use trusted people or ask a person below.,Wagerageje urufunguzo kenshi. Ibi ntibifunga konti yawe. Koresha abantu wizeye cyangwa ubaze umuntu hepfo.
+"The username and the 12 words do not match. A wrong key proves nothing against you: check the spelling, or choose another way below.","Izina n'amagambo 12 ntibihura. Urufunguzo rutari rwo ntacyo rukushinja: reba imyandikire, cyangwa uhitemo ubundi buryo hepfo."
+When it started,Igihe byatangiriye
+"Sign in with the new password, then make a new recovery key.","Injiza ijambo ry'ibanga rishya, hanyuma ukore urufunguzo rushya rwo kugarura."
+Username or public name,Izina ukoresha cyangwa izina rigaragara
+Somebody asked to recover this account,Hari uwasabye kugarura iyi konti
+My recovery case,Dosiye yanjye yo kugarura
+Thank you. Your answer is saved.,Murakoze. Igisubizo cyawe cyabitswe.
+Nobody chose you yet.,Nta waguhisemo.
+Your words to the person,Amagambo yawe kuri uwo muntu
+Saved. The person reads it with the case code.,Byabitswe. Uwo muntu abisoma akoresheje kode ya dosiye.
+The account is yours again. Every device is signed out.,Konti yongeye kuba iyawe. Ibikoresho byose byasohowe.
+"Somebody asks to open your account without the password. If it is not you, stop it here.","Hari usaba gufungura konti yawe adafite ijambo ry'ibanga. Niba atari wowe, bihagarike hano."
+New words in a recovery case,Amagambo mashya muri dosiye yo kugarura
+First speak with them by voice or face to face. A text message can come from the attacker.,Banza muvugane mu ijwi cyangwa imbonankubone. Ubutumwa bushobora kuva ku wagabye igitero.
+You already answered.,Wamaze gusubiza.
+Two trusted people confirmed a recovery. It opens after 24 hours,Abantu babiri wizeye bemeje kugarura. Bifungurwa nyuma y'amasaha 24
+This case is about your own account. Another helper must read it.,Iyi dosiye ireba konti yawe. Undi ushinzwe ni we ugomba kuyisoma.
+A recovery helper accepted a recovery. It opens after 24 hours,Ushinzwe kugarura konti yarabyemeye. Bifungurwa nyuma y'amasaha 24
+No case waits.,Nta dosiye itegereje.
+Two trusted people confirmed,Abantu babiri wizeye barabyemeje
+No account has this username. Ask the person for the correct one.,Nta konti ifite iri zina. Baza uwo muntu iryukuri.
+This case is already decided.,Iyi dosiye yamaze gufatirwa icyemezo.
+"A recovery of your account was accepted. If it is not you, stop it within 24 hours.","Kugarura konti yawe byemewe. Niba atari wowe, bihagarike mu masaha 24."
+"* said yes, * said no","* bavuze yego, * bavuze oya"
+Words until now,Amagambo kugeza ubu
+The account is closed and its data is erased.,Konti yarafunzwe kandi amakuru yayo yasibwe.
+Also:,Na:
+"Sign in, then make a new recovery key.","Injira, hanyuma ukore urufunguzo rushya rwo kugarura."
+Tick the box first.,Banza ushyire akamenyetso mu gasanduku.
+"The account is yours again, @*.","Konti yongeye kuba iyawe, @*."
+Confirm my phone,Emeza telefoni yanjye
+Reset by SMS,Hindura ijambo ry'ibanga ukoresheje SMS
+An identity check waits,Isuzuma ry'umwirondoro ritegereje
+Sent. A person checks your documents.,Byoherejwe. Umuntu asuzuma ibyangombwa byawe.
+Send me a code,Nyoherereza kode
+I have a code,Mfite kode
+Demo accounts are shared. Never upload real documents to them.,Konti z'igerageza zisangiwe na bose. Ntuzishyiremo na rimwe ibyangombwa nyabyo.
+Your identity is already confirmed.,Umwirondoro wawe wamaze kwemezwa.
+Agree to the identity check to continue.,Emera isuzuma ry'umwirondoro kugira ngo ukomeze.
+The two face photos must be different pictures.,Amafoto abiri yo mu maso agomba kuba atandukanye.
+Your identity is confirmed.,Umwirondoro wawe wemejwe.
+Identity,Umwirondoro
+Your identity is confirmed,Umwirondoro wawe wemejwe
+Your identity check was not accepted,Isuzuma ry'umwirondoro wawe ntiryemewe
+We sent a code.,Twohereje kode.
+Your phone number is confirmed.,Nimero yawe ya telefoni yemejwe.
+Write a Rwandan mobile number.,Andika nimero ya telefoni yo mu Rwanda.
+"If one account has this confirmed number, we sent it a code.","Niba hari konti ifite iyi nimero yemejwe, twayoherereje kode."
+Password changed with an SMS code,Ijambo ry'ibanga ryahinduwe hakoreshejwe kode ya SMS
+Password changed. You can sign in.,Ijambo ry'ibanga ryahinduwe. Ushobora kwinjira.
+The CV must be a PDF file up to 3 MB.,CV igomba kuba PDF itarenze 3 MB.
+Your documents wait for a person to check them.,Ibyangombwa byawe bitegereje umuntu ubisuzuma.
+Phone number,Nimero ya telefoni
+"Write a Rwandan mobile number, for example 0781234567.","Andika nimero yo mu Rwanda, urugero 0781234567."
+Wrong or expired code.,Kode si yo cyangwa yarangiye igihe.
+My confirmed phone number,Nimero yanjye yemejwe
+"Until a person approves you, you can read, but not publish, apply, ask for a service or write to people.","Kugeza umuntu akwemeje, ushobora gusoma, ariko ntutangaza, ntusaba akazi cyangwa serivisi, kandi ntiwandikira abantu."
+Your phone number is not confirmed yet.,Nimero yawe ya telefoni ntiremezwa.
+"Reason, which the person reads","Impamvu, uwo muntu azasoma"
+Nobody is waiting.,Nta utegereje.
+Not accepted:,Ntibyemewe:
+Confirm it,Byemeze
+* documents is the limit. Remove one first.,Ibyangombwa * ni byo ntarengwa. Banza ukureho kimwe.
+Saved in My documents.,Byabitswe mu Byangombwa byanjye.
+Saved. Only you can open it.,Byabitswe. Wowe wenyine ni wowe ubifungura.
+Fill in your names.,Uzuza amazina yawe.
+"Let AI write it. What I typed in this form is sent to *, a company outside Rwanda, which may read and keep it.","Reka AI iyandike. Ibyo nanditse muri uru rupapuro byoherezwa kuri *, ikigo cyo hanze y'u Rwanda, gishobora kubisoma no kubibika."
+"Choose a PDF, DOCX, JPG or PNG file.","Hitamo dosiye ya PDF, DOCX, JPG cyangwa PNG."
+Remove this document?,Ukureho iki cyangombwa?
+The file must be a real,Dosiye igomba kuba nyayo ya
+Stop the link,Hagarika umuyoboro
+Make a link to share,Kora umuyoboro wo gusangiza
+Signed in,Yinjiye
+Use a password of at least 10 characters. Three or four words together work well.,Koresha ijambo ry'ibanga rifite nibura inyuguti 10. Amagambo atatu cyangwa ane hamwe arakora neza.
+This password is easy to guess. Choose another one.,Iri jambo ry'ibanga riroroshye gukekwa. Hitamo irindi.
+"Too many attempts. Wait 15 minutes, or open the recovery page below.","Wagerageje kenshi. Tegereza iminota 15, cyangwa ufungure urupapuro rwo kugarura konti hepfo."
+The username or password is not correct.,Izina cyangwa ijambo ry'ibanga si byo.
+Too many attempts. Wait 15 minutes.,Wagerageje kenshi. Tegereza iminota 15.
+This code is not correct. Wait for the next one and try again.,Iyi kode si yo. Tegereza ikurikira wongere ugerageze.
+Sign-in code turned on,Kode yo kwinjira yafunguwe
+"The sign-in code is on. Write this spare code on paper, for the day you lose the phone: *. It is shown only now.","Kode yo kwinjira irakora. Andika iyi kode y'ingoboka ku rupapuro, izagufasha ubuze telefoni: *. Yerekanwa ubu gusa."
+Password changed,Ijambo ry'ibanga ryahinduwe
+Your password is changed. Your other devices are signed out.,Ijambo ryawe ry'ibanga ryahinduwe. Ibindi bikoresho byawe byasohowe.
+"New sign-in: *. Was it you? If not, press here.","Hari uwinjiye bushya: *. Ni wowe? Niba atari wowe, kanda hano."
+The present password is not correct.,Ijambo ry'ibanga risanzwe si ryo.
+Sign-in code turned off,Kode yo kwinjira yafunzwe
+The sign-in code is off.,Kode yo kwinjira yafunzwe.
+"Demo accounts are shared, so they cannot have a sign-in code.","Konti z'igerageza zisangiwe, ni yo mpamvu zitagira kode yo kwinjira."
+"This code is not correct. Check the key in the app, and the time of your phone.","Iyi kode si yo. Reba urufunguzo ruri muri porogaramu, n'isaha ya telefoni yawe."
+The sign-in code protects this account.,Kode yo kwinjira irinda iyi konti.
+Turn it off,Yifunge
+Turn off,Funga
+Key to write in the app (choose: time based),Urufunguzo rwo kwandika muri porogaramu (hitamo: time based)
+"Demo accounts are shared, so their password cannot change here.","Konti z'igerageza zisangiwe, ijambo ryazo ry'ibanga ntirihindurirwa hano."
+"The two new passwords must be the same, and different from the old one.","Amagambo abiri mashya agomba kuba amwe, kandi atandukanye n'irya kera."
+"Choose a username of 3 to 30 letters, numbers, dots or dashes.","Hitamo izina rifite inyuguti 3 kugeza 30, imibare, utudomo cyangwa uturongo."
+This username is taken. Choose another one.,Iri zina rirakoreshwa. Hitamo irindi.
+"Write a complete email or phone number, or leave it empty.","Andika imeyili cyangwa telefoni yuzuye, cyangwa ubireke ubusa."
+Confirm that you are 18 or older and that you accept the rules.,Emeza ko ufite imyaka 18 cyangwa irenga kandi ko wemera amategeko.
+Your recovery key,Urufunguzo rwawe rwo kugarura konti
+"The spare code worked once, and the sign-in code is now off. Set it up again on the Safety page.","Kode y'ingoboka yakoze rimwe, none kode yo kwinjira yafunzwe. Ongera uyishyireho kuri paji y'Umutekano."
+Invite a candidate,Tumira umukandida
+"You can open a Page when your account is * months old: from *, or now with an upgraded account. You can already publish opportunities without a Page.","Ushobora gufungura Paji konti yawe imaze amezi *: guhera ku wa *, cyangwa ubu iyo yazamuwe. Usanzwe ushobora gutangaza amahirwe udafite Paji."
+* Pages is the most that one person can manage.,Paji * ni zo ntarengwa umuntu umwe acunga.
+Opportunities published by a member without a Page.,Amahirwe yatangajwe n'umunyamuryango udafite Paji.
+Posted by a member,Byatangajwe n'umunyamuryango
+See the packages,Reba amapaki
+The page is open. Ask for confirmation so that people can trust it.,Paji yafunguwe. Saba ko yemezwa kugira ngo abantu bayizere.
+No organisation matches.,Nta kigo gihuye.
+No opportunity matches now. Make an alert and we tell you.,Nta mahirwe ahuye ubu. Shyiraho impuruza tuzakumenyesha.
+You will receive an alert.,Uzabona impuruza.
+New application: *,Ubusabe bushya: *
+Sent. They promised an answer before *.,Byoherejwe. Basezeranyije gusubiza mbere ya *.
+Applications:,Ubusabe:
+In the order they came. Nobody can pay to stand higher. The match only compares words of the profile with this opportunity: read each person before you decide. You promised an answer before *.,Uko bagiye baza. Nta wishyura ngo aze imbere. Guhuza bigereranya gusa amagambo y'umwirondoro n'aya mahirwe: soma buri muntu mbere yo gufata icyemezo. Wasezeranyije gusubiza mbere ya *.
+Invited. The person decides to apply or not.,Yatumiwe. Ni we uhitamo gusaba cyangwa kubireka.
+"Nobody matches yet. Write the skills of this opportunity in simple words, separated by commas.","Nta uhuye urahaba. Andika ubushobozi busabwa mu magambo yoroshye, utandukanyijwe n'uturodo."
+Private employer,Umukoresha wigenga
+Ten alerts is the limit.,Impuruza icumi ni zo ntarengwa.
+The last day is in the past.,Umunsi wa nyuma wararenze.
+"Say the pay: an amount, a range, or 'No pay' with the reason. 'Negotiable' is not an answer.","Vuga umushahara: umubare, hagati y'imibare, cyangwa 'Nta mushahara' n'impamvu. 'Bizumvikanwaho' si igisubizo."
+"Confirm that nobody pays to apply, to be trained or to be hired. Opportunities that ask for money cannot be published.","Emeza ko nta wishyura kugira ngo asabe, ahugurwe cyangwa ahabwe akazi. Amahirwe asaba amafaranga ntatangazwa."
+"Without a Page, say who employs: a company, a family, a project, or your own name.","Iyo nta Paji, vuga utanga akazi: ikigo, umuryango, umushinga, cyangwa izina ryawe."
+Check an opportunity: *,Genzura amahirwe: *
+Withdrawn. Your document is erased.,Byakuweho. Inyandiko yawe yasibwe.
+This opportunity is closed.,Aya mahirwe yarafunzwe.
+You already applied.,Wamaze gusaba.
+"This is an investment, and you can lose all the money. Ingazi does not recommend it and does not hold money.","Iri ni ishoramari, kandi ushobora gutakaza amafaranga yose. Ingazi ntirishishikariza kandi ntibika amafaranga."
+Answer promised before,Igisubizo cyasezeranyijwe mbere ya
+The person withdrew.,Uwo muntu yabikuyeho.
+Candidates are found for open opportunities of a Page.,Abakandida bashakirwa amahirwe afunguye ya Paji.
+This opportunity is not open.,Aya mahirwe ntafunguye.
+This person is not in the list any more.,Uyu muntu ntakiri ku rutonde.
+* invitations for one opportunity is the limit.,Ubutumire * ku mahirwe amwe ni bwo ntarengwa.
+* invites you to apply: *,* iragutumira gusaba: *
+"Your profile is closed to members or to search, so Pages do not see you among candidates.","Umwirondoro wawe ufungiye abanyamuryango cyangwa ishakisha, ni yo mpamvu Paji zitakubona mu bakandida."
+Nothing waits.,Nta gitegereje.
+What it does,Icyo gikora
+Check an organisation: *,Genzura ikigo: *
+Sent. A checker reads it.,Byoherejwe. Umugenzuzi arabisoma.
+People who ask you to confirm their work here,Abasaba kwemezwa ko bakorana namwe
+What the person will do,Ibyo uwo muntu azakora
+Days to answer,Iminsi yo gusubiza
+A checker reads it before it is shown,Umugenzuzi abisoma mbere y'uko byerekanwa
+The checker wrote:,Umugenzuzi yanditse:
+"You published this opportunity, so you cannot apply.","Ni wowe watangaje aya mahirwe, ntushobora kuyasaba."
+"You work on this page, so you cannot apply here.","Ukora kuri iyi paji, ntushobora gusaba hano."
+Official page of this opportunity,Urubuga rwemewe rw'aya mahirwe
+You applied on,Wasabye ku wa
+You work on this page. Another checker must decide.,Ukora kuri iyi paji. Undi mugenzuzi ni we ufata icyemezo.
+Featured (paid),Byishyuriwe umwanya
+This organisation is already confirmed.,Iki kigo cyamaze kwemezwa.
+You now work on the page of *,Ubu ukora kuri paji ya *
+The checker answered:,Umugenzuzi yasubije:
+Ask for confirmation,Saba kwemezwa
+You have:,Ufite:
+Not on your profile:,Ntibiri ku mwirondoro wawe:
+Fits:,Bihuye:
+Why a person checks: it,Impamvu umuntu agenzura:
+Paid placement,Umwanya wishyuwe
+Write the username of one of your connections.,Andika izina rikoreshwa n'umwe mu bo muziranye.
+"This person already manages * Pages, which is the most.","Uyu muntu asanzwe acunga Paji *, ari zo ntarengwa."
+"Why you, in your own words","Impamvu ari wowe, mu magambo yawe"
+Remove from saved,Kura mu byabitswe
+The page needs one administrator.,Paji ikenera umuyobozi umwe.
+How can we check that this organisation exists and that you work for it?,Twagenzura dute ko iki kigo kibaho kandi ko ugikorera?
+"Posted by a member, read by a checker","Byatangajwe n'umunyamuryango, bisomwa n'umugenzuzi"
+See who posted,Reba uwabitangaje
+Cost for you,Ikiguzi kuri wowe
+Withdraw your application?,Ukureho ubusabe bwawe?
+Only a confirmed organisation can confirm people.,Ikigo cyemejwe gusa ni cyo cyemeza abantu.
+You cannot confirm your own claim. Ask a colleague on this page.,Ntushobora kwiyemeza. Saba mugenzi wawe kuri iyi paji.
+I cannot confirm,Sinshobora kwemeza
+"Registration number, official website with your name, or a work email we can write to. Do not send identity cards.","Nimero y'iyandikwa, urubuga rwemewe ruriho izina ryawe, cyangwa imeyili y'akazi twakwandikaho. Ntiwohereze indangamuntu."
+What I published,Ibyo natangaje
+Protect the account with two trusted people,Rinda konti ukoresheje abantu babiri wizeye
+"Nobody was found. Names, headlines, places and skills are searched.","Nta wabonetse. Hashakwa amazina, icyo bakora, ahantu n'ubushobozi."
+More results,Ibindi byabonetse
+* named you in a post,* yakuvuze mu nyandiko
+* posts in one day is the limit. Keep this one for tomorrow.,Inyandiko * ku munsi ni zo ntarengwa. Iyi yibike ejo.
+"This text promises sure profit. No investment is sure, so it cannot be published in these words.","Iyi nyandiko isezeranya inyungu idashidikanywaho. Nta shoramari ryizewe 100%, ntishobora gutangazwa muri aya magambo."
+* shared your post with their own words,* yasangije inyandiko yawe yongeraho amagambo ye
+* named you in a comment,* yakuvuze mu gitekerezo
+A post for members of Ingazi. Sign in to read it.,Inyandiko y'abanyamuryango ba Ingazi. Injira uyisome.
+"This post was written for a closed circle, so it stays there.","Iyi nyandiko yandikiwe itsinda rifunze, igumayo."
+Removed from saved.,Byakuwe mu byabitswe.
+"Write 2 to 6 different choices, one on each line.","Andika amahitamo 2 kugeza 6 atandukanye, rimwe kuri buri murongo."
+Your post is removed.,Inyandiko yawe yakuweho.
+* answered your comment,* yasubije igitekerezo cyawe
+* answered your post,* yasubije inyandiko yawe
+A share always carries your own thought and the name of the first author.,Gusangiza bihora bijyana n'igitekerezo cyawe n'izina ry'uwabyanditse mbere.
+* collections are enough.,Ibyegeranyo * birahagije.
+No post is saved here.,Nta nyandiko yabitswe hano.
+Change this collection,Hindura iki cyegeranyo
+Remove this collection,Kuraho iki cyegeranyo
+Saved for later. Only you see this.,Byabitswe. Wowe wenyine ni wowe ubibona.
+"This poll is closed, or you already chose.","Iri tora ryarafunzwe, cyangwa wamaze guhitamo."
+"People already chose, so the poll cannot change.","Abantu bamaze guhitamo, itora ntirishobora guhinduka."
+Why should people read this?,Kuki abantu basoma ibi?
+What is inside stays under All.,Ibirimo biguma munsi ya Byose.
+Name of the collection,Izina ry'icyegeranyo
+"Choices, one on each line","Amahitamo, rimwe kuri buri murongo"
+Last day *,Umunsi wa nyuma *
+Your own password,Ijambo ryawe ry'ibanga
+Choose * at most,Hitamo bitarenze *
+Your package * was ended by the team: *,Ipaki yawe * yahagaritswe n'itsinda: *
+Cancel this unpaid bill?,Uhagarike iyi fagitire itarishyurwa?
+Paid. Your package is open.,Byishyuwe. Ipaki yawe irafunguye.
+The payment failed. No money was taken by Ingazi.,Ubwishyu bwanze. Ingazi nta mafaranga yafashe.
+The money has not arrived yet.,Amafaranga ntaragera hano.
+Mobile Money number,Nimero ya Mobile Money
+"The bill is ready. Approve the payment, then press Check.","Fagitire iriteguye. Emeza ubwishyu, hanyuma ukande Reba."
+The bill is ready. Send the money with the reference below.,Fagitire iriteguye. Ohereza amafaranga ukoresheje nimero iri hepfo.
+A package ends on its last day. It is not renewed and nothing more is taken by itself.,Ipaki irangira ku munsi wayo wa nyuma. Ntiyongera yikoresheje kandi nta kindi gifatwa.
+Market listing,Itangazo ryo mu isoko
+Request to buy,Gusaba kugura
+Your report has an answer,Ikirego cyawe cyabonye igisubizo
+Thank you. Your report number is *. The other person never learns who reported.,Murakoze. Nimero y'ikirego cyawe ni *. Undi muntu ntabwirwa na rimwe uwareze.
+Report:,Ikirego:
+Decision *: *. Read the reason and how to appeal,Icyemezo *: *. Soma impamvu n'uko ujurira
+Case *: step *,Dosiye *: intambwe *
+Case *: second signature *,Dosiye *: umukono wa kabiri *
+An appeal waits,Hari ubujurire butegereje
+Your appeal is sent. Somebody who did not take part in the decision reads it.,Ubujurire bwawe bwoherejwe. Busomwa n'umuntu utagize uruhare mu cyemezo.
+Appeal of case *: *,Ubujurire bwa dosiye *: *
+That is the limit for today.,Iyo ni yo ntarengwa y'uyu munsi.
+You already reported this. The Trust centre shows your report.,Wamaze kubitangira ikirego. Ikigo cy'icyizere kigaragaza ikirego cyawe.
+A report waits,Hari ikirego gitegereje
+You reported this yourself. Another moderator must decide.,Ni wowe wabitangiye ikirego. Undi mugenzuzi ni we ufata icyemezo.
+The last day must be between tomorrow and 90 days from now.,Umunsi wa nyuma ugomba kuba hagati y'ejo n'iminsi 90 uhereye ubu.
+Closing an account needs your second signature,Gufunga konti bikenera umukono wawe wa kabiri
+"Sent for a second signature. Until then the account can only read, for at most 7 days.","Byoherejwe gushyirwaho umukono wa kabiri. Kugeza icyo gihe konti isoma gusa, bitarenze iminsi 7."
+Decided. The person reads the reason.,Icyemezo cyafashwe. Uwo muntu asoma impamvu.
+No report waits.,Nta kirego gitegereje.
+Second signature,Umukono wa kabiri
+You already appealed this decision.,Wamaze kujuririra iki cyemezo.
+"Another reviewer must read this one, because you took part in the decision.","Undi musuzumyi ni we usoma iki, kuko wagize uruhare mu cyemezo."
+A person reads every report. Many reports do not make a person guilty: only evidence does.,Umuntu asoma buri kirego. Ibirego byinshi ntibituma umuntu ahamwa: ibimenyetso gusa ni byo bibikora.
+Someone may be in danger. Read this first.,Hashobora kuba hari uri mu kaga. Banza usome ibi.
+Earlier decisions,Ibyemezo byabanje
+"Decision * is not finished: a second person must still read it. Until * you can read, take your data and prepare your words.","Icyemezo * ntikirarangira: undi muntu wa kabiri agomba kugisoma. Kugeza ku wa * ushobora gusoma, gufata amakuru yawe no gutegura ibyo uvuga."
+What was reported,Ibyarezwe
+Your account is protected after an attack until *. This is not a punishment.,Konti yawe irarinzwe nyuma y'igitero kugeza ku wa *. Ibi si igihano.
+Your appeal: *.,Ubujurire bwawe: *.
+"What happened, in words the person understands","Ibyabaye, mu magambo uwo muntu yumva"
+What you can still do,Ibyo ugishobora gukora
+Decided on,Cyafashwe ku wa
+Your appeal:,Ubujurire bwawe:
+You receive an answer before *.,Ubona igisubizo mbere ya *.
+Why is the decision wrong? Add facts or links.,Kuki icyemezo atari cyo? Ongeraho ibimenyetso cyangwa imiyoboro.
+Waiting until,Bitegereje kugeza
+We found no broken rule,Nta tegeko ryarenzweho twabonye
+We took a measure,Twafashe ingamba
+"If somebody else used your account, say it and open My safety.","Niba hari undi wakoresheje konti yawe, bivuge ufungure Umutekano wanjye."
+I read the evidence and I agree,Nasomye ibimenyetso kandi ndabyemeye
+I do not agree: open the case again,Simbyemera: ongera ufungure dosiye
+Signed out * other device(s),Hasohowe ibindi bikoresho *
+Signed out there. Change your password if you do not know that device.,Byasohowe aho. Hindura ijambo ry'ibanga niba utazi icyo gikoresho.
+New recovery key made,Urufunguzo rushya rwo kugarura rwakozwe
+* trusts you to confirm their identity if they ever lose their account,* arakwizeye ngo wemeze umwirondoro we naramuka abuze konti ye
+Trusted people changed,Abantu wizeye bahinduwe
+It is stopped. Nobody can open the account that way.,Byahagaritswe. Nta washobora gufungura konti muri ubwo buryo.
+An account was closed by its owner,Konti yafunzwe na nyirayo
+"Demo accounts are shared, so their key cannot change.","Konti z'igerageza zisangiwe, urufunguzo rwazo ntiruhinduka."
+Choose 2 to 5 people.,Hitamo abantu 2 kugeza 5.
+Stopped a recovery that was not yours,Hahagaritswe kugarura konti kutari ukwawe
+Account protected after an attack:,Konti yarinzwe nyuma y'igitero:
+Closed account,Konti yafunzwe
+Your account is closed and your data is erased. Thank you for the time you gave.,Konti yawe yarafunzwe kandi amakuru yawe yasibwe. Murakoze igihe mwatanze.
+"Write the words on paper. They open your account even when the password, the phone and the profile were changed by someone else. The old key stops working.","Andika amagambo ku rupapuro. Afungura konti yawe nubwo ijambo ry'ibanga, telefoni n'umwirondoro byaba byahinduwe n'undi. Urufunguzo rwa kera ruhagarika gukora."
+"If you lose everything, two of them can confirm that it is really you. They never see your account. They are told when you choose them.","Nubura byose, babiri muri bo bashobora kwemeza ko ari wowe koko. Ntibabona na rimwe konti yawe. Barabimenyeshwa iyo ubahisemo."
+Choose a new password now.,Hitamo ijambo ry'ibanga rishya ubu.
+"All other devices are signed out. For 24 hours the account cannot write to new people or publish, so an attacker has nothing to use. Hidden things are kept as proof.","Ibindi bikoresho byose byasohowe. Mu masaha 24 konti ntishobora kwandikira abantu bashya cyangwa gutangaza, bityo uwagabye igitero ntacyo akoresha. Ibyahishwe bibikwa nk'ibimenyetso."
+Names and headline,Amazina n'icyo ukora
+The account was closed,Konti yarafunzwe
+"Demo accounts are shared, so they cannot be erased here.","Konti z'igerageza zisangiwe, ntizisibirwa hano."
+Tick the box and write your password.,Shyira akamenyetso mu gasanduku wandike ijambo ryawe ry'ibanga.
+You are the only administrator. Give this role to someone else first.,Ni wowe muyobozi wenyine. Banza uhe undi uru ruhare.
+"Your profile, posts, messages, applications, decisions and safety history in one file.","Umwirondoro wawe, inyandiko, ubutumwa, ubusabe, ibyemezo n'amateka y'umutekano mu dosiye imwe."
+"It happens now, not after 30 days. Nobody tries to make you stay. Your messages become '(erased)' in other people's inbox.","Biba ubu, si nyuma y'iminsi 30. Nta ukwinginga ngo ugume. Ubutumwa bwawe buhinduka '(byasibwe)' mu dusanduku tw'abandi."
+Sign out everywhere else,Sohora ahandi hose
+Sign-in code from your phone:,Kode yo kwinjira ya telefoni yawe:
+Your account is protected and other devices are signed out.,Konti yawe irarinzwe kandi ibindi bikoresho byasohowe.
+Somebody asks to open this account without the password. Started *.,Hari usaba gufungura iyi konti adafite ijambo ry'ibanga. Byatangiye ku wa *.
+* posts and comments are hidden,inyandiko n'ibitekerezo * byahishwe
+* messages are hidden,ubutumwa * bwahishwe
+* invitations and connections are withdrawn,ubutumire n'abo mwamenyanye * byakuweho
+* opportunities are removed,amahirwe * yakuweho
+It is not me. Stop it,Si njye. Bihagarike
+Since,Kuva
+A review exists only when both people say that the work happened.,Isuzuma ribaho gusa iyo abantu bombi bemeza ko akazi kakozwe.
+No event is planned.,Nta gikorwa giteganyijwe.
+No course yet. Teach the first one.,Nta somo rirahaba. Igisha irya mbere.
+No lesson yet.,Nta somo rirahaba.
+No service yet.,Nta serivisi irahaba.
+A moderator will answer you.,Umugenzuzi azagusubiza.
+Remove a post,Kuraho inyandiko
+The event must start in the future and end after its start.,Igikorwa kigomba gutangira mu gihe kizaza kikarangira nyuma y'uko gitangiye.
+"Give a place, a link, or ask for an online room.","Tanga ahantu, umuyoboro, cyangwa usabe icyumba cyo kuri interineti."
+* comes to *,* azaza muri *
+Not this one. Read the lesson again and try once more.,Si iki. Ongera usome isomo ugerageze bwa kabiri.
+"Correct, and the course is finished. Your certificate is ready.","Ni byo, kandi isomo rirarangiye. Icyemezo cyawe kiriteguye."
+* asks for your service,* arasaba serivisi yawe
+What it is for,Icyo igamije
+* asks to enter *,* arasaba kwinjira muri *
+What will happen,Ibizaba
+People who come,Abazaza
+What people learn,Ibyo abantu biga
+Write at least two lessons first.,Banza wandike nibura amasomo abiri.
+"People already have certificates, so the lessons cannot change. Make a new course.","Hari abamaze kubona ibyemezo, amasomo ntashobora guhinduka. Kora isomo rishya."
+"Write 2 to 5 different answers, one on each line, the correct one first.","Andika ibisubizo 2 kugeza 5 bitandukanye, kimwe kuri buri murongo, icy'ukuri kibanze."
+Your certificate is ready.,Icyemezo cyawe kiriteguye.
+Open the course for everyone,Fungurira isomo bose
+Open the video or page,Fungura videwo cyangwa paji
+Sign in to answer and receive a certificate,Injira usubize uhabwe icyemezo
+What you do,Icyo ukora
+Sign in to offer a service,Injira utange serivisi
+You already have an open request here.,Usanzwe ufite ubusabe bufunguye hano.
+Sign in to ask for this service,Injira usabe iyi serivisi
+Answer the review of *,Subiza isuzuma rya *
+Give the moderator role to another member first.,Banza uhe undi munyamuryango uruhare rwo kugenzura.
+"What will happen, and for whom","Ibizaba, n'abo bigenewe"
+Open it,Yifungure
+Video or page,Videwo cyangwa paji
+One question about it,Ikibazo kimwe kuri byo
+"Answers, one on each line. Write the correct one first","Ibisubizo, kimwe kuri buri murongo. Banza wandike icy'ukuri"
+"What you do, and what you do not do","Ibyo ukora, n'ibyo udakora"
+What you need,Icyo ukeneye
+The work is finished. How was it?,Akazi kararangiye. Kagenze gute?
+Confirm and publish the review,Emeza utangaze isuzuma
+"Ingazi does not hold money. Agree on the price in writing, and pay after you see the work.","Ingazi ntibika amafaranga. Mwumvikane igiciro mu nyandiko, wishyure umaze kubona akazi."
+A moderator of * removed your post: *,Umugenzuzi wa * yakuyeho inyandiko yawe: *
+Cancel the event,Hagarika igikorwa
+This step is not possible now.,Iyi ntambwe ntishoboka ubu.
+"What you need, where and when","Icyo ukeneye, aho n'igihe"
+Would not ask again,Sinakongera kumusaba
+Stop offering this,Hagarika gutanga ibi
+Online room,Icyumba cyo kuri interineti
+Cancel this event?,Uhagarike iki gikorwa?
+Would you ask this person again?,Wakongera gusaba uyu muntu?
+"What was good, and what can be better?","Ni iki cyagenze neza, kandi ni iki cyanozwa?"
+Your request:,Ubusabe bwawe:
+Open the room,Fungura icyumba
+* of * clients would ask again,abakiriya * kuri * bakongera kumusaba
+Your review,Isuzuma ryawe
+The work is finished,Akazi kararangiye
+"This connection is not proved yet. Meet and scan a code, or talk during your first seven days.","Uku kumenyana ntikuremezwa. Muhure musikane kode, cyangwa muganire mu minsi irindwi ya mbere."
+Profile photo changed,Ifoto y'umwirondoro yahinduwe
+What you saw,Ibyo wabonye
+* confirmed one of your skills,* yemeje bumwe mu bushobozi bwawe
+Thank you. Your name stands with your words.,Murakoze. Izina ryawe rijyana n'amagambo yawe.
+A member of Ingazi.,Umunyamuryango wa Ingazi.
+Your profile is saved.,Umwirondoro wawe wabitswe.
+Your profile picture is saved.,Ifoto yawe y'umwirondoro yabitswe.
+Your cover photo is saved.,Ifoto yawe yo hejuru yabitswe.
+Only a connection who worked with this person can confirm a skill.,Uwo muziranye wakoranye n'uyu muntu wenyine ni we wemeza ubushobozi.
+Write one full sentence about the work you saw.,Andika interuro imwe yuzuye ku murimo wabonye.
+You already confirmed this skill.,Wamaze kwemeza ubu bushobozi.
+My connections (*),Abo tuziranye (*)
+"* wants to connect. Your week is complete, so you can approve","* arashaka kumenyana nawe. Icyumweru cyanyu kiruzuye, ushobora kwemeza"
+You approved. The other person approves next.,Wemeje. Undi ni we ukurikiraho kwemeza.
+* accepted your invitation,* yemeye ubutumire bwawe
+Done. The other person is not told.,Byakozwe. Undi ntabimenyeshwa.
+You cannot block yourself.,Ntushobora kwifunga.
+Blocked. You do not see each other any more.,Yafunzwe. Ntimukibonana.
+Muted. Their posts leave your feed.,Yacecekeshejwe. Inyandiko ze ziva mu byo usoma.
+A member of Ingazi,Umunyamuryango wa Ingazi
+Choose a photo first.,Banza uhitemo ifoto.
+* links are enough. Remove one first.,Imiyoboro * irahagije. Banza ukureho umwe.
+The end is before the start.,Iherezo riri mbere y'intangiriro.
+* asks you to confirm: *,* aragusaba kwemeza: *
+* asks you for a letter,* aragusaba ibaruwa
+Muted and blocked,Abacecekeshejwe n'abafunzwe
+Also at *,Na we ari kuri *
+Also works with *,Akorana na *
+There is already a connection or an invitation between you.,Hagati yanyu hasanzwe hari kumenyana cyangwa ubutumire.
+* invitations in one week is the limit. It keeps the network real.,Ubutumire * mu cyumweru ni bwo ntarengwa. Bituma ihuriro riguma ari iry'ukuri.
+This invitation is not waiting for you.,Ubu butumire si wowe butegereje.
+"Names can change twice in 30 days. If the change is serious, ask in the Trust centre.","Amazina ahindurwa kabiri mu minsi 30. Niba impinduka ikomeye, saba mu Kigo cy'icyizere."
+Your names on the profile changed. Was it not you? Press here.,Amazina yawe ku mwirondoro yahindutse. Si wowe? Kanda hano.
+Name of the link,Izina ry'umuyoboro
+You already asked this person.,Wamaze gusaba uyu muntu.
+* wrote a letter for you. Read it and choose if it is shown,* yakwandikiye ibaruwa. Yisome uhitemo niba yerekanwa
+* asks you: *,* arakubaza: *
+"Write at least two sentences: what the person did, and what changed because of it.","Andika nibura interuro ebyiri: ibyo uwo muntu yakoze, n'icyahindutse kubera byo."
+Not written yet,Ntiyandikwa
+Your letter,Ibaruwa yawe
+Complete. You can connect now.,Biruzuye. Mushobora kumenyana ubu.
+Photo or video,Ifoto cyangwa videwo
+Show on my profile,Erekana ku mwirondoro wanjye
+You cannot call this person.,Ntushobora guhamagara uyu muntu.
+End your other call first.,Banza urangize undi muhamagaro.
+This person is in another call. Try again later.,Uyu muntu ari ku wundi muhamagaro. Ongera nyuma.
+Call with *,Umuhamagaro na *
+Call now,Hamagara ubu
+Missed call from *,Umuhamagaro utitabye wa *
+You can call after the other person answers your first message.,Ushobora guhamagara undi amaze gusubiza ubutumwa bwawe bwa mbere.
+Press Accept first. Then you can call.,Banza ukande Emera. Hanyuma ushobora guhamagara.
+Missed call,Umuhamagaro utitabwe
+Called you,Yaguhamagaye
+* is next to you and wants to connect. You have two minutes,* ari iruhande rwawe kandi arashaka kumenyana nawe. Mufite iminota ibiri
+You are already connected.,Musanzwe muziranye.
+Too many wrong codes. Wait 15 minutes.,Kode nyinshi zitari zo. Tegereza iminota 15.
+This code is not correct. Look at the other phone again.,Iyi kode si yo. Ongera urebe ku yindi telefoni.
+This code was used or its two minutes are over. Ask for a new one.,Iyi kode yakoreshejwe cyangwa iminota ibiri yarangiye. Saba indi nshya.
+The code has 8 letters and numbers.,Kode igira inyuguti n'imibare 8.
+Your network could not be read. Use the code.,Umuyoboro wawe ntiwasomwe. Koresha kode.
+"You are no longer on the same network. Both press “Look around” again, or use the code.","Ntimukiri ku muyoboro umwe. Mwembi mwongere mukande “Reba hafi”, cyangwa mukoreshe kode."
+You and * are connected,Wowe na * muraziranye
+You and * are connected.,Wowe na * muraziranye.
+Stopped. Nothing is saved between you.,Byahagaritswe. Nta kibitswe hagati yanyu.
+The two minutes are over. Start again.,Iminota ibiri yarangiye. Ongera utangire.
+This meeting is finished.,Uku guhura kwarangiye.
+This is not the number.,Uyu si wo mubare.
+Start again.,Ongera utangire.
+Ask the person next to you.,Baza umuntu uri iruhande rwawe.
+Ask the AI Assistant,Baza Umufasha wa AI
+No rating yet,Nta manota arahaba
+Thank you.,Murakoze.
+Saved. You find it under Saved.,Byabitswe. Ubisanga mu Byabitswe.
+You cannot rate yourself.,Ntushobora kwiha amanota.
+Your question,Ikibazo cyawe
+Five questions in 15 minutes is the limit.,Ibibazo bitanu mu minota 15 ni byo ntarengwa.
+"Ask about work, study or writing","Baza ku kazi, amasomo cyangwa kwandika"
+Wrong password or code. Use a new code from the app.,Ijambo ry'ibanga cyangwa kode si byo. Koresha kode nshya yo muri porogaramu.
+Suggestions are off.,Ibitekerezo duha byafunzwe.
+"Your question goes to *, a company outside Rwanda, which may read and keep it. Do not write private facts. An AI can be wrong: check what matters.","Ikibazo cyawe kijya kuri *, ikigo cyo hanze y'u Rwanda, gishobora kugisoma no kukibika. Ntiwandike amakuru bwite. AI ishobora kwibeshya: genzura iby'ingenzi."
+"Fill a form, then download PDF or Word.","Uzuza urupapuro, hanyuma umanure PDF cyangwa Word."
+"Opportunities, courses, events and people that match your profile. Each one says why.","Amahirwe, amasomo, ibikorwa n'abantu bihuye n'umwirondoro wawe. Buri kimwe kivuga impamvu."
+Repost removed.,Gusubiza inyandiko byakuweho.
+* reposted your post,* yongeye gutangaza inyandiko yawe
+The outside link no longer works.,Umuyoboro wo hanze ntugikora.
+That is the limit of posts for today.,Izo ni zo nyandiko ntarengwa z'uyu munsi.
+Message from *,Ubutumwa bwa *
+Not counted: it looks written by an AI,Ntibyabazwe: bisa n'ibyanditswe na AI
+This message is hidden because it was sent during an attack or broke a rule.,Ubu butumwa bwahishwe kuko bwoherejwe mu gihe cy'igitero cyangwa bwarenze ku itegeko.
+You cannot write to this person.,Ntushobora kwandikira uyu muntu.
+"Your connection sleeps, because you did not speak for 90 days.","Kumenyana kwanyu gusinziriye, kuko mumaze iminsi 90 mutavugana."
+Your request waits for an answer. You can write again after it is accepted.,Ubusabe bwawe butegereje igisubizo. Ushobora kongera kwandika bumaze kwemerwa.
+You blocked *.,Wafunze *.
+* new conversations in one day is the limit.,Ibiganiro bishya * ku munsi ni byo ntarengwa.
+Say who you are and why you write,Vuga uwo uri we n'impamvu wanditse
+"Sent, but its words are not counted, because it looks written by an AI:","Bwoherejwe, ariko amagambo yabwo ntabarwa kuko asa n'ayanditswe na AI:"
+You wrote. It wakes when the other person answers.,Wanditse. Bikanguka undi asubije.
+"It wakes when you both write, or after a call of one minute.","Bikanguka iyo mwembi mwanditse, cyangwa nyuma yo guhamagarana umunota umwe."
+This person is not your connection.,Uyu muntu ntimuziranye.
+Waiting for an answer. You can write more and call when * accepts.,Utegereje igisubizo. Ushobora kwandika byinshi no guhamagara * amaze kwemera.
+Careful: in this conversation the other person,Witonde: muri iki kiganiro undi
+Lead: *,Uyobora: *
+custodian *,urinda ni *
+Article #: *,Ingingo ya #: *
+username *,izina ukoresha *
+* classroom,Ishuri rya *
+Try the demo,Gerageza urugero
+These people are invented. Press one to sign in. Password for all:,Aba bantu barahimbwe. Kanda umwe winjire. Ijambo ry'ibanga rya bose:
+These people are invented. Press one to sign in with that account. Password for all:,Aba bantu barahimbwe. Kanda umwe winjire kuri iyo konti. Ijambo ry'ibanga rya bose:
+Head teacher,Umuyobozi w'ishuri
+Close,Funga
+Cancel,Hagarika
+Yes,Yego
+Amount,Amafaranga
+Refuse,Anga
+Contact,Twandikire
+Meeting,Inama
+Member,Umunyamuryango
+Details,Ibisobanuro
+Online,Kuri interineti
+I cannot,Sinzaboneka
+Declined,Byanzwe
+Course,Isomo
+Work,Igihangano
+Text,Inyandiko
+Check,Suzuma
+Code,Kode
+Draft,Umushinga
+Group,Itsinda
+Commit,Iyemeze
+Nothing yet.,Nta kintu kirahaba.
+Find in this list,Shaka kuri uru rutonde
+Hours,Amasaha
+Decline,Anga
+Who,Nde
+Confirm,Emeza
+Team,Ikipe
+Reasons,Impamvu
+Add a lesson,Ongeraho isomo
+Finish,Rangiza
+Payments,Ubwishyu
+Event,Igikorwa
+Paid,Ayishyuwe
+Measure,Igipimo
+Print,Sohora
+Days,Iminsi
+Requests,Ubusabe
+Problem,Ikibazo
+Fee,Ikiguzi
+Received,Yakiriwe
+Months,Amezi
+Invited,Abatumiwe
+First day,Umunsi wa mbere
+Missed,Yasibye
+Finished,Byarangiye
+Go home,Jya ahabanza
+Asked,Yasabye
+Outcome,Icyavuyemo
+Guest,Umushyitsi

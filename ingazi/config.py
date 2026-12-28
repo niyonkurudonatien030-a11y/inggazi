@@ -47,6 +47,7 @@ class Config:
         self.MOMO_SUBSCRIPTION_KEY = os.environ.get("MOMO_SUBSCRIPTION_KEY", "")
         self.MOMO_API_USER = os.environ.get("MOMO_API_USER", "")
         self.MOMO_API_KEY = os.environ.get("MOMO_API_KEY", "")
+        self.HELP_AI_URL = os.environ.get("HELP_AI_URL", "https://bwiyandai.onrender.com").strip().rstrip("/")  # Bwiyando AI, which answers in the Help box
         for key, value in override.items():
             setattr(self, key, value)
         if on_render:

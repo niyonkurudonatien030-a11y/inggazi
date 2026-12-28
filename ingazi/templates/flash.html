@@ -1,1 +1,1 @@
-{% for tone,m in get_flashed_messages(with_categories=true) %}<p class="note flash {{ tone }}" role="status">{{ m }}</p>{% endfor %}
+{% for tone,m in get_flashed_messages(with_categories=true) %}<p class="note flash {{ tone }}" role="status">{{ m }}{% if tone=='red' %} <button type="button" class="plain" data-help-fill="{{ m }}">Ask for help</button>{% endif %}</p>{% endfor %}

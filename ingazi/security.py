@@ -106,7 +106,7 @@ def init_security(app):
         h["X-Content-Type-Options"] = "nosniff"
         h["X-Frame-Options"] = "DENY"
         h["Referrer-Policy"] = "same-origin"
-        h["Content-Security-Policy"] = ("default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+        h["Content-Security-Policy"] = (f"default-src 'self'; connect-src 'self' {current_app.config['HELP_AI_URL']}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
         if not current_app.testing and session.get("token") and request.endpoint not in ("static", "files.show"):
             h["Cache-Control"] = "no-store"
         return response
